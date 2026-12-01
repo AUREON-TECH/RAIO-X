@@ -1105,5 +1105,33 @@ showSpiff();
 }
 </style>
 
-<style id="raiox-nav-fix-149">.app aside{z-index:30!important;pointer-events:auto!important;overflow-y:auto!important}.app aside .foot{position:static!important;inset:auto!important;margin-top:12px!important}.app aside .nav{position:relative!important;z-index:2!important}.app aside .nav button,.bottom button{pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important}</style><script>document.addEventListener('click',function(e){const b=e.target.closest('button[data-go]');if(!b)return;const id=b.dataset.go;const section=document.getElementById(id);if(!section)return;e.preventDefault();e.stopImmediatePropagation();try{if(typeof go==='function')go(id);}catch(err){console.warn('RAIO X navigation',err);}document.querySelectorAll('.sec').forEach(x=>x.classList.toggle('on',x.id===id));document.querySelectorAll('[data-go]').forEach(x=>x.classList.toggle('active',x.dataset.go===id));history.replaceState(null,'',location.pathname+location.search+'#'+id);window.scrollTo(0,0);},true);</script></body>
+<style id="raiox-nav-fix-149">.app aside{z-index:30!important;pointer-events:auto!important;overflow-y:auto!important}.app aside .foot{position:static!important;inset:auto!important;margin-top:12px!important}.app aside .nav{position:relative!important;z-index:2!important}.app aside .nav button,.bottom button{pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important}</style><script>document.addEventListener('click',function(e){const b=e.target.closest('button[data-go]');if(!b)return;const id=b.dataset.go;const section=document.getElementById(id);if(!section)return;e.preventDefault();e.stopImmediatePropagation();try{if(typeof go==='function')go(id);}catch(err){console.warn('RAIO X navigation',err);}document.querySelectorAll('.sec').forEach(x=>x.classList.toggle('on',x.id===id));document.querySelectorAll('[data-go]').forEach(x=>x.classList.toggle('active',x.dataset.go===id));history.replaceState(null,'',location.pathname+location.search+'#'+id);window.scrollTo(0,0);},true);</script><style id="raiox-viewport-v150">
+@media(min-width:1000px){
+.app aside{width:210px!important;padding:12px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;height:100dvh!important;overflow:auto!important}
+.app aside .nav{display:flex!important;flex-direction:column!important;gap:2px!important}
+.app aside .nav button{font-size:13px!important;min-height:32px!important;padding:7px 9px!important}
+.app aside .foot{position:static!important;margin:8px 0 0!important;padding:8px!important}
+.app main{padding:10px 14px!important;min-width:0!important}
+.app .top{padding:10px!important;margin-bottom:8px!important;gap:8px!important}
+.app .top h2{font-size:19px!important;margin:2px 0!important}
+.app .top .muted{font-size:12px!important}
+.app .top-actions .area-switch{padding:8px!important;min-height:0!important}
+.app #dk{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:6px 0!important}
+.app #dk .kpi{padding:8px 12px!important;min-height:0!important}
+.app #dk .kpi b{font-size:23px!important}
+.app #dk .kpi :is(small,span){font-size:11px!important}
+.app :is(#todayOps,#metaPace,#dailyEvolution) .ops-pad{padding:9px!important}
+.app :is(#todayOps,#metaPace,#dailyEvolution) h3{font-size:15px!important;margin:2px 0!important}
+.app .today-hero{margin:2px 0!important}
+.app .today-hero b{font-size:27px!important}
+.app :is(.today-stat,.pace-box){padding:7px!important;min-height:0!important}
+.app :is(.today-stat,.pace-box) b{font-size:14px!important}
+.app :is(.today-stat,.pace-box) small{font-size:10px!important}
+.app .daily-live-grid{grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:4px!important}
+.app .daily-live-card{padding:5px!important;min-height:0!important;gap:1px!important}
+.app .daily-live-card :is(small,b,span,em){font-size:10px!important;line-height:1.2!important}
+.app .daily-live-card b{font-size:12px!important}
+.app .evo-title p{font-size:11px!important;margin:2px 0!important}
+}
+</style></body>
 </html>
