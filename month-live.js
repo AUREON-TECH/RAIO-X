@@ -241,8 +241,8 @@
   function lastConfirmedCaptain(rows,month){
     if(month.ref_month==='2026-11-01'){
       const verified=[{n:'MARLON CRUZ GONCALVES',w:14,period:'02/11 a 08/11'},{n:'SUENE CINTIA DA SILVA',w:16,period:'09/11 a 15/11'},{n:'TAMARA GOMES SOBRINHO',w:25,period:'16/11 a 22/11'}];
-      const last=verified[2];
-      const newer=rows.filter(r=>r.role==='Promotor de Marketing'&&String(r.updated_on)>='2026-11-29');
+      verified.push({n:'TAMARA GOMES SOBRINHO',w:19,period:'23/11 a 29/11'}); const last=verified[3];
+      const newer=rows.filter(r=>r.role==='Promotor de Marketing'&&String(r.updated_on)>='2026-12-07');
       if(!newer.length)return {...last,ws:0,wv:0,verifiedImport:true};
     }
 
