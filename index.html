@@ -1105,5 +1105,5 @@ showSpiff();
 }
 </style>
 
-</body>
+<style id="raiox-nav-fix-149">.app aside{z-index:30!important;pointer-events:auto!important;overflow-y:auto!important}.app aside .foot{position:static!important;inset:auto!important;margin-top:12px!important}.app aside .nav{position:relative!important;z-index:2!important}.app aside .nav button,.bottom button{pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important}</style><script>document.addEventListener('click',function(e){const b=e.target.closest('button[data-go]');if(!b)return;const id=b.dataset.go;const section=document.getElementById(id);if(!section)return;e.preventDefault();e.stopImmediatePropagation();try{if(typeof go==='function')go(id);}catch(err){console.warn('RAIO X navigation',err);}document.querySelectorAll('.sec').forEach(x=>x.classList.toggle('on',x.id===id));document.querySelectorAll('[data-go]').forEach(x=>x.classList.toggle('active',x.dataset.go===id));history.replaceState(null,'',location.pathname+location.search+'#'+id);window.scrollTo(0,0);},true);</script></body>
 </html>
