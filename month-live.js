@@ -695,10 +695,6 @@
       updateGoalHero(month,rows||[]);
       renderDynamicMonth(month,rows||[]);
       renderCaptainHistory(month,rows||[]);
-      const rankingAnchor=document.querySelector('.goal-grid');
-      if(rankingAnchor&&!document.getElementById('raioxDirectRanking')){
-        const shortcut=document.createElement('button');shortcut.id='raioxDirectRanking';shortcut.type='button';shortcut.textContent='ACESSAR RANKING COMPLETO →';shortcut.style.cssText='display:block;width:100%;margin:12px 0;padding:16px;border:1px solid #50d5ef;border-radius:12px;background:#153858;color:#fff;font-size:18px;font-weight:800;cursor:pointer';shortcut.addEventListener('click',()=>{const target=document.querySelector('#raioxAppShell button[data-go="rank"]')||document.querySelector('button[data-go="rank"]');if(target){target.click();window.scrollTo(0,0);}});rankingAnchor.after(shortcut);
-      }
 
       // Totais oficiais diários prevalecem sobre snapshots individuais antigos.
       if(month.ref_month==='2026-11-01' && areaRole()==='Promotor de Marketing' && dailyRows.length){
