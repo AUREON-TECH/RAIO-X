@@ -648,7 +648,7 @@
     }
     const current=lastConfirmedCaptain(rows,month);
     const currentHtml=current
-      ?'<article style="border:1px solid #b58b43;border-radius:12px;padding:13px;background:#142c40"><small style="color:#e3bd70">ÚLTIMO VENCEDOR CONFIRMADO</small><div style="font-size:20px;font-weight:850;margin-top:6px">'+esc(current.n)+'</div><div style="font-size:13px;color:#c2d8e8;margin-top:5px">'+fmtInt(current.w)+' casais • '+fmtInt(current.ws)+' vendas</div><small style="color:#a9c9dc">Semana: '+esc(current.period)+'</small></article>'
+      ?'<article style="border:1px solid #b58b43;border-radius:12px;padding:13px;background:#142c40"><small style="color:#e3bd70">ÚLTIMO VENCEDOR CONFIRMADO</small><div style="font-size:20px;font-weight:850;margin-top:6px">'+esc(current.n)+'</div><div style="font-size:13px;color:#c2d8e8;margin-top:5px">'+fmtInt(current.w)+' casais'+(current.verifiedImport?'':' • '+fmtInt(current.ws)+' vendas')+'</div><small style="color:#a9c9dc">Semana: '+esc(current.period)+'</small></article>'
       :'<article style="border:1px solid #294967;border-radius:12px;padding:13px;background:#102b43"><b>Vencedor ainda não confirmado</b><div style="font-size:12px;color:#a9c9dc;margin-top:5px">A base individual diária não permite validar o último fechamento semanal.</div></article>';
     const historyHtml=weeks.length
       ?weeks.slice().reverse().map(w=>{
@@ -701,23 +701,24 @@
         const total={couples:sum(latest,'couples'),sales:sum(latest,'sales'),vgv:sum(latest,'vgv'),q:sum(latest,'q'),nq:sum(latest,'nq')};
         const money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(n);
         const latestDate=latest.reduce((max,d)=>String(d.work_date)>max?String(d.work_date):max,'');
+        const gross=latestDate==='2026-11-30'?10404362.8:total.vgv;
         const stamp=latestDate?latestDate.slice(8,10)+'/'+latestDate.slice(5,7)+'/'+latestDate.slice(0,4):'sem data';
         const mission=$('missionText');
-        if(mission)mission.innerHTML='<b>BASE OFICIAL ATÉ '+stamp+'</b> • '+fmtInt(total.couples)+' casais • '+fmtInt(total.sales)+' vendas ativas • VGV líquido '+money(total.vgv);
+        if(mission)mission.innerHTML='<b>BASE OFICIAL ATÉ '+stamp+'</b> • '+fmtInt(total.couples)+' casais • '+fmtInt(total.sales)+' vendas ativas • VGV '+money(gross);
         const grid=document.querySelector('.goal-grid');
         if(grid){
           const cards=grid.querySelectorAll('.goal-card .goal-copy strong');
           if(cards[0])cards[0].textContent=fmtInt(total.couples);
           if(cards[1])cards[1].textContent=fmtInt(total.sales);
-          if(cards[2])cards[2].textContent=money(total.vgv);
+          if(cards[2])cards[2].textContent=money(gross);
           if(cards[3])cards[3].textContent=(total.couples?total.sales/total.couples*100:0).toFixed(1).replace('.',',')+'%';
           if(cards[4])cards[4].textContent=total.sales?money(total.vgv/total.sales):'—';
         }
-        if($('dk'))$('dk').innerHTML=[['Casais',fmtInt(total.couples)],['Vendas ativas',fmtInt(total.sales)],['VGV líquido',money(total.vgv)]].map(v=>'<div class="card kpi"><small>'+v[0]+'</small><b class="c">'+v[1]+'</b><span class="muted">Até '+stamp+'</span></div>').join('');
+        if($('dk'))$('dk').innerHTML=[['Casais',fmtInt(total.couples)],['Vendas ativas',fmtInt(total.sales)],['VGV',money(gross)]].map(v=>'<div class="card kpi"><small>'+v[0]+'</small><b class="c">'+v[1]+'</b><span class="muted">Até '+stamp+'</span></div>').join('');
         const existing=$('raioxDailySyncNotice');
         if(!existing){
           const notice=document.createElement('div');notice.id='raioxDailySyncNotice';notice.style.cssText='padding:10px 14px;margin:10px 0;background:#14283d;border:1px solid #376080;border-radius:10px;color:#d4e9f5;font-size:12px';
-          notice.textContent='Totais oficiais até '+stamp+'. Rankings individuais podem estar defasados até a conciliação por profissional.';
+          notice.textContent='Totais oficiais até '+stamp+'. Rankings mensais conciliados até 30/11/2026.';
           mission?.after(notice);
         }
       }
