@@ -243,16 +243,7 @@ html,body{max-width:100%;overflow-x:hidden}
   <div class="brand"><div class="bm">X</div><div><b>RAIO X</b><small>RELATÓRIO DE PERFORMANCE</small></div></div>
   <a class="nav-home" id="backToEntry" href="./#home">← VOLTAR AO INÍCIO</a>
   <div class="nav-label">FLUXO OPERACIONAL</div>
-  <nav class="nav">
-    
-    <button data-go="rank">01 · Ranking</button>
-    <button data-go="ind">02 · Individual</button>
-    
-    <button data-go="diag">03 · Diagnóstico X</button>
-    
-    
-    
-  </nav>
+  <nav class="nav"><button data-go="dash">01 · Início</button><button data-go="rank">02 · Ranking</button><button data-go="ind">03 · Individual</button><button data-go="diag">04 · Diagnóstico X</button></nav>
   <div class="foot"><span class="dot"></span>Base atual • carregando
     <div class="public-session-box"><b>RAIO X • ACESSO DIRETO</b><button id="installRaioXSide" type="button" data-install-raiox>Instalar App</button></div>
   </div>
@@ -268,7 +259,7 @@ html,body{max-width:100%;overflow-x:hidden}
   </div>
 </header>
 
-<section id="dash" class="sec on">
+<section id="dash" class="sec on"><div id="rxWeeklyHome" class="card pad" style="margin-bottom:10px" aria-live="polite">Carregando resultado semanal…</div>
   <div id="raioxSalaSnapshot" hidden class="card pad" style="margin-bottom:14px;border:1px solid #3c79a0;max-width:100%;overflow:hidden">
     <div class="title"><h3>Controle de sala • Outubro completo (arquivo de 01/11/2026)</h3><span class="mini">TSExplorer • 31/10/2026 • conciliado com o consolidado oficial</span></div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:12px">
@@ -525,9 +516,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <section id="analytics" class="sec"><div class="stage-context"><span class="eye">INTELIGÊNCIA VISUAL</span><h3>RAIO X Analytics</h3><p>Evolução e oportunidades com dados do mês selecionado.</p></div><div class="card pad" style="margin:12px 0"><div class="raiox-analytics-controls"><label>Indicador <select id="analyticsMetric"><option value="couples">Casais</option><option value="sales">Vendas</option><option value="vgv">VGV</option><option value="conversion">Conversão</option></select></label><label>Profissional <select id="analyticsPerson"><option value="">Todos</option></select></label></div><div id="analyticsSummary" class="raiox-analytics-summary"></div><h3>Comparativo por profissional</h3><div id="analyticsChart" class="raiox-analytics-chart">Carregando dados oficiais...</div><h3>Onde atuar</h3><div id="analyticsInsights"></div></div></section></main>
 </div>
 
-<nav class="bottom" aria-label="Navegação principal">
-  <button data-go="rank">01 · Ranking</button><button data-go="ind">02 · Individual</button><button data-go="diag">03 · Diagnóstico</button>
-</nav>
+<nav class="bottom" aria-label="Navegação principal"><button data-go="dash">01 · Início</button><button data-go="rank">02 · Ranking</button><button data-go="ind">03 · Individual</button><button data-go="diag">04 · Diagnóstico X</button></nav>
 
 </div>
 
@@ -535,11 +524,11 @@ html,body{max-width:100%;overflow-x:hidden}
 document.addEventListener('DOMContentLoaded',()=>{
   const enter=document.getElementById('enter');
   const intro=document.getElementById('cin');
-  const openOperation=()=>{if(intro)intro.classList.add('hide'); if(typeof go==='function')go('rank');else location.hash='rank';};
+  const openOperation=()=>{if(intro)intro.classList.add('hide'); if(typeof go==='function')go('dash');else location.hash='dash';};
   if(enter) enter.addEventListener('click',openOperation);
   const entryRank=document.getElementById('entryRankShortcut');
   if(entryRank) entryRank.addEventListener('click',()=>{openOperation();setTimeout(()=>document.querySelector('.app [data-go="rank"]')?.click(),180);});
-  if(['#rank','#ind','#diag','#dash'].includes(location.hash)){const id=location.hash.slice(1);if(intro)intro.classList.add('hide');if(typeof go==='function')go(id==='dash'?'rank':id);}
+  if(['#rank','#ind','#diag','#dash'].includes(location.hash)){const id=location.hash.slice(1);if(intro)intro.classList.add('hide');if(typeof go==='function')go(id);}
 });
 </script>
 <script src="./auth-config.js" defer></script>
@@ -547,10 +536,10 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 <script src="./area-data.js" defer></script>
 <script src="./fx-data.js" defer></script>
-<script src="./app.js?v=153" defer></script>
+<script src="./app.js?v=156" defer></script>
 <script src="./fx-engine.js" defer></script>
 <script src="./sales-count-fix.js" defer></script>
-<script src="./month-live.js?v=146" defer></script>
+<script src="./month-live.js?v=156" defer></script>
 <script src="./gestao-rafael.js?v=6" defer></script>
 <script>
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", {scope:"./"}).catch(console.error)); }
@@ -1170,5 +1159,5 @@ html body .app .top .raiox-month-buttons a{min-width:70px!important;width:auto!i
 html body .app .top #areaSel{max-width:none!important;width:190px!important;font-size:12px!important}
 html body .app .nav-home{white-space:normal!important;font-size:12px!important;min-height:34px!important;padding:7px!important}
 @media(max-width:700px){html body .app #rank .tw table{min-width:580px!important}html body .app #rank .title>div{gap:5px!important}}
-</style></body>
+</style><style id="rx156">#raioxAppShell .app #rank .tw table tbody tr td{padding:5px 8px!important;height:auto!important;min-height:0!important;font-size:13px!important;line-height:1.2!important}#raioxAppShell .app #rank .person{min-height:0!important;gap:5px!important;padding:0!important}#raioxAppShell .app #rank .person .av,#raioxAppShell .app #rank .person .mini{display:none!important}#raioxAppShell .app #rank .person span[title]{padding:2px 5px!important;margin:0!important;font-size:10px!important}#raioxAppShell .app #rank :is(th,td):nth-child(4){display:table-cell!important}#raioxAppShell .app #rank :is(th,td):nth-child(n+9){display:none!important}#raioxAppShell .app .top{padding:8px!important;min-height:0!important}#raioxAppShell .app .top .month-switch{max-width:150px!important}#raioxAppShell .app .top #areaSel{width:190px!important}#rxWeeklyHome .rx-week-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}#rxWeeklyHome .rx-week-grid div{padding:8px;background:#14243a;border-radius:8px}#rxWeeklyHome b{display:block;font-size:19px}#rxWeeklyHome small{font-size:12px} @media(max-width:700px){#rxWeeklyHome .rx-week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom{grid-template-columns:repeat(4,minmax(0,1fr))!important}}</style></body>
 </html>
