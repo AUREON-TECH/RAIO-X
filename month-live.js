@@ -690,6 +690,8 @@
       const dailyRows=await rest('raiox_daily_totals?select=work_date,couples,sales,vgv,q,nq,snapshot_at&ref_month=eq.'+encodeURIComponent(month.ref_month)+'&order=work_date.asc',token)||[];
       if(requestId!==latestMonthRequest)return;
       officialDaily=dailyRows;
+      const weeklyHome=$('rxWeeklyHome');if(weeklyHome){const week=dailyRows.filter(d=>String(d.work_date)>='2026-11-23'&&String(d.work_date)<='2026-11-29');if(month.ref_month==='2026-11-01'&&week.length===7){weeklyHome.innerHTML='<small>ÚLTIMA SEMANA ENCERRADA • 23/11 a 29/11</small><div class="rx-week-grid">'+[['Casais',fmtInt(sum(week,'couples'))],['Vendas ativas',fmtInt(sum(week,'sales'))],['Conversão', (sum(week,'couples')?100*sum(week,'sales')/sum(week,'couples'):0).toFixed(1).replace('.',',')+'%'],['Capitã','Tamara • 19 casais']].map(x=>'<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('')+'</div>';}else weeklyHome.textContent='Resultado semanal: base completa indisponível.';}
+
       currentPerformanceRows=rows||[];
       updateCurrentMonthLabels(month);
       updateGoalHero(month,rows||[]);
