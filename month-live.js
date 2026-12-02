@@ -725,6 +725,7 @@
           mission?.after(notice);
         }
       }
+      const entryWeek=$('rxEntryWeek'),homeWeek=$('rxWeeklyHome');if(entryWeek&&homeWeek)entryWeek.innerHTML=homeWeek.innerHTML;
       markLiveReady();
       window.dispatchEvent(new CustomEvent('raiox:month-loaded',{detail:{month:month.ref_month,count:(rows||[]).length}}));
     }catch(err){
