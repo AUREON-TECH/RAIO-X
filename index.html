@@ -262,7 +262,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <header class="top">
   <div><div class="eye" id="eye">CENTRAL DE MISSÃO</div><h2 id="pt">Performance da Captação</h2><div class="muted" id="ps">Onde estamos, onde podemos chegar e o que fazer hoje.</div><div class="flow-badge" id="flowBadge">ETAPA 01 DE 10 • CENTRAL</div></div>
   <div class="top-actions">
-    <div class="area-switch month-switch raiox-month-tabs-v115"><div><small>MÊS</small><b id="monthCurrentLabel">—</b></div><div class="raiox-month-buttons" aria-label="Selecionar mês"><a data-month-tab="2026-09-01" href="?month=2026-09-01&v=115#dash">SET/26</a><a data-month-tab="2026-10-01" href="?month=2026-10-01&v=115#dash">OUT/26</a><a data-month-tab="2026-11-01" href="?month=2026-11-01&v=115#dash">NOV/26</a></div><select id="monthCurrentSelect" aria-label="Mês selecionado" style="position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important"><option value="2026-11-01">Novembro/2026</option><option value="2026-10-01">Outubro/2026</option><option value="2026-09-01">Setembro/2026</option></select></div>
+    <div class="area-switch month-switch raiox-month-tabs-v115"><div><small>MÊS</small><b id="monthCurrentLabel">—</b></div><div class="raiox-month-buttons" aria-label="Selecionar mês"><a data-month-tab="2026-09-01" href="?month=2026-09-01&v=115#dash">SET/26</a><a data-month-tab="2026-10-01" href="?month=2026-10-01&v=115#dash">OUT/26</a><a data-month-tab="2026-11-01" href="?month=2026-11-01&v=154#rank">NOV/26</a></div><select id="monthCurrentSelect" aria-label="Mês selecionado" style="position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important"><option value="2026-11-01">Novembro/2026</option><option value="2026-10-01">Outubro/2026</option><option value="2026-09-01">Setembro/2026</option></select></div>
     <div class="area-switch"><div><small>VISÃO DA ÁREA</small><b id="areaCurrent">Promotor de Marketing</b></div><select id="areaSel" aria-label="Escolher área"><option value="promotor">Promotor de Marketing</option><option value="liner">Liner / Consultor</option><option value="closer">Closer / Fechador</option></select><div class="area-quick" aria-label="Trocar visão da área"><a data-area-link="promotor" href="./">Promotor</a><a data-area-link="liner" href="./?area=liner">Liner</a><a data-area-link="closer" href="./?area=closer">Closer</a></div></div>
     <div class="leaders"><div class="chip">CRIADO POR<b>AUREON</b></div><div class="chip">PRODUTO<b>RAIO X</b></div></div>
   </div>
@@ -1124,5 +1124,30 @@ showSpiff();
 .app .daily-live-card b{font-size:12px!important}
 .app .evo-title p{font-size:11px!important;margin:2px 0!important}
 }
-</style><style id="raiox-simple-nav">.app aside .nav button{min-height:44px!important;font-size:15px!important;cursor:pointer!important}.app aside .foot{position:static!important}.bottom{grid-template-columns:repeat(3,minmax(0,1fr))!important}#entryCeoPortal{display:none!important}</style></body>
+</style><style id="raiox-simple-nav">.app aside .nav button{min-height:44px!important;font-size:15px!important;cursor:pointer!important}.app aside .foot{position:static!important}.bottom{grid-template-columns:repeat(3,minmax(0,1fr))!important}#entryCeoPortal{display:none!important}</style><style id="raiox-ranking-compact-154">
+.raiox-month-buttons a:not([data-month-tab="2026-11-01"]){display:none!important}
+.app #flowBadge,.app #ps,.app #rank .stage-context{display:none!important}
+.app .top{padding:8px 12px!important;gap:8px!important;margin:0 0 8px!important;min-height:0!important}
+.app .top h2{font-size:18px!important;line-height:1.2!important;margin:2px 0!important}
+.app .top .eye{font-size:11px!important;letter-spacing:1px!important}
+.app .top select,.app .raiox-month-buttons a{font-size:12px!important;min-height:32px!important;padding:6px 10px!important}
+.app .top-actions,.app .area-switch{gap:6px!important;padding:6px!important;min-height:0!important}
+.app #rank .card.pad{padding:8px 10px!important;margin:0!important}
+.app #rank .title{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:0 0 6px!important;padding:0!important}
+.app #rank .title h3{font-size:15px!important;margin:0!important}
+.app #rank .title .mini{font-size:11px!important}
+.app #raiox-share-full-ranking{font-size:11px!important;padding:5px 9px!important;margin:3px 0!important;min-height:28px!important}
+.app #rank #rm{font-size:12px!important;padding:5px 8px!important;min-height:32px!important}
+.app #rank .tw{max-height:calc(100dvh - 180px)!important;overflow:auto!important}
+.app #rank table{font-size:12px!important;line-height:1.2!important}
+.app #rank th,.app #rank td{padding:5px 7px!important;line-height:1.2!important;min-height:0!important}
+.app #rank th{position:sticky!important;top:0!important;background:#10192d!important;z-index:3!important;font-size:10px!important}
+.app #rank td :is(b,strong,span,small,div){font-size:inherit!important;line-height:1.2!important}
+.app #rank td :is(small,.mini){font-size:10px!important}
+.app #rank td .avatar{width:25px!important;height:25px!important;min-width:25px!important}
+.app #rank tbody tr{height:auto!important}
+.app aside .nav button{font-size:14px!important;min-height:38px!important;padding:8px!important}
+@media(min-width:1000px){.app #rank .tw table{min-width:0!important;width:100%!important}.app #rank td{white-space:normal!important}}
+@media(max-width:700px){.app #rank .tw{max-height:calc(100dvh - 240px)!important}.app #rank .title{flex-wrap:wrap!important}}
+</style></body>
 </html>
