@@ -215,11 +215,7 @@ html,body{max-width:100%;overflow-x:hidden}
           <span class="entry-action-copy"><small>OPERAÇÃO</small><b>ENTRAR NO RAIO X</b><em>Performance • Ranking • Diagnóstico</em></span>
           <strong>→</strong>
         </button>
-        <a class="entry-management" id="entryCeoPortal" href="./ceo.html" aria-label="Abrir acesso do gestor">
-          <span class="entry-action-icon">GX</span>
-          <span class="entry-action-copy"><small>ACESSO DE GESTÃO</small><b>PORTAL DE GESTÃO</b><em>CEO & Gerência • Pessoas • XIA</em></span>
-          <strong>→</strong>
-        </a>
+        
         <button class="entry-install entry-install-compact" id="installRaioX" type="button" data-install-raiox>
           <span>⬇</span><b>INSTALAR APP</b><small>No celular</small>
         </button>
@@ -248,14 +244,14 @@ html,body{max-width:100%;overflow-x:hidden}
   <a class="nav-home" id="backToEntry" href="./#home">← VOLTAR AO INÍCIO</a>
   <div class="nav-label">FLUXO OPERACIONAL</div>
   <nav class="nav">
-    <button class="active" data-go="dash">01 · Central</button>
-    <button data-go="rank">02 · Ranking</button>
-    <button data-go="ind">03 · Individual</button>
-    <button data-go="fx">04 · FX</button>
-    <button data-go="diag">05 · Diagnóstico X</button>
-    <button data-go="perfil">06 · Perfil de Casais</button>
-    <button data-go="proj">07 · Projeções</button>
-    <button data-go="custos">08 · Custos</button><button data-go="analytics">09 · Analytics</button>
+    
+    <button data-go="rank">01 · Ranking</button>
+    <button data-go="ind">02 · Individual</button>
+    
+    <button data-go="diag">03 · Diagnóstico X</button>
+    
+    
+    
   </nav>
   <div class="foot"><span class="dot"></span>Base atual • carregando
     <div class="public-session-box"><b>RAIO X • ACESSO DIRETO</b><button id="installRaioXSide" type="button" data-install-raiox>Instalar App</button></div>
@@ -530,7 +526,7 @@ html,body{max-width:100%;overflow-x:hidden}
 </div>
 
 <nav class="bottom" aria-label="Navegação principal">
-  <button class="active" data-go="dash">01<br>Central</button><button data-go="rank">02<br>Ranking</button><button data-go="ind">03<br>Individual</button><button data-go="fx">04<br>FX</button><button data-go="diag">05<br>Diagnóstico</button><button data-go="perfil">06<br>Perfil</button><button data-go="proj">07<br>Projeção</button><button data-go="custos">08<br>Custos</button><button data-go="analytics">09<br>Analytics</button><button data-go="gestao">10<br>Gestão</button>
+  <button data-go="rank">01 · Ranking</button><button data-go="ind">02 · Individual</button><button data-go="diag">03 · Diagnóstico</button>
 </nav>
 
 </div>
@@ -539,16 +535,11 @@ html,body{max-width:100%;overflow-x:hidden}
 document.addEventListener('DOMContentLoaded',()=>{
   const enter=document.getElementById('enter');
   const intro=document.getElementById('cin');
-  const openOperation=()=>{
-    if(intro) intro.classList.add('hide');
-    const dash=document.getElementById('dash');
-    if(dash) dash.scrollIntoView({behavior:'smooth',block:'start'});
-    history.replaceState(null,'',location.pathname+location.search+'#dash');
-  };
+  const openOperation=()=>{if(intro)intro.classList.add('hide'); if(typeof go==='function')go('rank');else location.hash='rank';};
   if(enter) enter.addEventListener('click',openOperation);
   const entryRank=document.getElementById('entryRankShortcut');
   if(entryRank) entryRank.addEventListener('click',()=>{openOperation();setTimeout(()=>document.querySelector('.app [data-go="rank"]')?.click(),180);});
-  if(location.hash==='#dash') openOperation();
+  if(['#rank','#ind','#diag','#dash'].includes(location.hash)){const id=location.hash.slice(1);if(intro)intro.classList.add('hide');if(typeof go==='function')go(id==='dash'?'rank':id);}
 });
 </script>
 <script src="./auth-config.js" defer></script>
@@ -556,7 +547,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 <script src="./area-data.js" defer></script>
 <script src="./fx-data.js" defer></script>
-<script src="./app.js?v=112" defer></script>
+<script src="./app.js?v=153" defer></script>
 <script src="./fx-engine.js" defer></script>
 <script src="./sales-count-fix.js" defer></script>
 <script src="./month-live.js?v=146" defer></script>
@@ -1133,5 +1124,5 @@ showSpiff();
 .app .daily-live-card b{font-size:12px!important}
 .app .evo-title p{font-size:11px!important;margin:2px 0!important}
 }
-</style><style>.app aside .nav a{display:block;padding:9px 10px;color:inherit;text-decoration:none;font-size:14px;border-radius:8px;cursor:pointer}.app aside .nav a.active{background:#15334a;color:white}.app aside .nav-home{flex-shrink:0!important;height:auto!important;min-height:40px!important;white-space:normal!important}.app .sec[hidden]{display:none!important}.app .sec.on:not([hidden]){display:block!important}</style><script>document.addEventListener('DOMContentLoaded',function(){function route(){var id=location.hash.slice(1);var s=document.getElementById(id);if(!s||!s.classList.contains('sec'))return;try{if(typeof go==='function')go(id)}catch(e){console.warn(e)}document.querySelectorAll('.app .sec').forEach(function(x){x.hidden=x!==s;x.classList.toggle('on',x===s)});document.querySelectorAll('[data-go]').forEach(function(x){x.classList.toggle('active',x.dataset.go===id)});window.scrollTo(0,0)}document.querySelectorAll('.app aside nav button[data-go]').forEach(function(b){var a=document.createElement('a');a.href='#'+b.dataset.go;a.dataset.go=b.dataset.go;a.className=b.className;a.textContent=b.textContent;b.replaceWith(a)});window.addEventListener('hashchange',route);route()});</script></body>
+</style><style id="raiox-simple-nav">.app aside .nav button{min-height:44px!important;font-size:15px!important;cursor:pointer!important}.app aside .foot{position:static!important}.bottom{grid-template-columns:repeat(3,minmax(0,1fr))!important}#entryCeoPortal{display:none!important}</style></body>
 </html>
