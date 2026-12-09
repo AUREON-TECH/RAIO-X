@@ -17,8 +17,8 @@ function importText(raw){
  const lines=csvRows(raw),hi=lines.findIndex(r=>r.some(v=>norm(v)==='DATA DE ATENDIMENTO')&&r.some(v=>norm(v)==='PROMOTOR DE MARKETING'));
  if(hi<0)throw Error('Não encontrei as colunas do Controle de sala.');
  const headers=lines[hi].map(norm),col=k=>headers.indexOf(norm(k));
- const id=col('Data de atendimento'),name=col('Promotor de marketing'),value=col('Valor vendido'),qualification=col('Qualificação');
- if([id,name,value].some(i=>i<0))throw Error('Faltam colunas obrigatórias no relatório.');
+ const id=col('Data de atendimento'),name=col('Promotor de marketing'),value=col('Valor vendido'),qualification=col('Qualificação'),contract=col('Status do contrato');
+ if([id,name,value,contract].some(i=>i<0))throw Error('Faltam colunas obrigatórias no relatório.');
  const grouped={};let total=0,used=0;
  for(const r of lines.slice(hi+1)){
   const m=String(r[id]||'').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
@@ -27,7 +27,8 @@ function importText(raw){
   if(day<1||day>31)continue;
   const bucket=(grouped[month]??={})[n]??={rows:Array.from({length:31},()=>[0,0,0,0,0])};
   const cell=bucket.rows[day-1],v=num(r[value]);
-  cell[0]++;if(v>0)cell[1]++;cell[2]+=v;
+  const active=(norm(r[contract]).match(/\bATIVO\b/g)||[]).length;
+  cell[0]++;cell[1]+=active;cell[2]+=active?v:0;
   const q=norm(r[qualification]);if(q==='Q')cell[3]++;if(q==='NQ')cell[4]++;
   total++;used++;
  }
