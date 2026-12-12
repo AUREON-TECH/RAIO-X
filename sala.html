@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>RAIO X — Controle de Sala 2026</title>
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./sala-2026.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <div class="mark">X</div>
+      <div>
+        <h1>RAIO X <span>• Controle de Sala 2026</span></h1>
+        <p>TSExplorer • 01/01/2026 a 11/12/2026 • 5.121 atendimentos • Fonte: planilha Controle de sala (emitida em 11/12/2026)</p>
+      </div>
+    </div>
+    <a class="btn ghost" href="./index.html">← Voltar ao RAIO X</a>
+  </div>
+
+  <div class="hero">
+    <h2>O ano inteiro da sala, <b>num só painel</b></h2>
+    <p>Todos os atendimentos de 2026 consolidados: vendas, contratos ativos e cancelados, qualificação, equipes, cidades, captação e brindes. Sem nomes de clientes — a tabela detalhada é anônima.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi gold"><small>Atendimentos</small><b id="kpiAtend">—</b><span>jan–dez/2026</span></div>
+    <div class="kpi gold"><small>VGV geral</small><b class="gold" id="kpiVgv">—</b><span>soma dos valores vendidos</span></div>
+    <div class="kpi"><small>Com venda</small><b id="kpiVendas">—</b><span>linhas com valor vendido</span></div>
+    <div class="kpi"><small>Contratos (cotas)</small><b id="kpiContratos">—</b><span>ocorrências no status do contrato</span></div>
+    <div class="kpi"><small>Contratos ativos</small><b id="kpiAtivos">—</b><span>cada ATIVO conta uma venda ativa</span></div>
+    <div class="kpi"><small>Ticket médio</small><b id="kpiTicket">—</b><span>por linha com venda</span></div>
+    <div class="kpi"><small>Qualificação</small><b id="kpiQualif">—</b><span>atendimentos Q</span></div>
+    <div class="kpi"><small>NoTour</small><b id="kpiNotour">—</b><span>não assistiram à apresentação</span></div>
+    <div class="kpi"><small>VGV ativo</small><b id="kpiVgvAtivo">—</b><span>linhas só com contrato ativo</span></div>
+    <div class="kpi"><small>VGV cancelado</small><b id="kpiVgvCancelado">—</b><span>linhas só com contrato cancelado</span></div>
+    <div class="kpi"><small>Brindes</small><b id="kpiBrindes">—</b><span id="kpiBrindesValor">—</span></div>
+  </div>
+
+  <section class="card">
+    <h2>Funil <span>da sala</span></h2>
+    <p class="sub">Do atendimento ao contrato ativo.</p>
+    <div class="funnel" id="funnel"></div>
+  </section>
+
+  <section class="card">
+    <h2>Evolução <span>mensal</span></h2>
+    <p class="sub">VGV por mês — julho foi o melhor mês do ano.</p>
+    <div class="month-chart" id="monthChart"></div>
+    <div class="table-wrap" style="margin-top:14px;max-height:340px">
+      <table id="monthTable">
+        <thead><tr><th>Mês</th><th class="num">Atend.</th><th class="num">Q</th><th class="num">Vendas</th><th class="num">Cotas</th><th class="num">Ativas</th><th class="num">Cancel.</th><th class="num">VGV</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Rankings <span>2026</span></h2>
+    <p class="sub" id="rankTitle">Promotor de marketing — por VGV</p>
+    <div class="tabs" id="rankTabs">
+      <button type="button" data-rank="promotor" aria-pressed="true">Promotor</button>
+      <button type="button" data-rank="liner" aria-pressed="false">Liner</button>
+      <button type="button" data-rank="closer" aria-pressed="false">Closer</button>
+      <button type="button" data-rank="cidades" aria-pressed="false">Cidades</button>
+      <button type="button" data-rank="captacao" aria-pressed="false">Captação</button>
+    </div>
+    <div class="table-wrap" style="max-height:480px">
+      <table id="rankTable"><thead></thead><tbody></tbody></table>
+    </div>
+    <p class="notes" id="rankNote" style="margin-top:10px"></p>
+  </section>
+
+  <section class="card">
+    <h2>Brindes <span>efetivos</span></h2>
+    <p class="sub">Quantidade = campo TOTAL do relatório; valor = preço unitário × TOTAL.</p>
+    <div class="table-wrap" style="max-height:340px">
+      <table id="giftTable">
+        <thead><tr><th>Brinde</th><th class="num">Qtd.</th><th class="num">Valor</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Tabela detalhada <span>anônima</span></h2>
+    <p class="sub">Sem nomes de clientes: cada linha é um atendimento identificado por data, equipe, cidade, captação, valor e status. Use os filtros para investigar.</p>
+    <div class="filters">
+      <label>Mês<select id="fMes"></select></label>
+      <label>Promotor<select id="fPromotor"></select></label>
+      <label>Liner<select id="fLiner"></select></label>
+      <label>Closer<select id="fCloser"></select></label>
+      <label>Cidade<select id="fCidade"></select></label>
+      <label>Captação<select id="fCaptacao"></select></label>
+      <label>Qualificação<select id="fQualif"><option value="">Todas</option><option value="Q">Q</option><option value="NQ">NQ</option></select></label>
+      <label>Status<select id="fStatus"><option value="">Todos</option><option value="0">Encerrado</option><option value="1">NoTour</option><option value="2">Aguardando</option><option value="3">Liner</option><option value="4">Closer</option></select></label>
+      <label>Venda<select id="fVenda"><option value="">Todas</option><option value="sim">Com venda</option><option value="nao">Sem venda</option></select></label>
+    </div>
+    <p class="notes" id="filterSummary"></p>
+    <div class="table-wrap">
+      <table id="detailTable">
+        <thead><tr><th>Data</th><th>Promotor</th><th>Liner</th><th>Closer</th><th>Cidade</th><th>Captação</th><th class="num">Valor vendido</th><th>Status</th><th>Contrato</th><th>Qualif.</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <span class="info" id="pageInfo"></span>
+      <span>
+        <button class="btn ghost" id="prevPage" type="button">← Anterior</button>
+        <button class="btn ghost" id="nextPage" type="button">Próxima →</button>
+        <button class="btn ghost" id="clearFilters" type="button">Limpar filtros</button>
+        <button class="btn primary" id="exportCsv" type="button">Exportar CSV (filtro atual)</button>
+      </span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Como ler <span>este painel</span></h2>
+    <p class="notes">
+      <b>Fonte:</b> relatório “Controle de sala” do TSExplorer, emitido em 11/12/2026, cobrindo 01/01/2026 a 11/12/2026. A linha de total do relatório (“Qtd 5121”) foi excluída dos cálculos; o total de atendimentos usado é 5.121.<br>
+      <b>Vendas:</b> “Com venda” conta as linhas com valor vendido maior que zero (800). “Contratos (cotas)” conta cada ocorrência de ATIVO ou CANCELADO no status do contrato, inclusive múltiplas por atendimento (1.145 cotas: 646 ativas e 499 canceladas). Outras 14 ocorrências com status CANCELMESA/CANCELADOREV não entram nessa conta.<br>
+      <b>VGV:</b> soma dos valores vendidos (R$ 98.545.816,04). VGV ativo e cancelado separam as linhas em que todos os contratos são ativos ou todos cancelados; linhas mistas somam R$ 3.007.789,89.<br>
+      <b>Qualificação:</b> 3.530 Q (68,9%), 1.565 NQ e 26 sem qualificação informada.<br>
+      <b>Brindes:</b> quantidade = campo TOTAL do relatório (11.448 itens); valor = preço unitário × TOTAL (R$ 938.232,02; R$ 183,21 por casal).<br>
+      <b>Privacidade:</b> nomes de clientes (Nome 1 / Nome 2) e dados pessoais da planilha não foram publicados. A tabela detalhada mostra apenas data, equipe, cidade, captação, valor e status.<br>
+      <b>Status dos contratos:</b> posição em 11/12/2026. Contratos ativos podem ser cancelados depois — por isso os números de setembro/outubro aqui diferem dos fechamentos publicados na época (ex.: setembro tinha 81 ativos em 30/09 e tem 51 em 11/12).
+    </p>
+  </section>
+
+  <footer>RAIO X • AUREON • Controle de Sala 2026 • Identidade oficial preto, dourado e branco</footer>
+</div>
+<script src="./sala-2026-dados.js"></script>
+<script src="./sala-2026.js"></script>
+</body>
+</html>

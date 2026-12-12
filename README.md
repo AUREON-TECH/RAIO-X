@@ -37,6 +37,23 @@ O RAIO X transforma dados da operação em leitura de performance, gestão de pe
 
 Base atualizada pela planilha oficial `Document(20260930-231444).csv` até **30/09/2026**.
 
+## Dados oficiais — Controle de Sala 2026 completo
+
+Base atualizada pela planilha oficial `Controle de sala` (TSExplorer, emitida em **11/12/2026**), cobrindo **01/01/2026 a 11/12/2026**. Painel completo em [`sala.html`](./sala.html), com KPIs, funil, evolução mensal, rankings e tabela anônima com filtros e exportação. Nomes de clientes não foram publicados.
+
+- **5.121 atendimentos**
+- **800 linhas com venda** (15,6% dos atendimentos)
+- **1.145 contratos/cotas** (646 ativos + 499 cancelados; cada ocorrência de `ATIVO` conta como uma venda ativa)
+- **R$ 98.545.816,04 em VGV geral** (R$ 53.620.617,28 ativo em linhas só-ativas; R$ 41.917.408,87 cancelado em linhas só-canceladas)
+- **R$ 123.182,27 de ticket médio**
+- **3.530 Q (68,9%)** e **1.565 NQ**
+- **4.872 encerrados** e **220 NoTour** (4,3%)
+- **11.448 brindes** — **R$ 938.232,02** (R$ 183,21 por casal)
+- Top promotor por atendimentos: **Ricardo Maltchik (374)**; top VGV: **Pedro Henrique Gomes Santos (R$ 7.683.380,00)**
+- Top cidade: **São Paulo (813 atendimentos; R$ 15.132.960,00)**; top captação: **Parque Dreams (3.425 atendimentos)**
+
+Status dos contratos na posição de 11/12/2026 — contratos ativos podem ser cancelados depois, por isso os números de setembro/outubro aqui diferem dos fechamentos publicados na época.
+
 - **455 casais**
 - **300 Q**
 - **152 NQ**
