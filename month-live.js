@@ -73,7 +73,7 @@
     const leader=lastConfirmedCaptain(rows,month)||null;
     const monthLeader=[...prom].sort((x,y)=>num(y.couples)-num(x.couples)||num(y.sales)-num(x.sales))[0];
     const winner=[...prom].filter(x=>num(x.couples)>=22).sort((x,y)=>num(y.couples)-num(x.couples))[0];
-    if($('missionText')){ const snap=prom[0]?.snapshot_at?new Date(prom[0].snapshot_at):null; const stamp=snap&&!isNaN(snap)?snap.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):String(prom[0]?.updated_on||'—').split('-').reverse().join('/'); $('missionText').innerHTML='<b>DADOS OFICIAIS</b> • '+esc(month.label)+' • atualizado em '+esc(stamp); }
+    if($('missionText')){ const snapMs=Math.max(0,...prom.map(r=>Date.parse(r.snapshot_at||'')||0)); const snap=snapMs?new Date(snapMs):null; const lastUpd=prom.map(r=>String(r.updated_on||'')).sort().pop()||'—'; const stamp=snap?snap.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):lastUpd.split('-').reverse().join('/'); $('missionText').innerHTML='<b>DADOS OFICIAIS</b> • '+esc(month.label)+' • atualizado em '+esc(stamp); }
     if($('heroLeaderName'))$('heroLeaderName').textContent=leader?.n||'Aguardando resultado semanal';
     if($('heroLeaderSub'))$('heroLeaderSub').textContent=leader?'CAPITÃO VIGENTE • '+fmtInt(leader.w)+' CASAIS • '+leader.period :'ÚLTIMO CAPITÃO • AGUARDANDO RESULTADO SEMANAL CONFIRMADO';
     if($('iCap'))$('iCap').textContent=leader?leader.n+' • '+fmtInt(leader.w)+' casais':'Aguardando dados da semana';
@@ -158,7 +158,7 @@
       {ref_month:'2026-10-01',label:'Outubro/2026'},
       {ref_month:'2026-09-01',label:'Setembro/2026'}
     ];
-    const combined=[...historical,...months.filter(m=>!historical.some(h=>h.ref_month===m.ref_month))];
+    const combined=[...historical,...months.filter(m=>!historical.some(h=>h.ref_month===m.ref_month))].sort((a,b)=>String(b.ref_month).localeCompare(String(a.ref_month)));
     select.innerHTML=combined.map(m=>'<option value="'+esc(m.ref_month)+'">'+esc(m.label)+'</option>').join('');
     select.value=selectedRef;
     select.onchange=()=>{
@@ -690,7 +690,7 @@
       const dailyRows=await rest('raiox_daily_totals?select=work_date,couples,sales,vgv,q,nq,snapshot_at&ref_month=eq.'+encodeURIComponent(month.ref_month)+'&order=work_date.asc',token)||[];
       if(requestId!==latestMonthRequest)return;
       officialDaily=dailyRows;
-      const weeklyHome=$('rxWeeklyHome');if(weeklyHome){const week=dailyRows.filter(d=>String(d.work_date)>='2026-11-23'&&String(d.work_date)<='2026-11-29');if(month.ref_month==='2026-11-01'&&week.length===7){weeklyHome.innerHTML='<small>ÚLTIMA SEMANA ENCERRADA • 23/11 a 29/11</small><div class="rx-week-grid">'+[['Casais',fmtInt(sum(week,'couples'))],['Vendas ativas',fmtInt(sum(week,'sales'))],['Conversão', (sum(week,'couples')?100*sum(week,'sales')/sum(week,'couples'):0).toFixed(1).replace('.',',')+'%'],['Capitã','Tamara • 19 casais']].map(x=>'<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('')+'</div>';}else weeklyHome.textContent='Resultado semanal: base completa indisponível.';}
+      const weeklyHome=$('rxWeeklyHome');if(weeklyHome){const byDate=new Map(dailyRows.map(d=>[String(d.work_date),d]));const dates=[...byDate.keys()].sort();const iso=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');let week=null,weekDays=null;for(let i=dates.length-1;i>=0;i--){const d=new Date(dates[i]+'T12:00:00');if(d.getDay()!==0)continue;const days=[];for(let k=6;k>=0;k--){const t=new Date(d);t.setDate(d.getDate()-k);days.push(iso(t));}if(days.every(x=>byDate.has(x))){week=days.map(x=>byDate.get(x));weekDays=days;break;}}if(week){const fmtD=s=>s.slice(8,10)+'/'+s.slice(5,7);const moneyW=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(n);weeklyHome.innerHTML='<small>ÚLTIMA SEMANA ENCERRADA • '+fmtD(weekDays[0])+' a '+fmtD(weekDays[6])+'</small><div class="rx-week-grid">'+[['Casais',fmtInt(sum(week,'couples'))],['Vendas ativas',fmtInt(sum(week,'sales'))],['Conversão',(sum(week,'couples')?100*sum(week,'sales')/sum(week,'couples'):0).toFixed(1).replace('.',',')+'%'],['VGV da semana',moneyW(sum(week,'vgv'))]].map(x=>'<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('')+'</div>';}else weeklyHome.textContent='Resultado semanal: aguardando uma semana completa (segunda a domingo) na base diária do mês.';}
 
       currentPerformanceRows=rows||[];
       updateCurrentMonthLabels(month);
