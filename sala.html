@@ -7,6 +7,19 @@
 <title>RAIO X — Controle de Sala 2026</title>
 <link rel="icon" href="./icon.svg">
 <link rel="stylesheet" href="./sala-2026.css">
+<style>
+/* RAIO X v163 — jornada (identidade oficial preto, dourado e branco) */
+.rx163-journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px;padding:10px;background:#101216;border:1px solid #d2a35b;border-radius:12px;box-sizing:border-box}
+.rx163-journey-title{grid-column:1/-1;font-size:11px;font-weight:800;letter-spacing:2px;color:#f1c77e;text-align:center}
+.rx163-journey a,.rx163-journey span.rx163-step{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 10px;font-size:13px;font-weight:800;color:#f4f3ef;text-decoration:none;background:#141414;border:1px solid #3a3a3a;border-radius:9px;box-sizing:border-box}
+.rx163-journey a:hover{background:#241c07;border-color:#d2a35b}
+.rx163-journey span.rx163-step.on{background:#d2a35b;border-color:#d2a35b;color:#0a0a0b}
+.rx163-journey .rx163-step-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#3a3a3a;color:#f4f3ef;font-size:13px;font-weight:800}
+.rx163-journey span.rx163-step.on .rx163-step-num{background:#0a0a0b;color:#d2a35b}
+.rx163-journey small{display:block;font-size:10px;font-weight:400;color:#cfc9b8}
+.rx163-journey span.rx163-step.on small{color:#241c07}
+@media(max-width:640px){.rx163-journey{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -20,6 +33,14 @@
     </div>
     <a class="btn ghost" href="./index.html">← Voltar ao RAIO X</a>
   </div>
+
+<nav class="rx163-journey" aria-label="Jornada RAIO X">
+  <span class="rx163-journey-title">SUA JORNADA • 2026</span>
+  <a href="./index.html"><span class="rx163-step-num">1</span><span>Início<small>Resultado da operação</small></span></a>
+  <a href="./index.html#sala"><span class="rx163-step-num">2</span><span>Sala<small>DREAMS HOUSE • ROMANTIC</small></span></a>
+  <a href="./index.html#rank"><span class="rx163-step-num">3</span><span>Análise<small>Ranking • gráficos • individual</small></span></a>
+  <span class="rx163-step on" aria-current="step"><span class="rx163-step-num">4</span><span>Ano 2026<small>Controle de Sala completo</small></span></span>
+</nav>
 
   <div class="hero">
     <h2>O ano inteiro da sala, <b>num só painel</b></h2>
