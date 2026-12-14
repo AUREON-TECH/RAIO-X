@@ -1184,11 +1184,17 @@ html body .app .nav-home{white-space:normal!important;font-size:12px!important;m
   function articleHTML(i){
     const a=rows.filter(r=>r[1]===i).sort((a,b)=>b[2]-a[2]||b[4]-a[4]);
     const weekly=[...a].sort((x,y)=>y[7]-x[7]||y[8]-x[8]||y[9]-x[9]||x[0].localeCompare(y[0],'pt-BR'));
-    const podium=(list,weeklyMode)=>'<ol class="rx-podium">'+list.slice(0,3).map((r,j)=>{
-      const n=r[weeklyMode?7:2];
-      return '<li><div><span class="rx-position">'+(j===0?'🏆 ':'')+(j+1)+'º</span><span>'+r[0]+'</span><strong>'+n+'</strong></div>'
-        +(weeklyMode?'':'<progress max="27" value="'+Math.min(27,n)+'"></progress><small>'+(n>=27?'Meta de 27 atingida':'Faltam '+(27-n)+' para 27')+'</small>')+'</li>';
-    }).join('')+'</ol>';
+    const podium=(list,weeklyMode)=>{
+      const tie=weeklyMode&&list.length>1&&list[0][7]===list[1][7]&&list[0][7]>0;
+      return '<ol class="rx-podium">'+list.slice(0,3).map((r,j)=>{
+        const n=r[weeklyMode?7:2];
+        const champ=j===0||(tie&&j===1);
+        const pos=tie&&j<2?1:j+1;
+        return '<li><div><span class="rx-position">'+(champ?'🏆 ':'')+pos+'º</span><span>'+r[0]+(tie&&j<2?' <em class="rx-tie">(empate)</em>':'')+'</span><strong>'+n+'</strong></div>'
+          +(weeklyMode?'':'<progress max="27" value="'+Math.min(27,n)+'"></progress><small>'+(n>=27?'Meta de 27 atingida':'Faltam '+(27-n)+' para 27')+'</small>')+'</li>';
+      }).join('')+'</ol>'
+      +(tie?'<small class="rx-tie-note">Empate na semana: '+list[0][0]+' e '+list[1][0]+' com '+list[0][7]+' casais cada.</small>':'');
+    };
     const sums=[2,3,4,5,6].map(k=>a.reduce((s,r)=>s+r[k],0));
     return '<article><h3>'+names[i]+'</h3>'
       +[0,1,2].map(k=>'<div class="rx-room-metric"><small>'+['Casais','Vendas','VGV'][k]+'</small><b>'
@@ -1202,18 +1208,37 @@ html body .app .nav-home{white-space:normal!important;font-size:12px!important;m
       +a.map((r,j)=>'<div>'+(j+1)+'. '+r[0]+' · '+r[2]+' casais · '+r[3]+' vendas</div>').join('')
       +'<p>Responsáveis: '+(i===0?'Felipe / Josyene / Adriano / Marlon':'Paulo Victor')+'</p></details></article>';
   }
+  function roomCardHTML(i){
+    const a=rows.filter(r=>r[1]===i);
+    const sums=[2,3,4].map(k=>a.reduce((s,r)=>s+r[k],0));
+    const weekly=[...a].sort((x,y)=>y[7]-x[7]||y[8]-x[8]||y[9]-x[9]||x[0].localeCompare(y[0],'pt-BR'));
+    const tie=weekly.length>1&&weekly[0][7]===weekly[1][7]&&weekly[0][7]>0;
+    const captain=tie?weekly[0][0]+' e '+weekly[1][0]+' (empate)':weekly[0][0];
+    return '<article class="rx-room-card"><h3>'+names[i]+'</h3>'
+      +'<div class="rx-card-nums">'
+      +'<div><small>Casais</small><b>'+sums[0]+'</b></div>'
+      +'<div><small>Vendas</small><b>'+sums[1]+'</b></div>'
+      +'<div><small>VGV</small><b>'+money(sums[2])+'</b></div>'
+      +'<div><small>Conversão</small><b>'+(100*sums[1]/sums[0]).toFixed(1).replace('.',',')+'%</b></div>'
+      +'</div>'
+      +'<div class="rx-card-captain"><small>🏆 CAPITÃO DA SEMANA · 07–13/12</small>'
+      +'<b>'+captain+'</b><span>'+weekly[0][7]+' casais na semana</span></div>'
+      +'<button type="button" class="rx-enter-room" data-enter="'+i+'">Entrar na sala '+names[i]+' →</button>'
+      +'</article>';
+  }
   function baseNote(){
     const t=[0,1].map(i=>rows.filter(r=>r[1]===i).reduce((s,r)=>s+r[2],0));
     return '<small class="rx-base-note">Base de 01–13/12/2026 • Semana: 07–13/12 (fechada) • Vendas: contratos ativos • Sala atribuída pela equipe cadastrada • '+(t[0]+t[1]+1)+' atendimentos no período = DREAMS HOUSE '+t[0]+' + ROMANTIC '+t[1]+' + 1 sem sala atribuída (Matheus Esley, 10/12).</small>';
   }
   function render(){
     if(!inside){
-      // HOME: só o resultado da DREAMS HOUSE, sem divisão e sem seletor de sala.
+      // HOME: as duas salas separadas, cada uma com resumo e capitão da semana.
       el.innerHTML='<b>DEZEMBRO • META GERAL R$ 22.810.000 • 1.080 CASAIS • 270 VENDAS</b>'
-        +'<div class="rx-room-single">'+articleHTML(0)+'</div>'
-        +'<button type="button" class="rx-enter-room">Entrar na sala →</button>'
+        +'<div class="rx-rooms-home">'+roomCardHTML(0)+roomCardHTML(1)+'</div>'
         +baseNote();
-      el.querySelector('.rx-enter-room').addEventListener('click',()=>{ inside=true; render(); });
+      el.querySelectorAll('[data-enter]').forEach(b=>b.addEventListener('click',()=>{
+        current=+b.dataset.enter; inside=true; render();
+      }));
       return;
     }
     // DENTRO DA SALA: seletor DREAMS HOUSE / ROMANTIC + voltar ao início.
@@ -1221,7 +1246,7 @@ html body .app .nav-home{white-space:normal!important;font-size:12px!important;m
       +'<div class="rx-room-tabs" role="tablist">'
       +names.map((name,i)=>'<button type="button" role="tab" data-room="'+i+'" aria-selected="'+(i===current)+'">'+name+'</button>').join('')
       +'</div><div class="rx-room-single">'+articleHTML(current)+'</div>'
-      +'<button type="button" class="rx-back-home">← Voltar ao Início</button>'
+      +'<button type="button" class="rx-back-home">← Voltar às salas</button>'
       +baseNote();
     el.querySelectorAll('[data-room]').forEach(b=>b.addEventListener('click',()=>{
       current=+b.dataset.room; render();
@@ -1249,5 +1274,21 @@ html body .app .nav-home{white-space:normal!important;font-size:12px!important;m
 #rxRooms .rx-podium progress{height:8px}
 #rxRooms .rx-qual-line{display:block;margin-top:10px;font-size:14px;font-weight:700;color:#cfe4f7}
 #rxRooms .rx-base-note{display:block;margin-top:10px;font-size:12.5px;line-height:1.5;color:#a9c9dc}
+</style><style id="rx-salas-v166">
+#rxRooms .rx-rooms-home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:10px 0}
+@media(max-width:700px){#rxRooms .rx-rooms-home{grid-template-columns:minmax(0,1fr)}}
+#rxRooms .rx-room-card{display:flex;flex-direction:column;gap:10px;padding:14px}
+#rxRooms .rx-room-card h3{text-align:center;color:#fff}
+#rxRooms .rx-card-nums{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#rxRooms .rx-card-nums>div{background:#0d182b;border:1px solid #2c4a6b;border-radius:8px;padding:8px 10px}
+#rxRooms .rx-card-nums small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:#9fc3e8;text-transform:uppercase}
+#rxRooms .rx-card-nums b{font-size:clamp(20px,3vw,30px);line-height:1.15;color:#fff;font-variant-numeric:tabular-nums}
+#rxRooms .rx-card-captain{background:#1a2c47;border:2px solid #b9974e;border-radius:8px;padding:10px 12px;text-align:center}
+#rxRooms .rx-card-captain small{display:block;font-size:12px;font-weight:900;letter-spacing:.06em;color:#ffcf72}
+#rxRooms .rx-card-captain b{display:block;font-size:clamp(18px,2.6vw,24px);color:#fff;margin:2px 0}
+#rxRooms .rx-card-captain span{font-size:13px;color:#cfe4f7}
+#rxRooms .rx-room-card .rx-enter-room{width:100%;margin:auto 0 0;background:#1768b7;color:#fff;border:1px solid #2c6ea8;border-radius:8px;cursor:pointer}
+#rxRooms .rx-tie{font-style:normal;color:#ffcf72;font-weight:800}
+#rxRooms .rx-tie-note{display:block;margin-top:6px;font-size:13px;font-weight:700;color:#ffcf72}
 </style></body>
 </html>
