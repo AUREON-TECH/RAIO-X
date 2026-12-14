@@ -1290,5 +1290,24 @@ html body .app .nav-home{white-space:normal!important;font-size:12px!important;m
 #rxRooms .rx-room-card .rx-enter-room{width:100%;margin:auto 0 0;background:#1768b7;color:#fff;border:1px solid #2c6ea8;border-radius:8px;cursor:pointer}
 #rxRooms .rx-tie{font-style:normal;color:#ffcf72;font-weight:800}
 #rxRooms .rx-tie-note{display:block;margin-top:6px;font-size:13px;font-weight:700;color:#ffcf72}
+</style><style id="rx-letras-v167">
+/* v167: letras e numeros certinhos — valor nunca quebra no meio */
+#rxRooms .rx-room-card{overflow-wrap:normal}
+#rxRooms .rx-card-nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#rxRooms .rx-card-nums>div{min-width:0;display:flex;flex-direction:column;justify-content:center}
+#rxRooms .rx-card-nums b{white-space:nowrap;overflow-wrap:normal;word-break:normal;font-size:clamp(16px,1.8vw,22px);letter-spacing:-.01em}
+#rxRooms .rx-card-nums small{white-space:nowrap}
+#rxRooms .rx-card-captain{min-width:0;display:flex;flex-direction:column;justify-content:center}
+#rxRooms .rx-card-captain b{font-size:clamp(16px,1.9vw,22px);line-height:1.2;text-wrap:balance}
+#rxRooms .rx-card-captain small,#rxRooms .rx-card-captain span{white-space:nowrap}
+#rxRooms .rx-room-card h3{white-space:nowrap}
+#rxRooms .rx-room-metric>b{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+#rxRooms .rx-podium li strong{white-space:nowrap}
+#rxRooms .rx-podium li>div{min-width:0}
+@media(max-width:700px){
+#rxRooms article.rx-room-card{grid-template-columns:minmax(0,1fr)}
+#rxRooms .rx-card-nums b{font-size:clamp(17px,5vw,22px)}
+#rxRooms .rx-card-captain b{font-size:clamp(17px,5vw,22px)}
+}
 </style></body>
 </html>
