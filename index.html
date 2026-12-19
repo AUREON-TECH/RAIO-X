@@ -1541,5 +1541,78 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #rxRooms .rx163-kpi small{white-space:nowrap}
 #rxRooms .rx163-chart h4,#rxRooms .rx163-team h4,#rxRooms .rx163-compare h4{white-space:nowrap}
 @media(max-width:700px){#rxRooms .rx163-kpi b{font-size:clamp(16px,5vw,22px)}}
-</style><style id="rx170-capital">#rxRooms .rx-rooms-home{grid-template-columns:repeat(3,minmax(0,1fr))!important}#rxRooms .rx-rooms-home article:nth-child(3){border-color:#35c48d!important;background:linear-gradient(145deg,#12352f,#101a32)!important}@media(max-width:900px){#rxRooms .rx-rooms-home{grid-template-columns:minmax(0,1fr)!important}}</style></body>
+</style><style id="rx170-capital">#rxRooms .rx-rooms-home{grid-template-columns:repeat(3,minmax(0,1fr))!important}#rxRooms .rx-rooms-home article:nth-child(3){border-color:#35c48d!important;background:linear-gradient(145deg,#12352f,#101a32)!important}@media(max-width:900px){#rxRooms .rx-rooms-home{grid-template-columns:minmax(0,1fr)!important}}</style>
+<style id="rx172-polish">
+/* v172: visual polish within original identity */
+.card{border-radius:14px!important}
+#rank .tw{display:none!important}
+#rx172Rank{margin-top:6px}
+#rx172Rank .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#rx172Rank .tabs button{flex:1;min-width:120px;min-height:46px;font:inherit;font-weight:800;font-size:14px;color:#eaf4ff;background:#14243d;border:1px solid #426487;border-radius:10px;cursor:pointer;padding:8px}
+#rx172Rank .tabs button[aria-pressed=true]{background:#1768b7;border-color:#4ed7ef}
+#rx172Rank .note{font-size:12.5px;color:#a9c9dc;line-height:1.5;margin:6px 0 10px}
+#rx172Rank .wrap{overflow-x:auto;border:1px solid #2c4a6b;border-radius:12px}
+#rx172Rank table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+#rx172Rank th{background:#102139;color:#9fc3e8;text-transform:uppercase;letter-spacing:.06em;font-size:11px;padding:10px 8px;text-align:right;white-space:nowrap}
+#rx172Rank th:nth-child(2){text-align:left}
+#rx172Rank td{padding:9px 8px;text-align:right;border-top:1px solid #1d3350;color:#eef5ff;font-variant-numeric:tabular-nums;white-space:nowrap}
+#rx172Rank td:nth-child(2){text-align:left;font-weight:700;white-space:normal}
+#rx172Rank tr.top1 td{background:#1a2c47}
+#rx172Rank .medal{font-size:16px}
+#rx172Rank .meta{display:inline-block;background:#14532d;color:#bbf7d0;border:1px solid #22c55e;border-radius:999px;padding:1px 8px;font-size:10px;font-weight:900;margin-left:6px;vertical-align:middle}
+#rx172Rank .good{color:#4ade80;font-weight:800}
+#rx172Rank .bad{color:#f87171;font-weight:800}
+#rx172Rank .rooms{color:#9fc3e8;font-size:11px;font-weight:600}
+@media(max-width:600px){#rx172Rank table{font-size:12.5px;min-width:560px}#rx172Rank .tabs button{min-width:calc(50% - 4px)}}
+</style>
+<script id="rx172-ranking">
+(function(){
+var ROWS=[["Adriano", 0, 8, 1, 94000.0, 4, 4, 4, 0, 0], ["Ana Caroline", 0, 15, 2, 172000.0, 9, 6, 5, 0, 0], ["Andr\u00e9", 0, 5, 0, 0, 3, 2, 1, 0, 0], ["Gabriel", 0, 1, 0, 0, 1, 0, 0, 0, 0], ["J\u00e9ssica", 0, 5, 0, 0, 4, 1, 1, 0, 0], ["Josyene", 0, 9, 2, 160100.0, 7, 2, 3, 0, 0], ["Larissa", 0, 15, 5, 446000.0, 8, 7, 4, 1, 92000.0], ["Leandra", 0, 2, 0, 0, 2, 0, 0, 0, 0], ["M\u00e1rcio", 0, 6, 1, 80000.0, 5, 1, 0, 0, 0], ["Marlon", 0, 17, 5, 438700.0, 10, 7, 10, 4, 346700.0], ["Matheus Domingos", 0, 18, 2, 157100.0, 13, 5, 4, 2, 157100.0], ["Matheus Esley", 0, 1, 0, 0, 1, 0, 0, 0, 0], ["Ot\u00e1vio", 0, 15, 0, 0, 8, 6, 4, 0, 0], ["Paulo Victor", 0, 12, 2, 176900.0, 5, 7, 1, 0, 0], ["Pedro Henrique", 0, 20, 6, 486000.0, 16, 4, 7, 1, 81000.0], ["Renan Marcondes", 0, 14, 1, 92000.0, 10, 4, 1, 0, 0], ["Renan Marques", 0, 40, 8, 679837.16, 23, 17, 9, 1, 77200.0], ["Ricardo", 0, 9, 2, 184000.0, 5, 4, 2, 2, 184000.0], ["Sheila", 0, 22, 1, 79900.0, 10, 12, 2, 0, 0], ["Suene", 0, 15, 0, 0, 10, 5, 2, 0, 0], ["Tamara", 0, 38, 5, 440000.0, 25, 13, 8, 3, 270000.0], ["Vinicius", 0, 31, 7, 620000.0, 19, 12, 6, 1, 92000.0], ["Ana Caroline", 1, 1, 0, 0, 0, 1, 0, 0, 0], ["Andr\u00e9", 1, 7, 2, 184000.0, 2, 5, 3, 2, 184000.0], ["Leandra", 1, 8, 0, 0, 4, 4, 4, 0, 0], ["Matheus Domingos", 1, 2, 2, 184000.0, 1, 1, 2, 2, 184000.0], ["Paulo Victor", 1, 3, 0, 0, 3, 0, 1, 0, 0], ["Renan Marcondes", 1, 14, 0, 0, 9, 5, 10, 0, 0], ["Ricardo", 1, 11, 0, 0, 5, 6, 4, 0, 0], ["Sheila", 1, 15, 2, 183900.0, 7, 8, 8, 1, 92000.0], ["Tamara", 1, 2, 0, 0, 1, 1, 2, 0, 0], ["Vinicius", 1, 1, 1, 92000.0, 0, 1, 1, 1, 92000.0], ["Leandra", 2, 1, 0, 0, 0, 0, 1, 0, 0], ["Matheus Domingos", 2, 3, 0, 0, 1, 0, 3, 0, 0], ["Paulo Victor", 2, 2, 0, 0, 1, 0, 2, 0, 0]];
+var NAMES=['DREAMS HOUSE','ROMANTIC','SALA CAPITAL'];
+var SHORT=['DREAMS','ROMANTIC','CAPITAL'];
+function agg(room){
+ var map={};
+ ROWS.forEach(function(r){
+  if(room!==null && r[1]!==room) return;
+  var g=map[r[0]]||(map[r[0]]={name:r[0],casais:0,vendas:0,vgv:0,q:0,nq:0,semana:0,rooms:{}});
+  g.casais+=r[2];g.vendas+=r[3];g.vgv+=r[4];g.q+=r[5];g.nq+=r[6];g.semana+=r[7];
+  g.rooms[r[1]]=(g.rooms[r[1]]||0)+r[2];
+ });
+ return Object.values(map).sort(function(a,b){return b.casais-a.casais||b.vendas-a.vendas||b.vgv-a.vgv});
+}
+function money(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')}
+function pct(v){return v.toFixed(1).replace('.',',')+'%'}
+function render(room){
+ var list=agg(room);
+ var tb=list.map(function(g,i){
+  var conv=g.casais?g.vendas/g.casais*100:0;
+  var medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1);
+  var meta=g.casais>=22?'<span class="meta">META 22 BATIDA!</span>':'';
+  var rooms=room===null?'<div class="rooms">'+Object.keys(g.rooms).map(function(k){return SHORT[k]+' '+g.rooms[k]}).join(' · ')+'</div>':'';
+  return '<tr class="'+(i===0?'top1':'')+'"><td class="medal">'+medal+'</td><td>'+g.name.toUpperCase()+meta+rooms+'</td><td><b>'+g.casais+'</b></td><td>'+g.semana+'</td><td>'+g.vendas+'</td><td>'+money(g.vgv)+'</td><td class="'+(conv>=15?'good':conv<8&&g.casais>=10?'bad':'')+'">'+pct(conv)+'</td><td>'+g.q+'</td></tr>';
+ }).join('');
+ var tot=list.reduce(function(s,g){return s+g.casais},0);
+ return '<div class="wrap"><table><thead><tr><th>#</th><th>Profissional</th><th>Casais</th><th>Semana 14–18/12</th><th>Vendas</th><th>VGV</th><th>Conv.</th><th>Q</th></tr></thead><tbody>'+tb+'</tbody></table></div><p class="note">Total neste recorte: <b>'+tot+' casais</b> • '+(room===null?'Geral = soma de todas as salas (DREAMS + ROMANTIC + CAPITAL), sem duplicar os 6 da Capital.':'Por sala = só o resultado feito nesta sala.')+' Vendas = contratos ATIVO.</p>';
+}
+function init(){
+ var sec=document.getElementById('rank'); if(!sec||document.getElementById('rx172Rank'))return;
+ var card=sec.querySelector('.card.pad'); if(!card)return;
+ var old=card.querySelector('.title'); if(old)old.style.display='none';
+ var div=document.createElement('div'); div.id='rx172Rank';
+ div.innerHTML='<h3 style="margin:4px 0">Ranking corrigido — dezembro</h3><p class="note">Geral conta <b>todos os casais independente da sala</b>; por sala conta <b>só o resultado feito ali</b>. Base: arquivos por sala emitidos em 19/12/2026 (DREAMS 01–18/12 • ROMANTIC 10–18/12 • CAPITAL 6 casais oficiais).</p><div class="tabs" role="group" aria-label="Recorte do ranking"></div><div id="rx172Body"></div>';
+ card.appendChild(div);
+ var tabs=div.querySelector('.tabs'), body=div.querySelector('#rx172Body');
+ var opts=[[null,'🏆 GERAL — todas as salas'],[0,'DREAMS HOUSE'],[1,'ROMANTIC'],[2,'SALA CAPITAL']];
+ opts.forEach(function(o,idx){
+  var b=document.createElement('button'); b.type='button'; b.textContent=o[1];
+  b.setAttribute('aria-pressed',String(idx===0));
+  b.onclick=function(){tabs.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');body.innerHTML=render(o[0]);};
+  tabs.appendChild(b);
+ });
+ body.innerHTML=render(null);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
 </html>
