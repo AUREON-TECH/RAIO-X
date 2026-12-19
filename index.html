@@ -1181,6 +1181,7 @@ function init(){
   el.id='rxRooms';
   host.append(el);
   const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+  const moneyShort=n=>n>=1000000?'R$ '+(n/1000000).toFixed(2).replace('.',',')+' mi':(n>=1000?'R$ '+Math.round(n/1000)+' mil':money(n));
   const norm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
   const fmtPct=v=>v.toFixed(1).replace('.',',')+'%';
   const sum=(a,k)=>a.reduce((s,r)=>s+r[k],0);
@@ -1326,9 +1327,9 @@ function init(){
     return '<article class="rx-room-card"><h3>'+names[i]+'</h3>'
       +'<div class="rx-card-nums">'
       +'<div><small>Casais</small><b>'+st.casais+'</b></div>'
-      +'<div><small>Vendas</small><b>'+(i===2?'a confirmar':st.vendas)+'</b></div>'
-      +'<div><small>VGV</small><b>'+(i===2?'a confirmar':money(st.vgv))+'</b></div>'
-      +'<div><small>Conversão</small><b>'+(i===2?'a confirmar':fmtPct(conv))+'</b></div>'
+      +'<div><small>Vendas</small><b class="'+(i===2?'rx-pend':'')+'">'+(i===2?'a confirmar':st.vendas)+'</b></div>'
+      +'<div><small>VGV</small><b class="'+(i===2?'rx-pend':'')+'" title="'+(i===2?'a confirmar':money(st.vgv))+'">'+(i===2?'a confirmar':moneyShort(st.vgv))+'</b>'+(i===2?'':'<span class="rx-exact">'+money(st.vgv)+'</span>')+'</div>'
+      +'<div><small>Conv.</small><b class="'+(i===2?'rx-pend':'')+'">'+(i===2?'a confirmar':fmtPct(conv))+'</b></div>'
       +'</div>'
       +'<div class="rx-card-captain"><small>🏆 CAPITÃO DA SEMANA · 14–18/12</small>'
       +'<b>'+captain+'</b><span>'+weekly[0][7]+' casais na semana</span></div>'
@@ -1614,5 +1615,50 @@ function init(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+
+<style id="rx173-enquadre">
+/* v173: enquadramento — nada cortado, nada sobreposto, em nenhuma largura */
+/* Home: 3 salas lado a lado no desktop, empilhadas no celular */
+#rxRooms .rx-rooms-home{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;align-items:stretch}
+@media(max-width:1020px){#rxRooms .rx-rooms-home{grid-template-columns:minmax(0,1fr)!important}}
+/* Card da sala: coluna unica (anula a grade antiga de 2 colunas do article) */
+#rxRooms article.rx-room-card{display:flex!important;flex-direction:column!important;gap:10px;padding:14px!important;min-width:0;height:100%;box-sizing:border-box}
+#rxRooms article.rx-room-card>*{min-width:0;max-width:100%}
+#rxRooms .rx-room-card h3{white-space:normal;text-wrap:balance;font-size:clamp(17px,1.7vw,24px)!important;margin:2px 0 0!important}
+/* KPIs 2x2 dentro do card */
+#rxRooms .rx-card-nums{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px}
+#rxRooms .rx-card-nums>div{min-width:0;padding:9px 10px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+#rxRooms .rx-card-nums small{white-space:nowrap;font-size:11px;letter-spacing:.06em}
+#rxRooms .rx-card-nums b{white-space:nowrap;font-size:clamp(17px,1.55vw,23px)!important;line-height:1.2}
+#rxRooms .rx-card-nums b.rx-pend{font-size:clamp(13px,1.15vw,16px)!important;color:#ffcf72}
+#rxRooms .rx-card-nums .rx-exact{display:block;font-size:11px;color:#a9c6de;white-space:nowrap;margin-top:2px}
+/* Capitao: bloco proprio, largura total, texto inteiro */
+#rxRooms .rx-card-captain{width:100%;box-sizing:border-box;min-width:0;padding:11px 10px;text-align:center}
+#rxRooms .rx-card-captain small{white-space:normal;text-wrap:balance;font-size:11.5px;letter-spacing:.04em;line-height:1.35}
+#rxRooms .rx-card-captain b{white-space:normal;text-wrap:balance;font-size:clamp(17px,1.6vw,23px)!important;line-height:1.2}
+#rxRooms .rx-card-captain span{white-space:normal;font-size:12.5px}
+#rxRooms .rx-room-card .rx-enter-room{width:100%;margin-top:auto;min-height:46px;white-space:normal;text-wrap:balance;padding:10px 8px}
+/* Dentro da sala: KPIs, graficos, podios e comparativo sem corte */
+#rxRooms .rx163-kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+#rxRooms .rx163-kpi{min-width:0;overflow:hidden}
+#rxRooms .rx163-kpi b{white-space:nowrap;font-size:clamp(16px,1.9vw,26px)}
+#rxRooms .rx163-bar{grid-template-columns:minmax(70px,96px) minmax(0,1fr) auto}
+#rxRooms .rx163-bar-val{white-space:nowrap}
+#rxRooms .rx-podium li>div{grid-template-columns:auto minmax(0,1fr) auto}
+#rxRooms .rx-podium li strong{white-space:nowrap}
+#rxRooms .rx163-table-wrap,#rx172Rank .wrap{overflow-x:auto;max-width:100%}
+#rxRooms .rx163-journey button,#rxRooms .rx163-journey a{min-width:0}
+#rxRooms .rx163-journey small{white-space:normal}
+#rxEntryMenu button{white-space:normal;text-wrap:balance;line-height:1.2}
+/* Celular ~360px */
+@media(max-width:600px){
+ #rxRooms article.rx-room-card{padding:11px!important}
+ #rxRooms .rx-card-nums b{font-size:19px!important}
+ #rxRooms .rx-card-nums b.rx-pend{font-size:14px!important}
+ #rxRooms .rx-card-captain b{font-size:19px!important}
+ #rxRooms .rx163-journey{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #rxRooms .rx163-bar{grid-template-columns:minmax(58px,76px) minmax(0,1fr) auto;gap:6px}
+}
+</style>
 </body>
 </html>
