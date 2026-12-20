@@ -1707,5 +1707,23 @@ html body #cin .mission{flex-shrink:1!important;min-width:0!important;width:min(
 #rxRooms .rx-card-nums b.rx-pend{font-size:clamp(15px,1.35vw,18px)!important}
 @media(max-width:600px){#rxRooms .rx-card-nums>div{min-height:68px}#rxRooms .rx-card-nums b.rx-pend{font-size:15px!important}}
 </style>
+<style id="rx178-enquadre-total">
+/* v178: tabela da equipe em largura total — sala nao fica mais travada em 920px */
+html body #cin .mission:has(#rxRooms){width:min(1440px,100%)!important;max-width:1440px!important}
+#rxRooms .rx-room-single{width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box}
+#rxRooms .rx163-team,#rxRooms #rx163TeamWrap{width:100%!important;max-width:100%!important;box-sizing:border-box}
+#rxRooms .rx163-team-controls{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;width:100%;box-sizing:border-box}
+#rxRooms .rx163-team-controls>*{min-width:0;box-sizing:border-box}
+#rxRooms .rx163-table-wrap,#rx172Rank .wrap{width:100%!important;max-width:100%!important;box-sizing:border-box;scrollbar-gutter:stable}
+#rxRooms .rx163-table,#rx172Rank table{width:100%!important}
+#rxRooms .rx163-table th:last-child,#rxRooms .rx163-table td:last-child,#rx172Rank th:last-child,#rx172Rank td:last-child{padding-right:18px!important}
+#cin .hero-leader,#cin .mgrid{width:100%!important;max-width:1440px!important;box-sizing:border-box}
+.app{width:min(1440px,100%)!important}
+@media(max-width:700px){
+ #rxRooms .rx163-team-controls{grid-template-columns:minmax(0,1fr) auto}
+ #rxRooms .rx163-team-controls .rx163-search{grid-column:1/-1}
+ #rxRooms .rx163-table,#rx172Rank table{min-width:620px}
+}
+</style>
 </body>
 </html>
