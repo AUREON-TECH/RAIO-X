@@ -1993,5 +1993,13 @@ body:has(#cin:not(.hide)) #raioxAppShell .app .top{visibility:hidden!important}
  .rx163-export{width:100%!important}
 }
 </style>
-<style id="raiox-v185-fix">@media(max-width:640px){#rxEntryMenu{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body #rxEntryMenu button{white-space:nowrap!important;word-break:normal!important;font-size:12.5px!important;padding:8px 2px!important;overflow:hidden}}</style></body>
+<style id="raiox-v185-fix">@media(max-width:640px){#rxEntryMenu{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body #rxEntryMenu button{white-space:nowrap!important;word-break:normal!important;font-size:12.5px!important;padding:8px 2px!important;overflow:hidden}}</style><style id="raiox-v186-capital-visivel">
+/* v186: as 3 salas juntas e obvias na home — SALA CAPITAL nao fica abaixo da dobra */
+#rxRooms{order:0!important}
+#rx183Summary{order:1!important}
+#cin #rxRooms .rx-rooms-home{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#cin #rxRooms .rx-room-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:1100px){#cin #rxRooms .rx-rooms-home{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:640px){#cin #rxRooms .rx-room-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}.rx-room-tabs button{font-size:12px!important;padding:8px 2px!important;white-space:normal!important}}
+</style></body>
 </html>
