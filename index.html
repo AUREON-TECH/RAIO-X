@@ -548,13 +548,13 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 <script src="./area-data.js" defer></script>
 <script src="./fx-data.js" defer></script>
-<script src="./app.js?v=157" defer></script>
+<script src="./app.js?v=189" defer></script>
 <script src="./fx-engine.js" defer></script>
 <script src="./sales-count-fix.js" defer></script>
 <script src="./month-live.js?v=157" defer></script>
 <script src="./gestao-rafael.js?v=6" defer></script>
 <script>
-if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", {scope:"./"}).catch(console.error)); }
+if ("serviceWorker" in navigator) { let rxReloaded=false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (rxReloaded || sessionStorage.getItem("rx189-reloaded")) return; rxReloaded=true; sessionStorage.setItem("rx189-reloaded","1"); location.reload(); }); window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=189", {scope:"./", updateViaCache:"none"}).then(r=>r.update()).catch(console.error)); }
 </script>
 
 <style id="rank-mobile-controls-v4">
