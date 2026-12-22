@@ -71,7 +71,7 @@
     <h2>Evolução <span>mensal</span></h2>
     <p class="sub">VGV por mês — julho foi o melhor mês do ano.</p>
     <div class="month-chart" id="monthChart"></div>
-    <div class="table-wrap" style="margin-top:14px;max-height:340px">
+    <div class="table-wrap" style="margin-top:14px;max-height:none">
       <table id="monthTable">
         <thead><tr><th>Mês</th><th class="num">Atend.</th><th class="num">Q</th><th class="num">Vendas</th><th class="num">Cotas</th><th class="num">Ativas</th><th class="num">Cancel.</th><th class="num">VGV</th></tr></thead>
         <tbody></tbody>
@@ -89,7 +89,7 @@
       <button type="button" data-rank="cidades" aria-pressed="false">Cidades</button>
       <button type="button" data-rank="captacao" aria-pressed="false">Captação</button>
     </div>
-    <div class="table-wrap" style="max-height:480px">
+    <div class="table-wrap" style="max-height:none">
       <table id="rankTable"><thead></thead><tbody></tbody></table>
     </div>
     <p class="notes" id="rankNote" style="margin-top:10px"></p>
@@ -98,7 +98,7 @@
   <section class="card">
     <h2>Brindes <span>efetivos</span></h2>
     <p class="sub">Quantidade = campo TOTAL do relatório; valor = preço unitário × TOTAL.</p>
-    <div class="table-wrap" style="max-height:340px">
+    <div class="table-wrap" style="max-height:none">
       <table id="giftTable">
         <thead><tr><th>Brinde</th><th class="num">Qtd.</th><th class="num">Valor</th></tr></thead>
         <tbody></tbody>
@@ -349,5 +349,37 @@ body #cin #rxRooms progress::-webkit-progress-value{background:linear-gradient(9
 .app .top .month-switch,.app .top select{background:#1a1a1a!important;color:#fff!important}</style><script id="rx182-aureon">(()=>{function fix(){const b=document.querySelector('#rxRooms>b');
 if(b&&!b.dataset.rx182){b.dataset.rx182='1';b.innerHTML='DEZEMBRO ATÉ 21/12 • 472 CASAIS • 69 VENDAS • VGV R$ 5.994.837<br><span style="color:#b8b3a7;font-size:.78em;letter-spacing:.04em">META GERAL R$ 22.810.000 • 1.080 CASAIS • 270 VENDAS</span>'}
 document.querySelectorAll('.rx-room-card').forEach(c=>{if(/SALA CAPITAL/.test(c.querySelector('h3')?.textContent||'')&&!c.querySelector('.rx-capital-note')){const n=document.createElement('span');n.className='rx-capital-note';n.textContent='1 venda confirmada · vendas dos 6 primeiros a confirmar';c.querySelector('.rx-card-captain')?.after(n)}})}
-new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix()})();</script></body>
+new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix()})();</script><style id="rx184-sem-corte">
+/* v184: nenhum corte — tabela sem altura interna, capitão sem buraco, âncora com respiro */
+html{scroll-padding-top:28px!important}
+#rxRooms,#rx183Summary,#rx172Rank,.rx-room-single,.rx163-team,.rx163-podiums,.rx163-charts,.app .sec,.rx183-panel{scroll-margin-top:28px!important}
+.rx163-podiums,.rx163-charts{align-items:start!important}
+.rx-podium-card,.rx163-chart{height:auto!important;min-height:0!important}
+/* tabela: página rola, linha nunca cortada no meio */
+.rx163-table-wrap,#rx172Rank .wrap,.tw,.table-wrap{max-height:none!important;overflow-y:visible!important;overflow-x:auto!important;scrollbar-gutter:auto!important}
+@media(min-width:761px){
+ .rx163-table-wrap,#rx172Rank .wrap,.tw,.table-wrap{overflow:visible!important}
+ .rx163-table thead th,#rx172Rank thead th,.tw thead th,.table-wrap thead th{position:sticky!important;top:0!important;z-index:20!important}
+}
+@media(max-width:760px){
+ .rx163-table thead th,#rx172Rank thead th,.tw thead th,.table-wrap thead th{position:static!important}
+ .rx163-podiums,.rx163-charts{grid-template-columns:1fr!important}
+}
+/* barras de progresso sempre inteiras, com rótulo e valor */
+.rx163-bar{overflow:visible!important}
+.rx163-chart,.rx-room-single article{overflow:visible!important}
+body{padding-bottom:28px!important}
+.rx163-podiums{align-items:stretch!important}
+.rx-podium-card{display:flex!important;flex-direction:column!important}
+.rx-podium{flex:1!important;grid-auto-rows:1fr!important}
+.rx-podium li{display:flex!important;flex-direction:column!important;justify-content:center!important}
+body:has(#cin:not(.hide)) #raioxAppShell .app .top{visibility:hidden!important}
+@media(max-width:760px){
+ .rx163-team-controls{grid-template-columns:minmax(0,1fr)!important}
+ .rx163-search{grid-column:1/-1!important}
+ .rx163-sort{min-width:0!important;width:100%!important}
+ .rx163-export{width:100%!important}
+}
+</style>
+</body>
 </html>

@@ -1961,5 +1961,37 @@ d.innerHTML='<h3>Gráficos — dezembro até 21/12</h3><p>Top 10 profissionais p
 sec.prepend(d);}
 function run(){summary();individual();analytics()}
 new MutationObserver(run).observe(document.body,{childList:true,subtree:true});run();})();
-</script></body>
+</script><style id="rx184-sem-corte">
+/* v184: nenhum corte — tabela sem altura interna, capitão sem buraco, âncora com respiro */
+html{scroll-padding-top:28px!important}
+#rxRooms,#rx183Summary,#rx172Rank,.rx-room-single,.rx163-team,.rx163-podiums,.rx163-charts,.app .sec,.rx183-panel{scroll-margin-top:28px!important}
+.rx163-podiums,.rx163-charts{align-items:start!important}
+.rx-podium-card,.rx163-chart{height:auto!important;min-height:0!important}
+/* tabela: página rola, linha nunca cortada no meio */
+.rx163-table-wrap,#rx172Rank .wrap,.tw,.table-wrap{max-height:none!important;overflow-y:visible!important;overflow-x:auto!important;scrollbar-gutter:auto!important}
+@media(min-width:761px){
+ .rx163-table-wrap,#rx172Rank .wrap,.tw,.table-wrap{overflow:visible!important}
+ .rx163-table thead th,#rx172Rank thead th,.tw thead th,.table-wrap thead th{position:sticky!important;top:0!important;z-index:20!important}
+}
+@media(max-width:760px){
+ .rx163-table thead th,#rx172Rank thead th,.tw thead th,.table-wrap thead th{position:static!important}
+ .rx163-podiums,.rx163-charts{grid-template-columns:1fr!important}
+}
+/* barras de progresso sempre inteiras, com rótulo e valor */
+.rx163-bar{overflow:visible!important}
+.rx163-chart,.rx-room-single article{overflow:visible!important}
+body{padding-bottom:28px!important}
+.rx163-podiums{align-items:stretch!important}
+.rx-podium-card{display:flex!important;flex-direction:column!important}
+.rx-podium{flex:1!important;grid-auto-rows:1fr!important}
+.rx-podium li{display:flex!important;flex-direction:column!important;justify-content:center!important}
+body:has(#cin:not(.hide)) #raioxAppShell .app .top{visibility:hidden!important}
+@media(max-width:760px){
+ .rx163-team-controls{grid-template-columns:minmax(0,1fr)!important}
+ .rx163-search{grid-column:1/-1!important}
+ .rx163-sort{min-width:0!important;width:100%!important}
+ .rx163-export{width:100%!important}
+}
+</style>
+</body>
 </html>
