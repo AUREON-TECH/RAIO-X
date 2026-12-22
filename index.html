@@ -1209,15 +1209,17 @@ function init(){
       +'</nav>';
   }
   function podium(list,weeklyMode){
-    const tie=weeklyMode&&list.length>1&&list[0][7]===list[1][7]&&list[0][7]>0;
-    return '<ol class="rx-podium">'+list.slice(0,3).map((r,j)=>{
-      const n=r[weeklyMode?7:2];
-      const champ=j===0||(tie&&j===1);
-      const pos=tie&&j<2?1:j+1;
-      return '<li><div><span class="rx-position">'+(champ?'🏆 ':'')+pos+'º</span><span>'+r[0]+(tie&&j<2?' <em class="rx-tie">(empate)</em>':'')+'</span><strong>'+n+'</strong></div>'
+    const idx=weeklyMode?7:2;
+    let pos=0, prev=null;
+    const items=list.slice(0,3).map((r,j)=>{
+      const n=r[idx];
+      if(j===0||n!==prev){pos=j+1;prev=n;}
+      const tied=(j>0&&list[j-1][idx]===n)||(j<2&&list[j+1]&&list[j+1][idx]===n);
+      return '<li><div><span class="rx-position">'+(pos===1?'🏆 ':'')+pos+'º'+(tied?' =':'')+'</span><span>'+r[0]+(tied?' <em class="rx-tie">(empate)</em>':'')+'</span><strong>'+n+' casais</strong></div>'
         +(weeklyMode?'':'<progress max="27" value="'+Math.min(27,n)+'"></progress><small>'+(n>=27?'Meta de 27 atingida':'Faltam '+(27-n)+' para 27')+'</small>')+'</li>';
-    }).join('')+'</ol>'
-      +(tie?'<small class="rx-tie-note">Empate na semana: '+list[0][0]+' e '+list[1][0]+' com '+list[0][7]+' casais cada.</small>':'');
+    }).join('');
+    return '<ol class="rx-podium">'+items+'</ol>'
+      +'<small class="rx-tie-note">Posição só por casais'+(weeklyMode?' na semana 14–21/12':' no mês')+'; empate divide a posição.</small>';
   }
   function teamRows(i){
     const st=stats(i);
@@ -1231,22 +1233,35 @@ function init(){
     list.sort((a,b)=>{
       const va=fn(a), vb=fn(b);
       const c=(typeof va==='string')?va.localeCompare(vb,'pt-BR'):va-vb;
-      return c*sortDir||a[0].localeCompare(b[0],'pt-BR');
+      // Desempate visual declarado: vendas -> VGV -> casais -> nome.
+      // A posicao, porem, e so pelo criterio escolhido: empate divide a posicao.
+      return c*sortDir||b[3]-a[3]||b[4]-a[4]||b[2]-a[2]||a[0].localeCompare(b[0],'pt-BR');
     });
     return {list, total:st.list.length};
   }
+  const RANK_LABELS={casais:'CASAIS',semana:'CASAIS NA SEMANA 14–21/12',vendas:'VENDAS',vgv:'VGV',conv:'CONVERSÃO',q:'QUALIFICADOS (Q)',nq:'NÃO QUALIFICADOS (NQ)',nome:'NOME (A–Z)'};
   function teamTableHTML(i){
     const {list,total}=teamRows(i);
     const arrow=k=>sortKey===k?(sortDir===1?' ▲':' ▼'):'';
-    const th=(k,label)=>'<th data-sort="'+k+'">'+label+arrow(k)+'</th>';
+    const th=(k,label)=>'<th data-sort="'+k+'" title="Ordenar por '+label+'">'+label+arrow(k)+'</th>';
+    const keyVal=r=>({casais:r[2],semana:r[7],vendas:r[3],vgv:r[4],q:r[5],nq:r[6],conv:r[2]?r[3]/r[2]:0,nome:r[0]})[sortKey];
+    let pos=0, prev=null;
     const body=list.map((r,j)=>{
       const conv=r[2]?fmtPct(100*r[3]/r[2]):'—';
-      return '<tr><td>'+(j+1)+'º</td><td>'+r[0]+'</td><td>'+r[2]+'</td><td>'+r[7]+'</td><td>'+r[3]+'</td><td>'+money(r[4])+'</td><td>'+r[5]+'</td><td>'+r[6]+'</td><td>'+conv+'</td></tr>';
+      const v=keyVal(r);
+      if(j===0||v!==prev){pos=j+1;prev=v;}
+      const tied=(j>0&&keyVal(list[j-1])===v)||(j<list.length-1&&keyVal(list[j+1])===v);
+      const posTxt=sortKey==='nome'?(j+1)+'º':pos+'º'+(tied?' <span class="rx192-tie" title="Empate no critério: mesma posição">=</span>':'');
+      return '<tr><td>'+posTxt+'</td><td>'+r[0]+'</td><td>'+r[2]+'</td><td>'+r[7]+'</td><td>'+r[3]+'</td><td>'+money(r[4])+'</td><td>'+r[5]+'</td><td>'+r[6]+'</td><td>'+conv+'</td></tr>';
     }).join('');
-    return '<div class="rx163-table-wrap"><table class="rx163-table"><thead><tr>'
+    const btns=[['casais','Casais'],['vendas','Vendas'],['vgv','VGV'],['conv','Conversão'],['semana','Semana']].map(([k,l])=>'<button type="button" data-rank-sort="'+k+'" aria-pressed="'+(sortKey===k)+'">'+l+'</button>').join('');
+    const banner='<div class="rx192-criterion"><b>🏆 RANKING POR '+(RANK_LABELS[sortKey]||'CASAIS')+'</b>'
+      +'<span>A posição é só por este critério — empate divide a posição (=). Vendas contam todas, inclusive canceladas.</span>'
+      +'<div class="rx192-sortbtns" role="group" aria-label="Critério do ranking">'+btns+'</div></div>';
+    return banner+'<div class="rx163-table-wrap"><table class="rx163-table"><thead><tr>'
       +'<th>#</th>'+th('nome','Profissional')+th('casais','Casais')+th('semana','Semana')+th('vendas','Vendas')+th('vgv','VGV')+th('q','Q')+th('nq','NQ')+th('conv','Conv.')
       +'</tr></thead><tbody>'+(body||'<tr><td colspan="9">Nenhum profissional encontrado para essa busca.</td></tr>')+'</tbody></table></div>'
-      +'<small class="rx163-count">Mostrando '+list.length+' de '+total+' profissionais • Toque no título da coluna para ordenar</small>';
+      +'<small class="rx163-count">Mostrando '+list.length+' de '+total+' profissionais • Critério atual: <b>'+(RANK_LABELS[sortKey]||'CASAIS')+'</b> • Toque num critério acima ou no título da coluna para reordenar — a posição recalcula na hora</small>';
   }
   function teamCSV(i){
     const {list}=teamRows(i);
@@ -1288,11 +1303,11 @@ function init(){
       +'</div>'
       +'<div class="rx163-charts">'+funnel+week+'</div>'
       +'<div class="rx163-podiums">'
-      +'<div class="rx-room-metric rx-podium-card"><small>CAPITÃO DA SEMANA · 14–21/12</small>'+podium(weekly,true)+'</div>'
-      +'<div class="rx-room-metric rx-podium-card"><small>LIVRE DO MÊS · CORRIDA AOS 27</small>'+podium(a,false)
+      +'<div class="rx-room-metric rx-podium-card"><small>CAPITÃO DA SEMANA · 14–21/12 · MAIS CASAIS NA SEMANA</small>'+podium(weekly,true)+'</div>'
+      +'<div class="rx-room-metric rx-podium-card"><small>LIVRE DO MÊS · CORRIDA AOS 27 · MAIS CASAIS NO MÊS</small>'+podium(a,false)
       +'<small>Vence quem atingir 27 casais primeiro.</small></div>'
       +'</div>'
-      +'<div class="rx163-team"><h4>Equipe — dezembro</h4>'
+      +'<div class="rx163-team"><h4>Equipe — dezembro · ranking da sala</h4>'
       +'<div class="rx163-team-controls">'
       +'<input type="search" class="rx163-search" placeholder="Buscar profissional…" aria-label="Buscar profissional" value="">'
       +'<select class="rx163-sort" aria-label="Ordenar equipe"><option value="casais">Ordenar: Casais</option><option value="semana">Ordenar: Semana</option><option value="vendas">Ordenar: Vendas</option><option value="vgv">Ordenar: VGV</option><option value="conv">Ordenar: Conversão</option><option value="nome">Ordenar: Nome (A–Z)</option></select>'
@@ -1379,6 +1394,8 @@ function init(){
     const tab=e.target.closest('[data-room]');
     if(tab){ current=+tab.dataset.room; render(); return; }
     if(e.target.closest('.rx-back-home')){ goHome(); return; }
+    const rb=e.target.closest('[data-rank-sort]');
+    if(rb){ sortKey=rb.dataset.rankSort; sortDir=-1; renderTeam(); return; }
     const th=e.target.closest('th[data-sort]');
     if(th){
       const k=th.dataset.sort;
@@ -1579,28 +1596,39 @@ function agg(room){
   g.casais+=r[2];g.vendas+=r[3];g.vgv+=r[4];g.q+=r[5];g.nq+=r[6];g.semana+=r[7];
   g.rooms[r[1]]=(g.rooms[r[1]]||0)+r[2];
  });
- return Object.values(map).sort(function(a,b){return b.casais-a.casais||b.vendas-a.vendas||b.vgv-a.vgv});
+ return Object.values(map);
 }
 function money(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')}
 function pct(v){return v.toFixed(1).replace('.',',')+'%'}
+var sortKey='casais', currentRoom=null;
+var LABELS={casais:'CASAIS',semana:'CASAIS NA SEMANA 14–21/12',vendas:'VENDAS',vgv:'VGV',conv:'CONVERSÃO',q:'QUALIFICADOS (Q)',nq:'NÃO QUALIFICADOS (NQ)'};
+function keyVal(g){return {casais:g.casais,semana:g.semana,vendas:g.vendas,vgv:g.vgv,q:g.q,nq:g.nq,conv:g.casais?g.vendas/g.casais:0}[sortKey];}
 function render(room){
- var list=agg(room);
+ currentRoom=room;
+ var list=agg(room).sort(function(a,b){return keyVal(b)-keyVal(a)||b.vendas-a.vendas||b.vgv-a.vgv||b.casais-a.casais||a.name.localeCompare(b.name,'pt-BR');});
+ var pos=0, prev=null;
  var tb=list.map(function(g,i){
   var conv=g.casais?g.vendas/g.casais*100:0;
-  var medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1);
+  var v=keyVal(g);
+  if(i===0||v!==prev){pos=i+1;prev=v;}
+  var tied=(i>0&&keyVal(list[i-1])===v)||(i<list.length-1&&keyVal(list[i+1])===v);
+  var medal=(pos===1?'🥇':pos===2?'🥈':pos===3?'🥉':'')+pos+'º'+(tied?' <span class="rx192-tie" title="Empate no critério: mesma posição">=</span>':'');
   var meta=g.casais>=22?'<span class="meta">META 22 BATIDA!</span>':'';
   var rooms=room===null?'<div class="rooms">'+Object.keys(g.rooms).map(function(k){return SHORT[k]+' '+g.rooms[k]}).join(' · ')+'</div>':'';
-  return '<tr class="'+(i===0?'top1':'')+'"><td class="medal">'+medal+'</td><td>'+g.name.toUpperCase()+meta+rooms+'</td><td><b>'+g.casais+'</b></td><td>'+g.semana+'</td><td>'+g.vendas+'</td><td>'+money(g.vgv)+'</td><td class="'+(conv>=15?'good':conv<8&&g.casais>=10?'bad':'')+'">'+pct(conv)+'</td><td>'+g.q+'</td></tr>';
+  return '<tr class="'+(pos===1?'top1':'')+'"><td class="medal">'+medal+'</td><td>'+g.name.toUpperCase()+meta+rooms+'</td><td><b>'+g.casais+'</b></td><td>'+g.semana+'</td><td>'+g.vendas+'</td><td>'+money(g.vgv)+'</td><td class="'+(conv>=15?'good':conv<8&&g.casais>=10?'bad':'')+'">'+pct(conv)+'</td><td>'+g.q+'</td><td>'+g.nq+'</td></tr>';
  }).join('');
  var tot=list.reduce(function(s,g){return s+g.casais},0);
- return '<div class="wrap"><table><thead><tr><th>#</th><th>Profissional</th><th>Casais</th><th>Semana 14–21/12</th><th>Vendas</th><th>VGV</th><th>Conv.</th><th>Q</th></tr></thead><tbody>'+tb+'</tbody></table></div><p class="note">Total neste recorte: <b>'+tot+' casais</b> • '+(room===null?'Geral = soma de todas as salas (DREAMS + ROMANTIC + CAPITAL), sem duplicar os 6 primeiros da Capital.':'Por sala = só o resultado feito nesta sala.')+' Vendas contam todas, inclusive canceladas.</p>';
+ var btns=[['casais','Casais'],['vendas','Vendas'],['vgv','VGV'],['conv','Conversão'],['semana','Semana']].map(function(o){return '<button type="button" data-rx172-sort="'+o[0]+'" aria-pressed="'+(sortKey===o[0])+'">'+o[1]+'</button>';}).join('');
+ var banner='<div class="rx192-criterion"><b>🏆 RANKING POR '+LABELS[sortKey]+'</b><span>A posição é só por este critério — empate divide a posição (=). Vendas contam todas, inclusive canceladas.</span><div class="rx192-sortbtns" role="group" aria-label="Critério do ranking">'+btns+'</div></div>';
+ var th=function(k,label){return '<th data-rx172-th="'+k+'" title="Ordenar por '+label+'" style="cursor:pointer">'+label+(sortKey===k?' ▼':'')+'</th>';};
+ return banner+'<div class="wrap"><table><thead><tr><th>#</th><th>Profissional</th>'+th('casais','Casais')+th('semana','Semana 14–21/12')+th('vendas','Vendas')+th('vgv','VGV')+th('conv','Conv.')+th('q','Q')+th('nq','NQ')+'</tr></thead><tbody>'+tb+'</tbody></table></div><p class="note">Total neste recorte: <b>'+tot+' casais</b> • Critério atual: <b>'+LABELS[sortKey]+'</b> • '+(room===null?'Geral = soma de todas as salas (DREAMS + ROMANTIC + CAPITAL), sem duplicar os 6 primeiros da Capital.':'Por sala = só o resultado feito nesta sala.')+' Vendas contam todas, inclusive canceladas.</p>';
 }
 function init(){
  var sec=document.getElementById('rank'); if(!sec||document.getElementById('rx172Rank'))return;
  var card=sec.querySelector('.card.pad'); if(!card)return;
  var old=card.querySelector('.title'); if(old)old.style.display='none';
  var div=document.createElement('div'); div.id='rx172Rank';
- div.innerHTML='<h3 style="margin:4px 0">Ranking corrigido — dezembro</h3><p class="note">Geral conta <b>todos os casais independente da sala</b>; por sala conta <b>só o resultado feito ali</b>. Base: arquivos por sala emitidos em 22/12/2026 (DREAMS dezembro 01–21/12 • ROMANTIC 10–21/12 • CAPITAL 12 casais: 6 oficiais de 17–18/12 + 6 do arquivo em 20/12).</p><div class="tabs" role="group" aria-label="Recorte do ranking"></div><div id="rx172Body"></div>';
+ div.innerHTML='<h3 style="margin:4px 0">Ranking — dezembro (geral e por sala)</h3><p class="note">Geral conta <b>todos os casais independente da sala</b>; por sala conta <b>só o resultado feito ali</b>. Base: arquivos por sala emitidos em 22/12/2026 (DREAMS dezembro 01–21/12 • ROMANTIC 10–21/12 • CAPITAL 12 casais: 6 oficiais de 17–18/12 + 6 do arquivo em 20/12).</p><div class="tabs" role="group" aria-label="Recorte do ranking"></div><div id="rx172Body"></div>';
  card.appendChild(div);
  var tabs=div.querySelector('.tabs'), body=div.querySelector('#rx172Body');
  var opts=[[null,'🏆 GERAL — todas as salas'],[0,'DREAMS HOUSE'],[1,'ROMANTIC'],[2,'SALA CAPITAL']];
@@ -1611,6 +1639,12 @@ function init(){
   tabs.appendChild(b);
  });
  body.innerHTML=render(null);
+ div.addEventListener('click',function(e){
+  var b=e.target.closest('[data-rx172-sort],[data-rx172-th]');
+  if(!b)return;
+  sortKey=b.getAttribute('data-rx172-sort')||b.getAttribute('data-rx172-th');
+  body.innerHTML=render(currentRoom);
+ });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
@@ -1954,10 +1988,10 @@ grid.innerHTML=[['CASAIS',p.casais],['SEMANA 14–21/12',p.semana],['VENDAS',p.v
 sel.addEventListener('change',show);show();}
 function analytics(){const sec=document.getElementById('analytics');if(!sec||document.getElementById('rx183Ana'))return;
 [...sec.children].forEach(c=>c.style.display='none');
-const top=G.slice(0,10),max=top[0].casais;
+const sorted=[...G].sort((a,b)=>b.casais-a.casais||b.vendas-a.vendas||b.vgv-a.vgv||a.name.localeCompare(b.name,'pt-BR'));const top=sorted.slice(0,10),max=top[0].casais;let pos=0,prev=null;
 const d=document.createElement('div');d.id='rx183Ana';d.className='rx183-panel';
-d.innerHTML='<h3>Gráficos — dezembro até 21/12</h3><p>Top 10 profissionais por casais, somando todas as salas (472 casais no total).</p>'
-+top.map(p=>'<div class="rx163-bar"><span class="rx163-bar-label">'+p.name+'</span><span class="rx163-bar-track"><span class="rx163-bar-fill" style="width:'+Math.round(100*p.casais/max)+'%"></span></span><b class="rx163-bar-val">'+p.casais+' casais · '+p.vendas+' vendas</b></div>').join('');
+d.innerHTML='<h3>Gráficos — dezembro até 21/12</h3><p>🏆 Top 10 por <b>casais</b> (posição só por casais; empate divide a posição), somando todas as salas — 472 casais no total. Vendas contam inclusive canceladas.</p>'
++top.map((p,j)=>{if(j===0||p.casais!==prev){pos=j+1;prev=p.casais;}const tied=(j>0&&top[j-1].casais===p.casais)||(j<top.length-1&&top[j+1].casais===p.casais);return '<div class="rx163-bar"><span class="rx163-bar-label">'+pos+'º'+(tied?' =':'')+' '+p.name+'</span><span class="rx163-bar-track"><span class="rx163-bar-fill" style="width:'+Math.round(100*p.casais/max)+'%"></span></span><b class="rx163-bar-val">'+p.casais+' casais · '+p.vendas+' vendas</b></div>';}).join('');
 sec.prepend(d);}
 function run(){summary();individual();analytics()}
 new MutationObserver(run).observe(document.body,{childList:true,subtree:true});run();})();
@@ -2050,5 +2084,28 @@ html body #cin{padding-top:0!important}
   box-shadow:0 -28px 0 #1e1a10!important;
  }
 }
+<style id="raiox-v192-ranking-criterio">
+/* v192: criterio do ranking visivel, botoes de ordenacao, empate dividido */
+#rxRooms .rx192-criterion,#rx172Rank .rx192-criterion{display:flex!important;flex-direction:column!important;gap:6px;margin:10px 0;padding:12px 14px;background:#1e1a10;border:1px solid #d4af37;border-radius:12px}
+.rx192-criterion b{display:block;color:#f2d57e;font-size:16px;letter-spacing:.04em}
+.rx192-criterion>span{display:block;color:#e8e2d2;font-size:13px}
+.rx192-sortbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.rx192-sortbtns button{min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid #6b5a2a;background:#141414;color:#f7f5ef;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.rx192-sortbtns button[aria-pressed="true"]{background:#d4af37;color:#111;border-color:#f2d57e}
+.rx192-tie{color:#f2d57e;font-weight:900}
+.rx163-table th[data-sort],#rx172Rank th[data-rx172-th]{cursor:pointer}
+#rx172Rank table{min-width:0!important;width:100%!important;font-size:14px;table-layout:fixed}
+#rx172Rank th:nth-child(1),#rx172Rank td:nth-child(1){width:6%}
+#rx172Rank th:nth-child(2),#rx172Rank td:nth-child(2){width:27%}
+#rx172Rank th:nth-child(3),#rx172Rank td:nth-child(3){width:9%}
+#rx172Rank th:nth-child(4),#rx172Rank td:nth-child(4){width:13%}
+#rx172Rank th:nth-child(5),#rx172Rank td:nth-child(5){width:9%}
+#rx172Rank th:nth-child(6),#rx172Rank td:nth-child(6){width:13%}
+#rx172Rank th:nth-child(7),#rx172Rank td:nth-child(7){width:9%}
+#rx172Rank th:nth-child(8),#rx172Rank td:nth-child(8){width:7%}
+#rx172Rank th:nth-child(9),#rx172Rank td:nth-child(9){width:7%}
+#rx172Rank th,#rx172Rank td{padding:10px 8px!important}
+@media(max-width:760px){#rx172Rank table{min-width:640px!important}}
+html body #raioxAppShell .app #rank #rx172Rank th:nth-child(9),html body #raioxAppShell .app #rank #rx172Rank td:nth-child(9){display:table-cell!important}
 </style></body>
 </html>
