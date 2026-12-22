@@ -2037,5 +2037,18 @@ html body #cin .mission .goal-grid,html body #cin .mission .mgrid,html body #cin
  html body #cin{padding:8px!important}
  .rx163-table-wrap{overflow-x:auto!important;overflow-y:visible!important}
 }
+</style>
+<style id="raiox-v191-cabecalho-limpo">
+/* v191: nenhuma fatia de linha espiando acima do cabecalho fixo.
+   O padding-top do #cin (contêiner fixo) criava a fresta; zerado.
+   Cobertura opaca acima do th garante transicao limpa ao rolar. */
+html body #cin{padding-top:0!important}
+@media(min-width:761px){
+ #rxRooms .rx163-table thead th,#rx172Rank thead th,.tw thead th,.table-wrap thead th,.app #rank th{
+  position:sticky!important;top:-1px!important;z-index:30!important;
+  background:#1e1a10!important;opacity:1!important;
+  box-shadow:0 -28px 0 #1e1a10!important;
+ }
+}
 </style></body>
 </html>
