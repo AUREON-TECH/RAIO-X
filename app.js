@@ -49,6 +49,7 @@ function bars(id,a,fmt=(v,x)=>v){
 }
 
 function fightRows(list,metric,format){
+  if(!list||!list.length)return '';
   const leader=metric(list[0]);
   return list.slice(0,5).map((p,i)=>{
     const value=metric(p),gap=Math.max(0,leader-value);
@@ -61,6 +62,7 @@ function fightRows(list,metric,format){
 
 
 function renderTodayOps(){
+  if(!P.length)return;
   const [day,couples,sales,vgv,q,nq,gift]=DAILY[DAILY.length-1];
   const idx=Math.max(0,Number(day)-1);
   const dailyLeaders=(typeof FX_DAILY!=='undefined'?P.map(p=>({n:p.n,c:FX_DAILY[p.n]?.[idx]?.[0]||0,s:FX_DAILY[p.n]?.[idx]?.[1]||0})).sort((a,b)=>b.c-a.c||b.s-a.s):[]);
@@ -79,6 +81,7 @@ function renderTodayOps(){
 }
 
 function renderMetaPace(){
+  if(!P.length)return;
   if(!IS_PROMOTOR){
     const projected=Math.round(S.couples/E*M);
     const conv=S.couples?S.sales/S.couples*100:0;
@@ -117,6 +120,7 @@ function renderMetaPace(){
 }
 
 function renderDailyEvolution(){
+  if(!P.length)return;
   let cc=0,ss=0,vv=0;
   const cum=DAILY.map(([d,c,s,v])=>{cc+=c;ss+=s;vv+=v;return[d,cc,ss,vv]});
   const W=920,H=230,L=42,T=18,RGT=18,B=28;
@@ -146,6 +150,7 @@ function renderDailyEvolution(){
 }
 
 function radar(){
+  if(!P.length)return;
   const wt=document.getElementById('radarWeekTitle'),vt=document.getElementById('radarVolumeTitle');
   if(wt)wt.textContent=IS_PROMOTOR?'🏆 Capitão da Semana':'🏆 Top da Semana';
   if(vt)vt.textContent=IS_PROMOTOR?'👫 Top 1 Casais':'👥 Top 1 Atendimentos';
@@ -156,6 +161,7 @@ function radar(){
 
 function cinema(){
   const baseEl=OPERATION_P.filter(p=>p.e);
+  if(!baseEl.length)return; // base legada vazia (dezembro vem das planilhas)
   const baseCap=[...baseEl].sort((a,b)=>b.w-a.w||b.ws-a.ws||b.wv-a.wv)[0];
   const baseRace=[...baseEl].sort((a,b)=>b.c-a.c||b.s-a.s)[0];
   const baseWinner=OPERATION_P.find(p=>p.n==='Ricardo')||baseRace;
@@ -192,6 +198,7 @@ function cinema(){
 }
 
 function renderArenaX(){
+  if(!P.length)return; // base legada vazia
   const arena=document.getElementById('arenaX');
   if(!arena)return;
   if(!IS_PROMOTOR){
@@ -245,6 +252,7 @@ function renderArenaX(){
 }
 
 function dash(){
+  if(!P.length)return; // base legada vazia; dezembro vem das planilhas
   dk.innerHTML=[
     k(IS_PROMOTOR?'Casais':'Atendimentos',S.couples,'base oficial até 30/09 • '+AREA_LABEL),
     k('Vendas',S.sales,pct(S.sales/S.couples*100)+' conversão','g'),
@@ -281,6 +289,7 @@ function mv(p,m){
 }
 
 function rank(){
+  if(!P.length)return;
   const m=rm.value;
   const a=[...P].sort((x,y)=>{
     if(m==='weekly')return bsafe(y.w-x.w)||bsafe(y.ws-x.ws)||bsafe(y.wv-x.wv);
@@ -293,6 +302,7 @@ function bsafe(x){return Number.isFinite(x)?x:0}
 function get(id){return P.find(p=>p.n===document.getElementById(id).value)||P[0]}
 
 function individual(){
+  if(!P.length)return;
   const p=get('sel'),avg=p.c/Math.max(p.d,1),n35=Math.max(0,(35-p.c)/R),n50=Math.max(0,(50-p.c)/R);
   ik.innerHTML=[
     k('Casais',p.c,avg.toFixed(1).replace('.',',')+'/dia'),
@@ -459,6 +469,7 @@ function attentionCard(a){
 }
 
 function renderDiagnosis(){
+  if(!P.length)return;
   if(!document.getElementById('dsel'))return;
   if(!dsel.options.length)dsel.innerHTML=el.map(p=>'<option>'+p.n+'</option>').join('');
   const p=el.find(x=>x.n===dsel.value)||el[0];
@@ -508,6 +519,7 @@ function renderDiagnosis(){
 }
 
 function profile(){
+  if(!P.length)return;
   bars('pb',PR.prof,(v,x)=>v+' • '+x+'%');
   bars('ab',PR.age,(v,x)=>v+' • '+x+'%');
   bars('ib',PR.inc,(v,x)=>v+' • '+x+'%');
@@ -523,6 +535,7 @@ function profile(){
 }
 
 function projection(){
+  if(!P.length)return;
   const b=team;
   const projectionLabel=IS_PROMOTOR?'casais projetados':'atendimentos projetados';
   sc.innerHTML=`<div class="card pad sc"><div class="eye">CENÁRIO ATUAL</div><b class="c">${b}</b><span>${projectionLabel}</span></div><div class="card pad sc"><div class="eye">+10% PERFORMANCE</div><b class="v">${Math.round(b*1.1)}</b><span>${projectionLabel}</span></div><div class="card pad sc"><div class="eye">ALTA PERFORMANCE +25%</div><b class="g">${Math.round(b*1.25)}</b><span>${projectionLabel}</span></div>`;
@@ -545,6 +558,7 @@ function projection(){
 }
 
 function costs(){
+  if(!P.length)return;
   const c=S.gift/S.couples;
   ck.innerHTML=[
     k('Total gasto',moneyFull(S.gift),'brindes efetivos','a'),

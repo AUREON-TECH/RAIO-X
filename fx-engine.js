@@ -6,7 +6,7 @@
   const areaLabel = areaKey==='liner'?'Liner / Consultor':areaKey==='closer'?'Closer / Fechador':'Promotor de Marketing';
 
   function totals(rows){
-    return rows.reduce((a,r)=>{
+    return (rows||[]).reduce((a,r)=>{
       a.c+=r[0]; a.s+=r[1]; a.v+=r[2]; a.q+=r[3]; a.nq+=r[4];
       if(r[0]>0)a.active++;
       if(r[0]===0)a.zero++;
@@ -103,6 +103,7 @@
       sel.value=order.includes('Paulo')?'Paulo':order[0];
     }
     const name=sel.value || order[0];
+    if(!name||!FX_DAILY[name])return; // sem base diaria legada
     const rows=FX_DAILY[name];
     const checked=validate(name,rows);
     const badge=q('fxValidation');
