@@ -2193,7 +2193,7 @@ tbody tr:nth-child(-n+3) td:first-child{font-size:16px!important}
   h1{font-size:26px!important}h2{font-size:21px!important}h3{font-size:17px!important}
 }
 </style>
-<script id="raiox-layout-v193-js">(function(){function paint(){if(innerWidth<=760){document.querySelectorAll('#rx172Rank tbody tr:not([data-rx193trim])').forEach(function(tr){tr.dataset.rx193trim='1';[8,7,5,3].forEach(function(i){if(tr.cells[i])tr.cells[i].remove();});});}document.querySelectorAll('#rxRooms .rx163-table tbody tr,#rx172Rank tbody tr,#rank tbody tr').forEach(function(tr){var cells=tr.cells;if(!cells||cells.length<3)return;var conv=cells[cells.length-1];var v=parseFloat((conv.textContent||'').replace('%','').replace(',','.'));if(!isNaN(v)){conv.classList.toggle('rx193-good',v>=15);conv.classList.toggle('rx193-bad',v<8);}});}var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(paint,120);}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',paint);setTimeout(paint,800);})();</script>
+<script id="raiox-layout-v193-js">(function(){function paint(){/* v194: nao remover colunas do ranking geral no celular */document.querySelectorAll('#rxRooms .rx163-table tbody tr,#rx172Rank tbody tr,#rank tbody tr').forEach(function(tr){var cells=tr.cells;if(!cells||cells.length<3)return;var conv=cells[cells.length-1];var v=parseFloat((conv.textContent||'').replace('%','').replace(',','.'));if(!isNaN(v)){conv.classList.toggle('rx193-good',v>=15);conv.classList.toggle('rx193-bad',v<8);}});}var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(paint,120);}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',paint);setTimeout(paint,800);})();</script>
 <style id="raiox-layout-v193b">
 #rx172Rank .meta{display:inline-block!important;margin-left:8px!important;padding:2px 8px!important;font-size:10px!important;font-weight:800!important;color:#3ddc84!important;border:1px solid #1f6b45!important;border-radius:999px!important;background:rgba(61,220,132,.10)!important;vertical-align:middle!important;white-space:nowrap!important}
 #rx172Rank .rooms{font-size:11px!important;color:#b8b2a4!important;font-weight:400!important;margin-top:2px!important}
@@ -2269,5 +2269,173 @@ html body #raioxAppShell .app #rank .tw table{width:100%!important;min-width:0!i
  html body #raioxAppShell .app #rx172Rank tbody td{padding:2px 0!important}
  html body #raioxAppShell .app #rx172Rank tbody td:nth-child(3),html body #raioxAppShell .app #rx172Rank tbody td:nth-child(4){text-align:center!important}
 }
-</style></body>
+</style><style id="raiox-layout-v194">
+/* RAIO X v194 — cabeçalho do ranking sempre visível junto da faixa do critério,
+   título inteiro sem corte, todos os profissionais acessíveis com contador.
+   Causa v193: faixa do critério fixa (sticky) cobria o thead, que ficava preso
+   dentro do wrap com overflow; e a home centralizava conteúdo maior que a tela,
+   cortando menu/jornada/título no topo. */
+/* HOME: conteúdo começa no topo, nada cortado acima da tela */
+html body #cin:not(.hide){align-items:flex-start!important;justify-content:flex-start!important;overflow-y:auto!important;overflow-x:hidden!important;scroll-padding-top:14px!important;padding:14px 14px 96px!important}
+html body #cin .mission{margin:0 auto!important;flex-shrink:0!important;min-height:0!important;height:auto!important}
+#rxEntryMenu{position:static!important}
+#rxRooms .rx163-journey{position:static!important}
+#rxRooms>b{display:block!important;text-align:center!important;line-height:1.45!important;padding:10px 8px!important;margin:6px 0 12px!important;scroll-margin-top:14px!important;overflow-wrap:anywhere!important}
+#cin h1,#cin h2,#cin .over{scroll-margin-top:14px!important}
+/* RANKING: tabela no fluxo da página (sem caixa de rolagem interna escondendo linhas) */
+#rxRooms .rx163-table-wrap,#rx172Rank .wrap,.tw,.rb-scroll{overflow:visible!important;max-height:none!important}
+.rx192-criterion{position:sticky!important;top:8px!important;z-index:60!important}
+.rx194-count{flex:1 1 100%!important;font-size:12.5px!important;font-weight:800!important;color:#f1c77e!important}
+#rxRooms .rx163-table thead th,#rx172Rank table thead th,#rank table thead th{position:sticky!important;top:var(--rx194-head-top,84px)!important;z-index:55!important;background:#1c1503!important;box-shadow:0 2px 0 #d2a35b!important}
+.rx163-count{font-size:13px!important;font-weight:700!important;color:#f1c77e!important;padding:10px 4px!important}
+/* todas as colunas visíveis também no celular: # Profissional Casais Semana Vendas VGV Q NQ Conv */
+@media(max-width:760px){
+  html body #cin:not(.hide){padding:10px 8px 96px!important}
+  #rxRooms .rx163-table,#rx172Rank table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;font-size:11px!important}
+  #rxRooms .rx163-table :is(th,td),#rx172Rank table :is(th,td){display:table-cell!important;padding:7px 2px!important;font-size:11px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+  #rxRooms .rx163-table thead th,#rx172Rank table thead th{font-size:9.5px!important;letter-spacing:0!important;padding:8px 1px!important}
+  #rxRooms .rx163-table :is(th,td):nth-child(1),#rx172Rank table :is(th,td):nth-child(1){width:34px!important}
+  #rxRooms .rx163-table :is(th,td):nth-child(2),#rx172Rank table :is(th,td):nth-child(2){width:auto!important;min-width:0!important;font-size:11.5px!important}
+  #rxRooms .rx163-table :is(th,td):nth-child(3),#rxRooms .rx163-table :is(th,td):nth-child(4),#rxRooms .rx163-table :is(th,td):nth-child(5),
+  #rx172Rank table :is(th,td):nth-child(3),#rx172Rank table :is(th,td):nth-child(4),#rx172Rank table :is(th,td):nth-child(5){width:34px!important}
+  #rxRooms .rx163-table :is(th,td):nth-child(6),#rx172Rank table :is(th,td):nth-child(6){width:62px!important}
+  #rxRooms .rx163-table :is(th,td):nth-child(7),#rxRooms .rx163-table :is(th,td):nth-child(8),
+  #rx172Rank table :is(th,td):nth-child(7),#rx172Rank table :is(th,td):nth-child(8){width:26px!important}
+  #rxRooms .rx163-table :is(th,td):nth-child(9),#rx172Rank table :is(th,td):nth-child(9){width:44px!important}
+  /* ranking geral volta a ser tabela com cabeçalho (v193 escondia o thead em cards) */
+  html body #raioxAppShell .app #rx172Rank table{display:table!important}
+  html body #raioxAppShell .app #rx172Rank thead{display:table-header-group!important}
+  html body #raioxAppShell .app #rx172Rank tbody{display:table-row-group!important}
+  html body #raioxAppShell .app #rx172Rank tbody tr{display:table-row!important}
+  html body #raioxAppShell .app #rx172Rank tbody td{display:table-cell!important}
+  .rx192-criterion{top:6px!important}
+}
+</style>
+<script id="raiox-layout-v194-js">(function(){
+function fix(){
+  document.querySelectorAll('.rx192-criterion').forEach(function(c){
+    var host=c.parentElement; if(!host)return;
+    var h=c.getBoundingClientRect().height;
+    host.style.setProperty('--rx194-head-top',Math.round(h+16)+'px');
+    if(!c.querySelector('.rx194-count')){
+      var table=host.querySelector('table');
+      var rows=table?table.querySelectorAll('tbody tr').length:0;
+      var cnt=host.querySelector('.rx163-count');
+      var m=cnt?cnt.textContent.match(/Mostrando\s+(\d+)\s+de\s+(\d+)/):null;
+      var txt=m?('👥 '+m[1]+' de '+m[2]+' profissionais ↓ role para ver todos')
+               :(rows?('👥 '+rows+' profissionais ↓ role para ver todos'):'');
+      if(txt){var s=document.createElement('span');s.className='rx194-count';s.textContent=txt;c.appendChild(s);
+        requestAnimationFrame(function(){host.style.setProperty('--rx194-head-top',Math.round(c.getBoundingClientRect().height+16)+'px');});}
+    }
+  });
+}
+var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(fix,100);}).observe(document.documentElement,{childList:true,subtree:true});
+window.addEventListener('resize',fix);
+document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,600);setTimeout(fix,1600);
+})();</script>
+<style id="raiox-layout-v194b">
+html body div#cin.cin:not(.hide){justify-content:flex-start!important;align-items:flex-start!important}
+html body div#cin.cin .mission{align-self:flex-start!important;margin-top:0!important}
+#rxRooms .rx163-table thead,#rx172Rank table thead,#rank table thead{position:sticky!important;top:var(--rx194-head-top,84px)!important;z-index:55!important}
+#rxRooms .rx163-table thead th,#rx172Rank table thead th,#rank table thead th{position:static!important}
+@media(max-width:760px){
+ #rxRooms .rx163-table :is(th,td):nth-child(4),#rxRooms .rx163-table :is(th,td):nth-child(7),#rxRooms .rx163-table :is(th,td):nth-child(8),
+ #rx172Rank table :is(th,td):nth-child(4),#rx172Rank table :is(th,td):nth-child(7),#rx172Rank table :is(th,td):nth-child(8){display:table-cell!important}
+}
+</style>
+<style id="raiox-layout-v194c">
+@media(max-width:760px){
+ #rxRooms .rx163-table,#rx172Rank table{font-size:10.5px!important}
+ #rxRooms .rx163-table :is(th,td),#rx172Rank table :is(th,td){overflow-wrap:normal!important;word-break:normal!important;padding:7px 1px!important}
+ #rxRooms .rx163-table :is(th,td):nth-child(1),#rx172Rank table :is(th,td):nth-child(1){width:28px!important}
+ #rxRooms .rx163-table :is(th,td):nth-child(3),#rx172Rank table :is(th,td):nth-child(3){width:30px!important}
+ #rxRooms .rx163-table :is(th,td):nth-child(4),#rx172Rank table :is(th,td):nth-child(4){width:34px!important}
+ #rxRooms .rx163-table :is(th,td):nth-child(5),#rx172Rank table :is(th,td):nth-child(5){width:34px!important}
+ #rxRooms .rx163-table :is(th,td):nth-child(6),#rx172Rank table :is(th,td):nth-child(6){width:58px!important}
+ #rxRooms .rx163-table :is(th,td):nth-child(7),#rxRooms .rx163-table :is(th,td):nth-child(8),
+ #rx172Rank table :is(th,td):nth-child(7),#rx172Rank table :is(th,td):nth-child(8){width:22px!important}
+ #rxRooms .rx163-table :is(th,td):nth-child(9),#rx172Rank table :is(th,td):nth-child(9){width:40px!important}
+ #rxRooms .rx163-table thead th,#rx172Rank table thead th{font-size:8.5px!important}
+}
+</style>
+<style id="raiox-layout-v194d">
+.rx192-criterion .rx194-count{flex:1 1 100%!important;order:9!important}
+@media(max-width:760px){
+ #rxRooms .rx163-table :is(th,td),#rx172Rank table :is(th,td){font-size:10px!important}
+ #rxRooms .rx163-table :is(th,td):nth-child(1),#rx172Rank table :is(th,td):nth-child(1){width:24px!important}
+ #rxRooms .rx163-table :is(th,td):nth-child(2),#rx172Rank table :is(th,td):nth-child(2){font-size:10.5px!important}
+ #rxRooms .rx163-table :is(th,td):nth-child(3),#rx172Rank table :is(th,td):nth-child(3){width:26px!important}
+ #rxRooms .rx163-table :is(th,td):nth-child(4),#rx172Rank table :is(th,td):nth-child(4){width:30px!important}
+ #rxRooms .rx163-table :is(th,td):nth-child(5),#rx172Rank table :is(th,td):nth-child(5){width:30px!important}
+ #rxRooms .rx163-table :is(th,td):nth-child(6),#rx172Rank table :is(th,td):nth-child(6){width:52px!important}
+ #rxRooms .rx163-table :is(th,td):nth-child(7),#rx172Rank table :is(th,td):nth-child(7){width:18px!important}
+ #rxRooms .rx163-table :is(th,td):nth-child(8),#rx172Rank table :is(th,td):nth-child(8){width:20px!important}
+ #rxRooms .rx163-table :is(th,td):nth-child(9),#rx172Rank table :is(th,td):nth-child(9){width:36px!important}
+}
+</style>
+<style id="raiox-layout-v194e">
+html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
+@media(max-width:760px){.rx192-criterion .rx194-count{display:block!important}}
+</style>
+<style id="raiox-layout-v194f">
+@media(max-width:760px){
+ html body #cin #rxRooms table.rx163-table tbody tr td,html body #raioxAppShell .app #rx172Rank table tbody tr td{font-size:10px!important;line-height:1.3!important}
+ html body #cin #rxRooms table.rx163-table tbody tr td:nth-child(2),html body #raioxAppShell .app #rx172Rank table tbody tr td:nth-child(2){font-size:10.5px!important}
+ html body #cin #rxRooms table.rx163-table thead tr th,html body #raioxAppShell .app #rx172Rank table thead tr th{font-size:8.5px!important;line-height:1.25!important}
+}
+</style>
+<style id="raiox-layout-v194g">
+@media(max-width:760px){
+ html body #cin #rxRooms table.rx163-table thead tr th,html body #raioxAppShell .app #rx172Rank table thead tr th{font-size:7.5px!important;letter-spacing:-.02em!important;padding:7px 0!important}
+ html body #raioxAppShell .app #rx172Rank .wrap{overflow:visible!important;max-height:none!important}
+ html body #raioxAppShell .app #rx172Rank table{display:table!important;width:100%!important;min-width:0!important;table-layout:fixed!important}
+ html body #raioxAppShell .app #rx172Rank thead{display:table-header-group!important}
+ html body #raioxAppShell .app #rx172Rank tbody{display:table-row-group!important}
+ html body #raioxAppShell .app #rx172Rank tbody tr{display:table-row!important}
+ html body #raioxAppShell .app #rx172Rank tbody td{display:table-cell!important}
+ html body #raioxAppShell .app #rx172Rank tbody td *{font-size:inherit!important;line-height:1.3!important}
+ html body #raioxAppShell .app #rx172Rank .meta{white-space:normal!important}
+ .bottom button{font-size:10px!important;line-height:1.15!important;padding:6px 2px!important;overflow:hidden!important}
+}
+</style>
+<style id="raiox-layout-v194h">
+@media(max-width:760px){
+ html body .bottom button{font-size:9.5px!important;line-height:1.15!important;min-height:52px!important}
+ html body #raioxAppShell .app #rx172Rank .meta{display:inline-block!important;white-space:normal!important}
+ html body #raioxAppShell .app #rx172Rank .rooms{font-size:9px!important}
+}
+</style>
+<style id="raiox-layout-v194i">
+@media(max-width:760px){
+ html body div.bottom button{font-size:9.5px!important;line-height:1.15!important;min-height:52px!important;padding:6px 2px!important}
+ html body #raioxAppShell .app #rank .card{padding:8px!important}
+ html body #raioxAppShell .app #rx172Rank,html body #raioxAppShell .app #rx172Rank .wrap{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+ html body #raioxAppShell .app #rx172Rank table{width:100%!important;max-width:100%!important}
+ html body #raioxAppShell .app #rx172Rank .rooms{font-size:8px!important;line-height:1.25!important}
+ html body #raioxAppShell .app #rx172Rank .meta{font-size:8px!important;padding:1px 5px!important}
+}
+</style>
+<style id="raiox-layout-v194j">
+@media(max-width:760px){
+ html body nav.bottom button,html body nav.bottom button *{font-size:9.5px!important;line-height:1.15!important}
+ html body #raioxAppShell .app #rx172Rank table :is(th,td):nth-child(1){width:8%!important}
+ html body #raioxAppShell .app #rx172Rank table :is(th,td):nth-child(2){width:21%!important}
+ html body #raioxAppShell .app #rx172Rank table :is(th,td):nth-child(3){width:8%!important}
+ html body #raioxAppShell .app #rx172Rank table :is(th,td):nth-child(4){width:10%!important}
+ html body #raioxAppShell .app #rx172Rank table :is(th,td):nth-child(5){width:8%!important}
+ html body #raioxAppShell .app #rx172Rank table :is(th,td):nth-child(6){width:19%!important}
+ html body #raioxAppShell .app #rx172Rank table :is(th,td):nth-child(7){width:10%!important}
+ html body #raioxAppShell .app #rx172Rank table :is(th,td):nth-child(8){width:7%!important}
+ html body #raioxAppShell .app #rx172Rank table :is(th,td):nth-child(9){width:7%!important}
+}
+</style>
+<style id="raiox-layout-v194k">
+@media(max-width:760px){
+ html body #raioxAppShell .app #rx172Rank table :is(th,td):nth-child(2){width:19%!important}
+ html body #raioxAppShell .app #rx172Rank table :is(th,td):nth-child(6){width:17%!important}
+ html body #raioxAppShell .app #rx172Rank table :is(th,td):nth-child(7){width:9%!important}
+ html body nav.bottom button{zoom:.72!important}
+}
+</style>
+</body>
 </html>
