@@ -2591,5 +2591,118 @@ html body .app #rank .card.pad,html body .app #ind .rx183-panel{margin:0!importa
      .then(function(r){return r.update();}).catch(function(){});
  }
 })();</script>
+
+<style id="raiox-v197">
+/* v197 (cuidado horario 22/12): achar meu nome, tocar no nome abre o Individual,
+   Individual lembra a pessoa, voltar ao Portal, explicacao curta */
+.rx197-portal{display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border:1px solid #c9a227;border-radius:999px;color:#e8c87e;text-decoration:none;font-weight:900;font-size:14px;background:#171410;white-space:nowrap}
+.rx197-portal:active{background:#c9a227;color:#171410}
+.rx197-search{display:flex;gap:8px;margin:12px 0 4px}
+.rx197-search input{flex:1;min-width:0;min-height:52px;border-radius:13px;border:1.5px solid #c9a227;background:#0d0d0d;color:#fff;font:inherit;font-size:17px;font-weight:700;padding:10px 16px;box-sizing:border-box}
+.rx197-search input::placeholder{color:#b8ab8d;font-weight:600}
+.rx197-search button{min-height:52px;padding:10px 16px;border-radius:13px;border:1px solid #3a3a3a;background:#1a1a1a;color:#fff;font:inherit;font-weight:900;cursor:pointer;display:none}
+.rx197-result{margin:8px 2px 0;color:#e8c87e;font-weight:800;font-size:15px;line-height:1.5}
+.rx197-result:empty{display:none}
+.rx197-hint{margin:6px 2px 0;color:#b8ab8d;font-size:13px;font-weight:700}
+#rx172Rank tbody td:nth-child(2){cursor:pointer;text-decoration:underline dotted rgba(232,200,126,.65) 2px;text-underline-offset:4px}
+#rx172Rank tbody tr.rx197-me td{background:rgba(201,162,39,.20)!important;box-shadow:inset 0 0 0 1.5px #c9a227}
+#rx172Rank details.rx197-how{margin:4px 0 2px}
+#rx172Rank details.rx197-how summary{cursor:pointer;color:#e8c87e;font-weight:800;font-size:13.5px;min-height:32px;display:flex;align-items:center}
+#rx172Rank details.rx197-how p{margin:4px 0 8px}
+@media(max-width:700px){.rx197-portal{min-height:34px;padding:4px 11px;font-size:13px}.rx197-search input{font-size:16px}}
+</style>
+<script id="raiox-v197-js">(function(){
+ function norm(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
+ function rowName(tr){var td=tr.children[1];if(!td)return '';var n=td.firstChild;return n&&n.nodeType===3?n.textContent.trim():td.textContent.trim();}
+ function goIndividual(name){
+   try{localStorage.setItem('rx197-person',name);}catch(e){}
+   var sel=document.querySelector('#rx183Ind select');
+   if(sel){for(var i=0;i<sel.options.length;i++){if(norm(sel.options[i].textContent)===norm(name)){sel.selectedIndex=i;sel.dispatchEvent(new Event('change',{bubbles:true}));break;}}}
+   var b=document.querySelector('.rx196-nav button[data-go="ind"]');if(b)b.click();
+ }
+ function build(){
+   var head=document.querySelector('.rx196-head .rx196-top');
+   if(head&&!head.querySelector('.rx197-portal')){
+     var a=document.createElement('a');a.className='rx197-portal';
+     a.href='https://aureon-tech.github.io/PORTAL-/';a.textContent='← Portal X';
+     a.setAttribute('aria-label','Voltar ao Portal X');
+     head.insertBefore(a,head.firstChild);
+   }
+   var rank=document.getElementById('rx172Rank');
+   if(rank&&!rank.querySelector('.rx197-search')){
+     var note=rank.querySelector(':scope > .note');
+     if(note){
+       var full=note.innerHTML;
+       note.outerHTML='<p class="note" style="margin-bottom:2px">Geral soma <b>todas as salas</b>; por sala, só o resultado feito ali.</p>'
+         +'<details class="rx197-how"><summary>Como conta? Base dos números</summary><p class="note">'+full+'</p></details>';
+     }
+     var box=document.createElement('div');box.className='rx197-search';
+     box.innerHTML='<input type="search" inputmode="search" autocomplete="off" placeholder="🔎 Achar meu nome no ranking…" aria-label="Achar meu nome no ranking">'
+       +'<button type="button">Limpar</button>';
+     var res=document.createElement('p');res.className='rx197-result';res.setAttribute('aria-live','polite');
+     var hint=document.createElement('p');hint.className='rx197-hint';
+     hint.textContent='Toque num nome da tabela para abrir o Individual da pessoa.';
+     var body=rank.querySelector('#rx172Body');
+     rank.insertBefore(box,body);rank.insertBefore(res,body);rank.insertBefore(hint,body);
+     var input=box.querySelector('input'),clear=box.querySelector('button');
+     function apply(){
+       var q=norm(input.value);
+       clear.style.display=q?'block':'none';
+       var rows=[].slice.call(rank.querySelectorAll('tbody tr'));
+       var shown=[];
+       rows.forEach(function(tr){
+         var hit=!q||norm(rowName(tr)).indexOf(q)>-1;
+         tr.style.display=hit?'':'none';
+         tr.classList.toggle('rx197-me',!!q&&hit);
+         if(hit)shown.push(tr);
+       });
+       if(!q){res.textContent='';return;}
+       if(!shown.length){res.textContent='Ninguém com esse nome neste recorte. Confira a sala escolhida acima (Geral, DREAMS, ROMANTIC ou CAPITAL).';return;}
+       if(shown.length===1){
+         var tr=shown[0],td=tr.children;
+         res.textContent='⭐ '+rowName(tr)+' — '+td[0].textContent.replace(/\s+/g,' ').trim()+' de '+rows.length
+           +' · '+td[2].textContent.trim()+' casais · '+td[4].textContent.trim()+' vendas · conversão '+td[6].textContent.trim()
+           +'. Toque no nome para ver o Individual.';
+       }else{
+         res.textContent=shown.length+' profissionais com esse nome neste recorte — toque num nome para ver o Individual.';
+       }
+     }
+     input.addEventListener('input',apply);
+     clear.addEventListener('click',function(){input.value='';apply();input.focus();});
+     new MutationObserver(function(){if(norm(input.value))apply();})
+       .observe(rank.querySelector('#rx172Body'),{childList:true,subtree:true});
+     rank.addEventListener('click',function(e){
+       var td=e.target.closest('#rx172Rank tbody td:nth-child(2)');
+       if(td)goIndividual(rowName(td.parentNode));
+     });
+   }
+   var sel=document.querySelector('#rx183Ind select');
+   if(sel&&!sel.dataset.rx197){
+     sel.dataset.rx197='1';
+     var saved='';try{saved=localStorage.getItem('rx197-person')||'';}catch(e){}
+     if(saved){for(var i=0;i<sel.options.length;i++){
+       if(norm(sel.options[i].textContent)===norm(saved)&&sel.selectedIndex!==i){
+         sel.selectedIndex=i;sel.dispatchEvent(new Event('change',{bubbles:true}));break;}}}
+     sel.addEventListener('change',function(){
+       try{localStorage.setItem('rx197-person',sel.options[sel.selectedIndex].textContent);}catch(e){}
+     });
+   }
+ }
+ var tries=0;
+ (function wait(){build();
+   if((!document.querySelector('.rx197-search')||!document.querySelector('#rx183Ind select'))&&++tries<40)
+     setTimeout(wait,250);})();
+ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+   var reloaded=false;
+   try{reloaded=sessionStorage.getItem('rx197-sw-reload')==='1';}catch(e){}
+   navigator.serviceWorker.addEventListener('controllerchange',function(){
+     if(reloaded)return;
+     try{sessionStorage.setItem('rx197-sw-reload','1');}catch(e){}
+     location.reload();
+   });
+   navigator.serviceWorker.register('./sw.js?v=raiox-v197-20261222-achar-meu-nome',{updateViaCache:'none'})
+     .then(function(r){return r.update();}).catch(function(){});
+ }
+})();</script>
 </body>
 </html>
