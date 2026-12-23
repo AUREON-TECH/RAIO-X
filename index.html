@@ -554,7 +554,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 <script src="./month-live.js?v=157" defer></script>
 <script src="./gestao-rafael.js?v=6" defer></script>
 <script>
-if ("serviceWorker" in navigator) { let rxReloaded=false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (rxReloaded || sessionStorage.getItem("rx190-reloaded")) return; rxReloaded=true; sessionStorage.setItem("rx190-reloaded","1"); location.reload(); }); window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=190", {scope:"./", updateViaCache:"none"}).then(r=>r.update()).catch(console.error)); }
+if ("serviceWorker" in navigator) { let rxReloaded=false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (rxReloaded || sessionStorage.getItem("rx190-reloaded")) return; rxReloaded=true; sessionStorage.setItem("rx190-reloaded","1"); location.reload(); }); window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=193", {scope:"./", updateViaCache:"none"}).then(r=>r.update()).catch(console.error)); }
 </script>
 
 <style id="rank-mobile-controls-v4">
@@ -2107,5 +2107,167 @@ html body #cin{padding-top:0!important}
 #rx172Rank th,#rx172Rank td{padding:10px 8px!important}
 @media(max-width:760px){#rx172Rank table{min-width:640px!important}}
 html body #raioxAppShell .app #rank #rx172Rank th:nth-child(9),html body #raioxAppShell .app #rank #rx172Rank td:nth-child(9){display:table-cell!important}
+</style><style id="raiox-layout-v193">
+/* RAIO X v193 — tudo dentro da tela: compacto, legível, sem rolagem lateral */
+html,body{overflow-x:hidden!important;max-width:100vw!important}
+*,*::before,*::after{box-sizing:border-box}
+img,svg,video,canvas{max-width:100%!important}
+#cin .future-grid,#cin .future-stars,#cin .future-horizon{display:none!important}
+/* estrutura */
+.app{display:grid!important;grid-template-columns:196px minmax(0,1fr)!important;width:100%!important;max-width:100vw!important}
+.app aside{width:196px!important;min-width:0!important;padding:14px 10px!important}
+.app main{min-width:0!important;width:100%!important;max-width:none!important;padding:12px 16px 28px!important}
+.app .top{padding:10px 14px!important;gap:10px!important;flex-wrap:wrap!important}
+.app .top h2{font-size:24px!important;margin:2px 0!important}
+.card,.rx163-card{padding:14px!important;border-radius:14px!important}
+.sec{max-width:100%!important}
+/* jornada + menus */
+.rx163-journey{gap:8px!important;padding:10px!important;margin-bottom:12px!important}
+.rx163-journey button,.rx163-journey a{min-height:52px!important;padding:8px 12px!important;font-size:15px!important}
+#rxEntryMenu{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;width:100%!important}
+#rxEntryMenu button{min-height:46px!important;font-size:15px!important;padding:8px 4px!important;white-space:normal!important}
+/* cards de sala / KPIs compactos */
+.rx163-rooms{gap:12px!important}
+.rx163-room{padding:14px!important}
+.rx163-kpis{gap:8px!important}
+.rx163-kpi{padding:10px 12px!important;min-height:0!important}
+.rx163-kpi b{font-size:26px!important;line-height:1.1!important}
+.rx163-kpi small{font-size:11px!important;letter-spacing:.08em!important}
+/* critério do ranking sempre visível */
+.rx192-criterion{position:sticky!important;top:0!important;z-index:40!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px 12px!important;padding:10px 12px!important;margin:0 0 8px!important;background:linear-gradient(90deg,#2a1f05,#171106)!important;border:1px solid #d2a35b!important;border-radius:12px!important}
+.rx192-criterion b{font-size:16px!important;color:#f1c77e!important;white-space:nowrap!important}
+.rx192-criterion span{font-size:12px!important;color:#cfc9b8!important;flex:1 1 220px!important}
+.rx192-sortbtns{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin-left:auto!important}
+.rx192-sortbtns button{min-height:38px!important;padding:7px 14px!important;font-size:13px!important;font-weight:800!important;border-radius:999px!important;border:1px solid #8a6a2f!important;background:#141414!important;color:#f4f3ef!important;cursor:pointer!important}
+.rx192-sortbtns button[aria-pressed="true"],.rx192-sortbtns button.on{background:#d2a35b!important;color:#0a0a0b!important;border-color:#d2a35b!important}
+/* tabelas: cabem na tela, linhas compactas, cabeçalho fixo */
+.tw,.wrap,.rb-scroll,.rx163-table-wrap{max-width:100%!important;overflow:auto!important;max-height:calc(100dvh - 210px)!important;border:1px solid #3a3a3a!important;border-radius:12px!important;background:#0d0d0e!important}
+table{width:100%!important;min-width:0!important;max-width:100%!important;border-collapse:separate!important;border-spacing:0!important;table-layout:auto!important}
+#rxRooms .rx163-table,#rx172Rank table,#rank table{font-size:14.5px!important}
+thead th{position:sticky!important;top:0!important;z-index:20!important;background:#1c1503!important;color:#f1c77e!important;font-size:12px!important;letter-spacing:.07em!important;text-transform:uppercase!important;padding:9px 10px!important;white-space:nowrap!important;border-bottom:2px solid #d2a35b!important;text-align:right!important}
+thead th:nth-child(2){text-align:left!important}
+tbody td{padding:7px 10px!important;font-size:14.5px!important;line-height:1.25!important;white-space:nowrap!important;text-align:right!important;font-variant-numeric:tabular-nums!important;border-bottom:1px solid #262626!important;color:#f4f3ef!important}
+tbody td:nth-child(2){text-align:left!important;font-weight:700!important;white-space:normal!important;min-width:130px!important}
+tbody td:first-child{color:#f1c77e!important;font-weight:800!important;text-align:center!important;width:54px!important}
+tbody tr:nth-child(even){background:#141414!important}
+tbody tr:hover{background:#221a08!important}
+tbody tr:nth-child(-n+3){background:linear-gradient(90deg,rgba(210,163,91,.20),rgba(210,163,91,.04))!important}
+tbody tr:nth-child(-n+3) td:first-child{font-size:16px!important}
+.rx193-good{color:#3ddc84!important;font-weight:800!important}
+.rx193-bad{color:#ff6b6b!important;font-weight:800!important}
+.rx163-count{display:block!important;padding:8px 4px!important;font-size:12px!important;color:#cfc9b8!important}
+/* gráficos / barras */
+.rx163-chart{padding:12px!important}
+.analytics-grouped{overflow-x:hidden!important}
+@media(max-width:1100px){.app{grid-template-columns:168px minmax(0,1fr)!important}.app aside{width:168px!important}}
+@media(max-width:760px){
+  .app{display:block!important}
+  .app aside{display:none!important}
+  .app main{padding:8px 8px 92px!important}
+  .app .top{padding:10px!important}
+  .app .top h2{font-size:20px!important}
+  .top-actions{width:100%!important;flex-wrap:wrap!important}
+  .bottom{position:fixed!important;left:6px!important;right:6px!important;bottom:6px!important;z-index:90!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;padding:6px!important;background:rgba(10,10,11,.96)!important;border:1px solid #d2a35b!important;border-radius:14px!important}
+  .bottom button{min-height:48px!important;font-size:12px!important;line-height:1.15!important;padding:6px 2px!important;white-space:normal!important;border-radius:10px!important}
+  #rxEntryMenu{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #rxEntryMenu button:last-child{grid-column:span 2!important}
+  .rx163-journey{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:8px!important}
+  .rx163-journey button,.rx163-journey a{min-height:48px!important;font-size:13px!important;padding:7px 8px!important}
+  .rx163-journey small{display:none!important}
+  .rx163-rooms{grid-template-columns:1fr!important}
+  .rx163-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .rx163-kpi b{font-size:22px!important}
+  .card,.rx163-card{padding:10px!important}
+  .rx192-criterion{top:0!important;padding:8px!important}
+  .rx192-criterion span{display:none!important}
+  .rx192-sortbtns{margin-left:0!important;width:100%!important}
+  .rx192-sortbtns button{flex:1 1 auto!important;min-height:40px!important;padding:7px 6px!important;font-size:12.5px!important}
+  .tw,.wrap,.rb-scroll,.rx163-table-wrap{max-height:calc(100dvh - 250px)!important}
+  thead th{font-size:10.5px!important;padding:8px 5px!important}
+  tbody td{font-size:13px!important;padding:7px 5px!important}
+  tbody td:nth-child(2){min-width:92px!important}
+  /* celular: esconde colunas secundárias pra tudo caber sem rolagem lateral */
+  #rxRooms .rx163-table :is(th,td):nth-child(4),
+  #rxRooms .rx163-table :is(th,td):nth-child(7),
+  #rxRooms .rx163-table :is(th,td):nth-child(8){display:none!important}
+  h1{font-size:26px!important}h2{font-size:21px!important}h3{font-size:17px!important}
+}
+</style>
+<script id="raiox-layout-v193-js">(function(){function paint(){if(innerWidth<=760){document.querySelectorAll('#rx172Rank tbody tr:not([data-rx193trim])').forEach(function(tr){tr.dataset.rx193trim='1';[8,7,5,3].forEach(function(i){if(tr.cells[i])tr.cells[i].remove();});});}document.querySelectorAll('#rxRooms .rx163-table tbody tr,#rx172Rank tbody tr,#rank tbody tr').forEach(function(tr){var cells=tr.cells;if(!cells||cells.length<3)return;var conv=cells[cells.length-1];var v=parseFloat((conv.textContent||'').replace('%','').replace(',','.'));if(!isNaN(v)){conv.classList.toggle('rx193-good',v>=15);conv.classList.toggle('rx193-bad',v<8);}});}var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(paint,120);}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',paint);setTimeout(paint,800);})();</script>
+<style id="raiox-layout-v193b">
+#rx172Rank .meta{display:inline-block!important;margin-left:8px!important;padding:2px 8px!important;font-size:10px!important;font-weight:800!important;color:#3ddc84!important;border:1px solid #1f6b45!important;border-radius:999px!important;background:rgba(61,220,132,.10)!important;vertical-align:middle!important;white-space:nowrap!important}
+#rx172Rank .rooms{font-size:11px!important;color:#b8b2a4!important;font-weight:400!important;margin-top:2px!important}
+#rx172Rank td.medal{white-space:nowrap!important}
+@media(max-width:760px){
+ 
+ #rx172Rank tbody td:nth-child(2){min-width:104px!important;font-size:12.5px!important}
+ #rx172Rank .meta{margin-left:0!important;margin-top:3px!important;font-size:9px!important;padding:1px 6px!important}
+ #rx172Rank .rooms{font-size:10px!important}
+ .bottom button{font-size:11px!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ #rank .tabs,#rx172Rank .tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+ #rank .tabs button,#rx172Rank .tabs button{min-height:42px!important;font-size:12.5px!important;padding:7px 4px!important;white-space:normal!important}
+}
+</style><style id="raiox-layout-v193c">
+@media(max-width:760px){
+ html body #raioxAppShell .app #rx172Rank table,html body #raioxAppShell .app #rxRooms .rx163-table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important}
+  html body #raioxAppShell .app #rx172Rank :is(th,td):nth-child(1){width:44px!important}
+ html body #raioxAppShell .app #rx172Rank :is(th,td):nth-child(2){width:auto!important;min-width:0!important}
+ html body #raioxAppShell .app #rx172Rank :is(th,td):nth-child(3),html body #raioxAppShell .app #rx172Rank :is(th,td):nth-child(5){width:46px!important}
+ html body #raioxAppShell .app #rx172Rank :is(th,td):nth-child(6){width:76px!important}
+ html body #raioxAppShell .app #rx172Rank :is(th,td):nth-child(7){width:52px!important}
+ html body #raioxAppShell .app #rx172Rank tbody td{white-space:normal!important;overflow-wrap:anywhere!important}
+ html body #raioxAppShell .app #rxRooms .rx163-table :is(th,td):nth-child(4),html body #raioxAppShell .app #rxRooms .rx163-table :is(th,td):nth-child(7),html body #raioxAppShell .app #rxRooms .rx163-table :is(th,td):nth-child(8){display:none!important}
+ .bottom button{font-size:10.5px!important}
+}
+</style><style id="raiox-layout-v193d">
+html body #raioxAppShell .app #rank .tw table{width:100%!important;min-width:0!important;max-width:100%!important}
+#cin .mission{max-width:100%!important}
+@media(max-width:760px){
+ html body #raioxAppShell .app main{padding:6px 6px 92px!important}
+ html body #raioxAppShell .app .card,html body #raioxAppShell .app .card.pad{padding:8px!important}
+ html body #raioxAppShell .app #rank .tw table{table-layout:fixed!important}
+ html body #raioxAppShell .app #rank .tw :is(th,td):nth-child(n+7){display:none!important}
+ html body #raioxAppShell .app #rank .tw tbody td{white-space:normal!important;overflow-wrap:anywhere!important;font-size:12px!important;padding:6px 4px!important}
+ #cin{padding:8px!important}#cin .mission{padding:8px!important;width:100%!important}
+}
+</style><style id="raiox-layout-v193e">
+@media(max-width:760px){
+ html body #raioxAppShell .app>aside{display:none!important}
+ html body #raioxAppShell .app{display:block!important}
+ /* ranking geral vira cards no celular: posicao | nome | casais | vendas | conv */
+ html body #raioxAppShell .app #rx172Rank .wrap{max-height:none!important;overflow:visible!important;border:0!important;background:transparent!important}
+ html body #raioxAppShell .app #rx172Rank table{display:block!important;width:100%!important}
+ html body #raioxAppShell .app #rx172Rank thead{display:none!important}
+ html body #raioxAppShell .app #rx172Rank tbody{display:block!important}
+ html body #raioxAppShell .app #rx172Rank tbody tr{display:grid!important;grid-template-columns:46px minmax(0,1fr) 40px 40px 52px!important;align-items:center!important;gap:4px!important;padding:9px 8px!important;margin-bottom:7px!important;border:1px solid #333!important;border-radius:12px!important;background:#141414!important}
+ html body #raioxAppShell .app #rx172Rank tbody tr:nth-child(-n+3){background:linear-gradient(90deg,rgba(210,163,91,.22),rgba(210,163,91,.05))!important;border-color:#8a6a2f!important}
+ html body #raioxAppShell .app #rx172Rank tbody td{display:block!important;border:0!important;padding:2px!important;font-size:13px!important;text-align:right!important;white-space:normal!important;overflow-wrap:normal!important}
+ html body #raioxAppShell .app #rx172Rank tbody td:nth-child(1){text-align:center!important}
+ html body #raioxAppShell .app #rx172Rank tbody td:nth-child(2){text-align:left!important;font-size:13.5px!important;line-height:1.3!important}
+ 
+ /* tabela antiga do rank: compacta sem estourar */
+ html body #raioxAppShell .app #rank .tw{max-height:70dvh!important}
+ .bottom button{font-size:10px!important;line-height:1.1!important}
+}
+</style><style id="raiox-layout-v193f">
+@media(max-width:760px){
+ html body #raioxAppShell .app #rx172Rank tbody td:nth-child(n+8){display:none!important}
+    html body #raioxAppShell .app #rx172Rank .meta{display:block!important;width:fit-content!important;max-width:100%!important;margin:4px 0 2px!important;white-space:normal!important}
+ html body #raioxAppShell .app #rx172Rank .rooms{white-space:normal!important;overflow-wrap:normal!important}
+ .bottom button{white-space:normal!important}
+}
+</style><style id="raiox-layout-v193g">
+@media(max-width:760px){
+ html body #raioxAppShell .app #rank .card,html body #raioxAppShell .app #rank .card.pad{padding:6px!important}
+ html body #raioxAppShell .app #rx172Rank{width:100%!important;max-width:100%!important}
+ html body #raioxAppShell .app #rx172Rank tbody tr{grid-template-columns:42px minmax(0,1fr) 36px 36px 50px!important}
+ html body #raioxAppShell .app #rx172Rank .meta{font-size:9px!important;white-space:nowrap!important;padding:2px 6px!important}
+}
+</style><style id="raiox-layout-v193h">
+@media(max-width:760px){
+ html body #raioxAppShell .app #rx172Rank tbody tr{grid-template-columns:40px minmax(0,1fr) 36px 32px 54px!important;gap:2px!important;padding:9px 6px!important}
+ html body #raioxAppShell .app #rx172Rank tbody td{padding:2px 0!important}
+ html body #raioxAppShell .app #rx172Rank tbody td:nth-child(3),html body #raioxAppShell .app #rx172Rank tbody td:nth-child(4){text-align:center!important}
+}
 </style></body>
 </html>
