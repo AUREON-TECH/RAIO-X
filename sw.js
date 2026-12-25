@@ -1,5 +1,5 @@
-// RAIO X v197 • achar meu nome + toque no nome abre Individual (dezembro até 22/12).
-const CACHE = 'raiox-v197-20261222-achar-meu-nome';
+// RAIO X v200 • tabela legivel no celular (9 colunas) + subida de posicao desde a ultima visita; inclui v198 (dezembro ate 22/12).
+const CACHE = 'raiox-v200-20261225-dados-24-12-recorde-adriano';
 const CORE = ['./index.html','./sala.html','./styles.css','./entry-v2.css','./arena-x.css','./ops-dashboard.css','./diagnostic.css','./fx.css','./layout-premium.css','./mobile-fix.css','./mobile-compact.css','./mobile-entry-fix.css','./mobile-executive.css','./mobile-dashboard-v80.css','./mobile-polish-v82.css','./mobile-audit-v83.css','./gestao-mobile-v85.css','./area-data.js','./fx-data.js','./app.js','./fx-engine.js','./sales-count-fix.js','./month-live.js','./gestao-rafael.js','./auth-config.js','./install.js','./xia-performance.js','./auth.css','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 const SENSITIVE_PARAMS = /(^|_)(token|access_token|refresh_token|password|senha|secret|session|auth|authorization|code|credential|credentials|api_key|apikey)(_|$)/i;
 const PRIVATE_PATHS = /\/(api|auth|login|logout|session|sessions|account|profile|admin)(\/|$)/i;
