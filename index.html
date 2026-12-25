@@ -1623,7 +1623,9 @@ function render(room){
   var medal=(pos===1?'🥇':pos===2?'🥈':pos===3?'🥉':'')+pos+'º'+(tied?' <span class="rx192-tie" title="Empate no critério: mesma posição">=</span>':'');
   var meta=g.casais>=22?'<span class="meta">META 22 BATIDA!</span>':'';
   var rooms=room===null?'<div class="rooms">'+Object.keys(g.rooms).map(function(k){return SHORT[k]+' '+g.rooms[k]}).join(' · ')+'</div>':'';
-  return '<tr class="'+(pos===1?'top1':'')+'"><td class="medal">'+medal+'</td><td>'+g.name.toUpperCase()+meta+rooms+'</td><td><b>'+g.casais+'</b></td><td>'+g.semana+'</td><td>'+g.vendas+'</td><td>'+money(g.vgv)+'</td><td class="'+(conv>=15?'good':conv<8&&g.casais>=10?'bad':'')+'">'+pct(conv)+'</td><td>'+g.q+'</td><td>'+g.nq+'</td></tr>';
+  var convHtml=g.vendas>g.casais?'<span class="rx201-cotas"><b>'+g.vendas+' cotas</b> <small>'+g.casais+' casais</small></span>':pct(conv);
+  var convDisp=g.vendas>g.casais?g.vendas+' cotas · '+g.casais+' casais':pct(conv);
+  return '<tr class="'+(pos===1?'top1':'')+'"><td class="medal">'+medal+'</td><td>'+g.name.toUpperCase()+meta+rooms+'</td><td><b>'+g.casais+'</b></td><td>'+g.semana+'</td><td>'+g.vendas+'</td><td>'+money(g.vgv)+'</td><td class="'+(conv>=15?'good':conv<8&&g.casais>=10?'bad':'')+'" data-conv-value="'+conv.toFixed(1)+'" data-conv-display="'+convDisp+'">'+convHtml+'</td><td>'+g.q+'</td><td>'+g.nq+'</td></tr>';
  }).join('');
  var tot=list.reduce(function(s,g){return s+g.casais},0);
  var btns=[['casais','Casais'],['vendas','Vendas'],['vgv','VGV'],['conv','Conversão'],['semana','Semana']].map(function(o){return '<button type="button" data-rx172-sort="'+o[0]+'" aria-pressed="'+(sortKey===o[0])+'">'+o[1]+'</button>';}).join('');
@@ -1990,9 +1992,9 @@ function individual(){const sec=document.getElementById('ind');if(!sec||document
 const d=document.createElement('div');d.id='rx183Ind';d.className='rx183-panel';
 d.innerHTML='<h3>Individual — dezembro até 24/12</h3><p>Mesma base das planilhas das três salas. Geral soma todas as salas, sem duplicar a Capital.</p><select aria-label="Profissional">'+G.map((p,i)=>'<option value="'+i+'">'+p.name+'</option>').join('')+'</select><div class="rx183-grid"></div>';
 sec.prepend(d);const sel=d.querySelector('select'),grid=d.querySelector('.rx183-grid');
-const show=()=>{const p=G[+sel.value];const conv=p.casais?(100*p.vendas/p.casais).toFixed(1).replace('.',',')+'%':'—';
+const show=()=>{const p=G[+sel.value];const conv=p.vendas>p.casais?p.vendas+' cotas · '+p.casais+' casais':(p.casais?(100*p.vendas/p.casais).toFixed(1).replace('.',',')+'%':'—');const convLabel=p.vendas>p.casais?'COTAS / CASAIS':'CONVERSÃO';
 const salas=Object.entries(p.salas).map(([k,v])=>k+' '+v).join(' · ');
-grid.innerHTML=[['CASAIS',p.casais],['SEMANA 14–24/12',p.semana],['VENDAS',p.vendas],['VGV',money(p.vgv)],['CONVERSÃO',conv],['Q / NQ',p.q+' / '+p.nq],['SALAS',salas]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')};
+grid.innerHTML=[['CASAIS',p.casais],['SEMANA 14–24/12',p.semana],['VENDAS',p.vendas],['VGV',money(p.vgv)],[convLabel,conv],['Q / NQ',p.q+' / '+p.nq],['SALAS',salas]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')};
 sel.addEventListener('change',show);show();}
 function analytics(){const sec=document.getElementById('analytics');if(!sec||document.getElementById('rx183Ana'))return;
 [...sec.children].forEach(c=>c.style.display='none');
@@ -2663,7 +2665,7 @@ html body .app #rank .card.pad,html body .app #ind .rx183-panel{margin:0!importa
        if(shown.length===1){
          var tr=shown[0],td=tr.children;
          res.textContent='⭐ '+rowName(tr)+' — '+td[0].textContent.replace(/\s+/g,' ').trim()+' de '+rows.length
-           +' · '+td[2].textContent.trim()+' casais · '+td[4].textContent.trim()+' vendas · conversão '+td[6].textContent.trim()
+           +' · '+td[2].textContent.trim()+' casais · '+td[4].textContent.trim()+' vendas · '+((td[6].dataset.convDisplay&&td[6].dataset.convDisplay.indexOf('cotas')>-1)?td[6].dataset.convDisplay:'conversão '+(td[6].dataset.convDisplay||td[6].textContent.trim()))
            +'. Toque no nome para ver o Individual.';
        }else{
          res.textContent=shown.length+' profissionais com esse nome neste recorte — toque num nome para ver o Individual.';
@@ -2748,15 +2750,15 @@ html body #raioxAppShell .app #rx172Rank tbody tr[style*="display: none"]{displa
    return fmt(v)+' '+(v===1?UNIT[key][0]:UNIT[key][1]);
  }
  function gapPhrase(rows,idx,key){
-   var col=COL[key],me=num(rows[idx].children[col].textContent);
+   var col=COL[key],me=(key==='conv'&&rows[idx].children[col].dataset.convValue)?parseFloat(rows[idx].children[col].dataset.convValue):num(rows[idx].children[col].textContent);
    if(idx===0){
      if(rows.length<2)return '🥇 Você lidera este recorte.';
-     var second=rows[1],sv=num(second.children[col].textContent),d=me-sv;
+     var second=rows[1],sv=(key==='conv'&&second.children[col].dataset.convValue)?parseFloat(second.children[col].dataset.convValue):num(second.children[col].textContent),d=me-sv;
      if(d<=0)return '🥇 Você lidera empatado com '+title(rowName(second))+' ('+valText(key,sv)+') — qualquer avanço te deixa sozinho na frente.';
      var ahead=(key==='vgv')?'R$ '+fmt(Math.round(d)):(key==='conv'?fmt1(d)+' p.p. de conversão':valText(key,d));
      return '🥇 Você lidera este recorte — '+ahead+' à frente de '+title(rowName(second))+' ('+valText(key,sv)+').';
    }
-   var above=rows[idx-1],av=num(above.children[col].textContent),diff=av-me;
+   var above=rows[idx-1],av=(key==='conv'&&above.children[col].dataset.convValue)?parseFloat(above.children[col].dataset.convValue):num(above.children[col].textContent),diff=av-me;
    var who=title(rowName(above))+' ('+valText(key,av)+')';
    if(diff<=0){
      if(key==='vgv')return '🤝 Empatado com '+who+' — qualquer VGV a mais e você passa.';
@@ -2772,7 +2774,7 @@ html body #raioxAppShell .app #rx172Rank tbody tr[style*="display: none"]{displa
  function shareText(name,pos,total,recorte,key,casais,vendas,conv,gap){
    return '🏆 RAIO X — dezembro até 22/12\n'
      +title(name)+': '+pos+' de '+total+' no ranking '+recorte+' (por '+CRIT[key]+')\n'
-     +casais+' casais · '+vendas+' vendas · conversão '+conv+'\n'
+     +casais+' casais · '+vendas+' vendas · '+(String(conv).indexOf('cotas')>-1?conv:'conversão '+conv)+'\n'
      +gap.replace(/^(?:🎯|🥇|🤝)\s*/u,'');
  }
  function wireActions(card,textFn){
@@ -2803,7 +2805,7 @@ html body #raioxAppShell .app #rx172Rank tbody tr[style*="display: none"]{displa
      var c=num(tr.children[2].textContent),v=num(tr.children[4].textContent);
      totC+=c;totV+=v;
      map[norm(rowName(tr))]={name:rowName(tr),idx:i,pos:tr.children[0].textContent.replace(/[🥇🥈🥉]/gu,'').replace(/\s+/g,' ').trim(),
-       casais:c,vendas:v,conv:tr.children[6].textContent.trim(),rows:rows};
+       casais:c,vendas:v,conv:tr.children[6].dataset.convDisplay||tr.children[6].textContent.trim(),convValue:parseFloat(tr.children[6].dataset.convValue||'0'),rows:rows};
    });
    snapshot={map:map,total:rows.length,avgC:totC/rows.length,avgV:totV/rows.length,
      teamConv:totC?100*totV/totC:0,rows:rows};
@@ -2833,7 +2835,7 @@ html body #raioxAppShell .app #rx172Rank tbody tr[style*="display: none"]{displa
      var gap=gapPhrase(rows,idx,key);
      var pos=tr.children[0].textContent.replace(/[🥇🥈🥉]/gu,'').replace(/\s+/g,' ').trim();
      currentText=shareText(rowName(tr),pos,rows.length,recorte,key,
-       tr.children[2].textContent.trim(),tr.children[4].textContent.trim(),tr.children[6].textContent.trim(),gap);
+       tr.children[2].textContent.trim(),tr.children[4].textContent.trim(),tr.children[6].dataset.convDisplay||tr.children[6].textContent.trim(),gap);
      card.innerHTML='<div class="rx198-gap">'+gap+'</div>'+actionsHTML();
      card.className='rx198-card rx198-search-card on';
      wireActions(card,function(){return currentText;});
@@ -2864,13 +2866,13 @@ html body #raioxAppShell .app #rx172Rank tbody tr[style*="display: none"]{displa
      var p=snapshot.map[norm(name)];
      if(!p){card.className='rx198-card rx198-ind-card';card.innerHTML='';return;}
      var gap=gapPhrase(snapshot.rows,p.idx,'casais');
-     var convNum=num(p.conv),convCls=convNum>=snapshot.teamConv?'rx198-good':'rx198-bad';
+     var convNum=p.convValue||num(p.conv),convCls=convNum>=snapshot.teamConv?'rx198-good':'rx198-bad';var convTxt=String(p.conv).indexOf('cotas')>-1?('Cotas/casais <span class="'+convCls+'">'+p.conv+'</span> (equipe: '+fmt1(snapshot.teamConv)+'%)'):('Conversão <span class="'+convCls+'">'+p.conv+'</span> × '+fmt1(snapshot.teamConv)+'% da equipe');
      currentText=shareText(p.name,p.pos,snapshot.total,'geral','casais',p.casais,p.vendas,p.conv,gap);
      card.innerHTML='<div class="rx198-gap">🏆 '+p.pos+' de '+snapshot.total+' no ranking geral (casais)</div>'
        +'<div class="rx198-sub">'+gap+'</div>'
        +'<div class="rx198-sub">Média da equipe: '+fmt1(snapshot.avgC)+' casais e '+fmt1(snapshot.avgV)+' vendas por profissional — '
        +title(p.name)+' está '+vsAvg(p.casais,snapshot.avgC,'casais')+' e '+vsAvg(p.vendas,snapshot.avgV,'vendas')+' vs a média. '
-       +'Conversão <span class="'+convCls+'">'+p.conv+'</span> × '+fmt1(snapshot.teamConv)+'% da equipe.</div>'
+       +convTxt+'.</div>'
        +actionsHTML();
      card.className='rx198-card rx198-ind-card on';
      wireActions(card,function(){return currentText;});
@@ -3010,5 +3012,83 @@ html body #raioxAppShell .app #rx172Rank tbody tr[style*="display: none"]{displa
  }
 })();
 </script>
+
+<style id="raiox-v201-recorde">
+/* v201: recorde premium no celular — componente reutilizável (trocar window.RX_RECORDE) */
+.rx201-recorde{position:relative;overflow:hidden;margin:0 0 14px;padding:22px 18px 20px;border-radius:20px;text-align:center;color:#fff;
+ background:radial-gradient(120% 160% at 50% -20%,#5a430c 0%,#2a2008 42%,#12100b 78%);
+ border:1.5px solid #e8c87e;box-shadow:0 0 0 1px rgba(201,162,39,.35),0 14px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,236,180,.5)}
+.rx201-recorde::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,226,150,.20) 48%,transparent 62%);transform:translateX(-120%);animation:rx201-shine 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes rx201-shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.rx201-spark{position:absolute;color:#e8c87e;font-size:18px;opacity:.85;animation:rx201-tw 2.2s ease-in-out infinite;pointer-events:none}
+.rx201-spark.s1{top:14px;left:18px}.rx201-spark.s2{top:20px;right:22px;animation-delay:.7s;font-size:14px}
+.rx201-spark.s3{bottom:16px;left:30px;animation-delay:1.2s;font-size:13px}.rx201-spark.s4{bottom:22px;right:16px;animation-delay:.4s}
+@keyframes rx201-tw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.rx201-trophy{font-size:56px;line-height:1;filter:drop-shadow(0 6px 14px rgba(232,200,126,.45));animation:rx201-float 2.8s ease-in-out infinite}
+@keyframes rx201-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.rx201-kicker{display:block;margin-top:8px;color:#e8c87e;font-size:13px;font-weight:900;letter-spacing:.34em;text-indent:.34em}
+.rx201-name{display:block;margin-top:6px;font-size:clamp(26px,8vw,40px);font-weight:900;letter-spacing:.03em;line-height:1.08;overflow-wrap:break-word;
+ background:linear-gradient(180deg,#fff7dd,#e8c87e 70%,#c9a227);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#e8c87e}
+.rx201-number{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
+.rx201-number b{font-size:clamp(72px,22vw,110px);line-height:.95;font-weight:900;color:#fff;text-shadow:0 4px 22px rgba(232,200,126,.55);font-variant-numeric:tabular-nums}
+.rx201-number span{text-align:left;font-size:clamp(19px,5.6vw,27px);font-weight:900;letter-spacing:.06em;line-height:1.18;color:#f5e6b8}
+.rx201-meta{margin-top:10px;font-size:clamp(14px,4.2vw,17px);font-weight:800;letter-spacing:.08em;color:#e8ddc2}
+.rx201-vgv{display:inline-block;margin-top:12px;padding:8px 18px;border-radius:999px;background:linear-gradient(180deg,#e8c87e,#c9a227);color:#171410;font-size:clamp(16px,4.8vw,20px);font-weight:900;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+@media(min-width:760px){
+ .rx201-recorde{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:28px;text-align:left;padding:24px 34px}
+ .rx201-trophy{font-size:84px}
+ .rx201-kicker{margin-top:0}
+ .rx201-number{justify-content:flex-start;margin-top:4px}
+ .rx201-number b{font-size:96px}
+ .rx201-side{text-align:center}
+ .rx201-vgv{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .rx201-recorde::before,.rx201-spark,.rx201-trophy{animation:none!important}
+}
+/* conversão quando cotas > casais */
+.rx201-cotas{display:inline-flex;flex-direction:column;line-height:1.2;white-space:nowrap}
+.rx201-cotas b{font-size:1em}
+.rx201-cotas small{font-size:.78em;font-weight:700;opacity:.85}
+</style>
+<script id="raiox-v201-recorde-js">(function(){
+ /* ===== RECORDE ATUAL — para um novo recorde, troque só estes valores ===== */
+ window.RX_RECORDE={nome:'EDSON ADRIANO',cotas:18,periodo:'EM 1 DIA',data:'24/12',sala:'DREAMS HOUSE',casais:3,vgv:'R$ 1.296.000'};
+ function render(){
+   var old=document.querySelector('.rx200-recorde,.rx201-recorde');
+   if(!old)return false;
+   if(old.classList.contains('rx201-recorde'))return true;
+   var r=window.RX_RECORDE;
+   var card=document.createElement('section');
+   card.className='rx201-recorde';
+   card.setAttribute('aria-label','Recorde: '+r.nome+', '+r.cotas+' cotas '+r.periodo.toLowerCase()+', '+r.data+', '+r.sala+', '+r.casais+' casais, VGV '+r.vgv);
+   card.innerHTML='<span class="rx201-spark s1" aria-hidden="true">✦</span><span class="rx201-spark s2" aria-hidden="true">✦</span>'
+     +'<span class="rx201-spark s3" aria-hidden="true">✦</span><span class="rx201-spark s4" aria-hidden="true">✦</span>'
+     +'<div class="rx201-trophy" aria-hidden="true">🏆</div>'
+     +'<div class="rx201-main"><span class="rx201-kicker">★ RECORDE HISTÓRICO ★</span>'
+     +'<strong class="rx201-name">'+r.nome+'</strong>'
+     +'<div class="rx201-number"><b>'+r.cotas+'</b><span>COTAS<br>'+r.periodo+'</span></div>'
+     +'<div class="rx201-meta">'+r.data+' · '+r.sala+' · '+r.casais+' casais</div></div>'
+     +'<div class="rx201-side"><span class="rx201-vgv">VGV '+r.vgv+'</span></div>';
+   /* fora do cabeçalho fixo: celebra no topo, mas rola embora sem tomar a tela */
+   var head=document.querySelector('.rx196-head');
+   if(head&&head.parentNode){head.parentNode.insertBefore(card,head.nextSibling);old.remove();
+     document.documentElement.style.setProperty('--rx194-head-top',(head.offsetHeight+14)+'px');}
+   else old.replaceWith(card);
+   return true;
+ }
+ if(!render())new MutationObserver(function(m,o){if(render())o.disconnect();}).observe(document.body,{childList:true,subtree:true});
+ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+   var reloaded=false;
+   try{reloaded=sessionStorage.getItem('rx201-sw-reload')==='1';}catch(e){}
+   navigator.serviceWorker.addEventListener('controllerchange',function(){
+     if(reloaded)return;
+     try{sessionStorage.setItem('rx201-sw-reload','1');}catch(e){}
+     location.reload();
+   });
+   navigator.serviceWorker.register('./sw.js?v=raiox-v201-20261225-recorde-celular',{updateViaCache:'none'})
+     .then(function(r){return r.update();}).catch(function(){});
+ }
+})();</script>
 </body>
 </html>
