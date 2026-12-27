@@ -1180,8 +1180,8 @@ html body .app .top #areaSel{max-width:none!important;width:190px!important;font
 html body .app .nav-home{white-space:normal!important;font-size:12px!important;min-height:34px!important;padding:7px!important}
 @media(max-width:700px){html body .app #rank .tw table{min-width:580px!important}html body .app #rank .title>div{gap:5px!important}}
 </style><style id="rx156">#raioxAppShell .app #rank .tw table tbody tr td{padding:5px 8px!important;height:auto!important;min-height:0!important;font-size:13px!important;line-height:1.2!important}#raioxAppShell .app #rank .person{min-height:0!important;gap:5px!important;padding:0!important}#raioxAppShell .app #rank .person .av,#raioxAppShell .app #rank .person .mini{display:none!important}#raioxAppShell .app #rank .person span[title]{padding:2px 5px!important;margin:0!important;font-size:10px!important}#raioxAppShell .app #rank :is(th,td):nth-child(4){display:table-cell!important}#raioxAppShell .app #rank :is(th,td):nth-child(n+9){display:none!important}#raioxAppShell .app .top{padding:8px!important;min-height:0!important}#raioxAppShell .app .top .month-switch{max-width:150px!important}#raioxAppShell .app .top #areaSel{width:190px!important}#rxWeeklyHome .rx-week-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}#rxWeeklyHome .rx-week-grid div{padding:8px;background:#14243a;border-radius:8px}#rxWeeklyHome b{display:block;font-size:19px}#rxWeeklyHome small{font-size:12px} @media(max-width:700px){#rxWeeklyHome .rx-week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom{grid-template-columns:repeat(4,minmax(0,1fr))!important}}</style><style id="rx157-entry">html body #cin:not(.hide){position:fixed!important;inset:0!important;height:100dvh!important;min-height:0!important;overflow:auto!important;scrollbar-width:none!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:12px!important;box-sizing:border-box!important}#cin::-webkit-scrollbar{display:none}html body #cin .mission{width:min(1120px,100%)!important;max-width:1120px!important;min-height:0!important;height:auto!important;margin:auto!important;padding:14px!important;display:flex!important;flex-direction:column!important;gap:8px!important;box-sizing:border-box!important}#cin .orbital-core,#cin .future-mantra,#cin .mgrid,#cin .hero-leader,#cin .mission-label,#cin #raiox-strategy-v124,#cin #raioxDailySyncNotice,#cin #raioxContractStatus,#cin .entry-rank-shortcut{display:none!important}#cin .mission h1{font-size:30px!important;line-height:1!important;margin:0!important}#cin .mission h2{font-size:12px!important;margin:0!important;line-height:1.2!important}#cin .mission .over{font-size:10px!important;margin:0!important}#cin #missionText{font-size:12px!important;line-height:1.3!important;margin:0!important}#cin .goal-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;margin:0!important;width:100%!important}#cin .goal-card{min-height:0!important;height:auto!important;padding:10px!important;margin:0!important}#cin .goal-copy strong{font-size:clamp(16px,2vw,27px)!important;line-height:1.15!important}#cin .goal-copy b,#cin .goal-copy small{font-size:11px!important;line-height:1.2!important}#cin .entry-actions,#cin .entry-command-dock{margin:0!important;padding:4px!important;width:100%!important;min-height:0!important}#cin .entry-command-dock button{min-height:42px!important;height:auto!important;padding:8px!important}#cin .entry-action-copy b,#cin .entry-install b{font-size:14px!important}#cin .entry-action-copy small,#cin .entry-action-copy em{display:none!important}#cin #raioxCaptainHistory{margin:0!important;padding:8px!important;width:100%!important;box-sizing:border-box!important}#cin #raioxCaptainHistory [data-captain-view="current"]{padding:8px!important;min-height:0!important}#rxEntryWeek{background:#12243b;border:1px solid #315777;border-radius:12px;padding:10px;text-align:left;font-size:13px}#rxEntryWeek .rx-week-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}#rxEntryWeek b{display:block;font-size:19px}#rxEntryWeek small{font-size:11px}@media(max-width:600px){#cin .goal-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#cin .goal-card:last-child{grid-column:span 2}#rxEntryWeek .rx-week-grid{grid-template-columns:repeat(2,1fr)}#cin .mission{padding:6px!important;gap:5px!important}#cin .goal-card{padding:6px!important}#cin .mission h1{font-size:24px!important}}</style><style id="rx158-routing">html body #cin.hide,html body #cin[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}#cin .future-grid,#cin .future-stars,#cin .future-horizon{pointer-events:none!important}#cin .entry-actions{position:relative!important;z-index:100!important;pointer-events:auto!important}.app aside,.app .nav,.app .nav button,.app .bottom button{pointer-events:auto!important}.app .sec.rx-route-off{display:none!important}.app .sec.rx-route-on{display:block!important}</style><script id="rx158-router">(function(){const allowed=['dash','rank','ind','diag'];function route(id){if(!allowed.includes(id))return;const intro=document.getElementById('cin');if(intro){intro.classList.add('hide');intro.hidden=true;}try{if(typeof go==='function')go(id)}catch(e){console.warn('RAIO X route',e)}document.querySelectorAll('.app .sec').forEach(s=>{s.classList.toggle('on',s.id===id);s.classList.toggle('rx-route-on',s.id===id);s.classList.toggle('rx-route-off',s.id!==id)});document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go===id));history.replaceState(null,'',location.pathname+location.search+'#'+id);}document.addEventListener('click',function(e){const b=e.target.closest('#enter,#entryRankShortcut,[data-go],#backToEntry');if(!b)return;const id=b.id==='enter'||b.id==='entryRankShortcut'?'rank':b.dataset.go;if(b.id==='backToEntry'){e.preventDefault();e.stopImmediatePropagation();location.href=location.pathname+location.search+'#home';location.reload();return;}if(!allowed.includes(id))return;e.preventDefault();e.stopImmediatePropagation();route(id);},true);window.addEventListener('DOMContentLoaded',()=>{const id=location.hash.slice(1);if(allowed.includes(id))route(id)});})();</script><style>#rxRooms{position:relative;z-index:101;width:100%;box-sizing:border-box;background:#102139;color:#eef5ff;border:1px solid #365879;border-radius:12px;padding:10px;text-align:left}#rxRooms button{background:#233e5d;color:white;border:1px solid #52749a;border-radius:8px;padding:9px;cursor:pointer}#rxRooms button[aria-selected=true]{background:#1768b7}#rxRooms .rxroomgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#rxRooms .rxroomgrid div{background:#192e48;padding:8px;border-radius:8px}#rxRooms table{width:100%;font-size:12px;color:inherit}#rxRooms summary{cursor:pointer;padding:8px}#rxRooms b{display:block}#rxRooms small{font-size:11px}</style>
-<style id="rx-rooms-nav-original">#rxRooms .rx-room-tabs{display:flex;gap:8px;margin:8px 0}#rxRooms .rx-room-tabs button{flex:1;min-height:42px;font:inherit;font-size:13px;font-weight:800}#rxRooms .rx-room-tabs button[aria-selected="true"]{background:#1768b7}#rxRooms .rx-enter-room,#rxRooms .rx-back-home{display:block;width:min(340px,100%);margin:16px auto 8px;min-height:46px;font:inherit;font-size:14px;font-weight:800}#rxRooms .rx-room-single{max-width:920px;margin:0 auto}</style><script id="rxRoomsDec">(()=>{const rows=[["Adriano", 0, 13, 24, 1799000.0, 8, 5, 9, 19, 1388000.0], ["Ana Caroline", 0, 26, 9, 726800.0, 20, 6, 16, 7, 554800.0], ["André", 0, 9, 1, 92000.0, 6, 3, 5, 1, 92000.0], ["Gabriel", 0, 1, 0, 0.0, 1, 0, 0, 0, 0.0], ["Josyene", 0, 11, 2, 160100.0, 8, 3, 5, 0, 0.0], ["Jéssica", 0, 14, 2, 180000.0, 9, 5, 10, 2, 180000.0], ["Larissa", 0, 22, 5, 446000.0, 14, 8, 11, 1, 92000.0], ["Leandra", 0, 2, 0, 0.0, 2, 0, 0, 0, 0.0], ["Marlon", 0, 21, 9, 800700.0, 13, 8, 14, 8, 708700.0], ["Matheus Domingos", 0, 24, 2, 157100.0, 19, 5, 10, 2, 157100.0], ["Matheus Esley", 0, 1, 0, 0.0, 1, 0, 0, 0, 0.0], ["Márcio", 0, 6, 1, 80000.0, 5, 1, 0, 0, 0.0], ["Otávio", 0, 16, 0, 0.0, 9, 6, 5, 0, 0.0], ["Paulo Victor", 0, 15, 2, 176900.0, 6, 9, 4, 0, 0.0], ["Pedro Henrique", 0, 32, 9, 756000.0, 23, 8, 19, 4, 351000.0], ["Renan Marcondes", 0, 18, 2, 169200.0, 12, 6, 5, 1, 77200.0], ["Renan Marques", 0, 52, 9, 771837.16, 32, 20, 21, 2, 169200.0], ["Ricardo", 0, 10, 2, 184000.0, 5, 5, 3, 2, 184000.0], ["Sheila", 0, 24, 1, 79900.0, 10, 14, 4, 0, 0.0], ["Suene", 0, 16, 0, 0.0, 11, 5, 3, 0, 0.0], ["Tamara", 0, 43, 6, 521000.0, 30, 13, 13, 4, 351000.0], ["Vinicius", 0, 41, 7, 620000.0, 27, 14, 16, 1, 92000.0], ["Ana Caroline", 1, 1, 0, 0.0, 0, 1, 0, 0, 0.0], ["André", 1, 8, 2, 184000.0, 2, 6, 4, 2, 184000.0], ["Leandra", 1, 10, 1, 92000.0, 6, 4, 6, 1, 92000.0], ["Matheus Domingos", 1, 2, 2, 184000.0, 1, 1, 2, 2, 184000.0], ["Otávio", 1, 1, 0, 0.0, 1, 0, 1, 0, 0.0], ["Paulo Victor", 1, 9, 0, 0.0, 5, 4, 7, 0, 0.0], ["Renan Marcondes", 1, 20, 0, 0.0, 12, 8, 16, 0, 0.0], ["Ricardo", 1, 16, 0, 0.0, 7, 9, 9, 0, 0.0], ["Sheila", 1, 16, 2, 183900.0, 7, 9, 9, 1, 92000.0], ["Tamara", 1, 2, 0, 0.0, 1, 1, 2, 0, 0.0], ["Vinicius", 1, 2, 1, 92000.0, 1, 1, 2, 1, 92000.0], ["André", 2, 3, 1, 92000.0, 1, 2, 3, 1, 92000.0], ["Leandra", 2, 1, 0, 0.0, 0, 0, 1, 0, 0.0], ["Marlon", 2, 1, 0, 0.0, 0, 1, 1, 0, 0.0], ["Matheus Domingos", 2, 4, 0, 0.0, 2, 0, 4, 0, 0.0], ["Paulo Victor", 2, 2, 0, 0.0, 1, 0, 2, 0, 0.0], ["Vinicius", 2, 1, 0, 0.0, 1, 0, 1, 0, 0.0], ["Felipe Ribeiro", 0, 1, 0, 0.0, 1, 0, 1, 0, 0.0], ["Vinicius", 3, 3, 0, 0.0, 2, 1, 3, 0, 0.0]],goals=[[800,200,17000000],[280,70,5810000],[0,0,0],[0,0,0]],names=['DREAMS HOUSE','ROMANTIC','SALA CAPITAL','OUTROS'];
-const BASE_NOTE='Arquivos por sala emitidos em 22/12/2026 • DREAMS HOUSE: dezembro 01–22/12, 373 casais (arquivo traz o ano todo; recorte de dezembro) • ROMANTIC: 10–22/12, 87 casais • SALA CAPITAL: 12 casais (6 oficiais informados pelo Raphael em 17–18/12 + 6 do arquivo em 20/12, com 1 venda confirmada de R$ 92.000; vendas dos 6 primeiros ainda a confirmar) • Sem duplicar: os 6 primeiros da Capital foram retirados das origens (4 da DREAMS: Leandra 1 + Matheus Domingos 3; 2 da ROMANTIC: Paulo Victor 2); os 6 de 20/12 não estão nos arquivos das outras salas • Vendas contam todas, inclusive canceladas • Semana 14–24/12.';
+<style id="rx-rooms-nav-original">#rxRooms .rx-room-tabs{display:flex;gap:8px;margin:8px 0}#rxRooms .rx-room-tabs button{flex:1;min-height:42px;font:inherit;font-size:13px;font-weight:800}#rxRooms .rx-room-tabs button[aria-selected="true"]{background:#1768b7}#rxRooms .rx-enter-room,#rxRooms .rx-back-home{display:block;width:min(340px,100%);margin:16px auto 8px;min-height:46px;font:inherit;font-size:14px;font-weight:800}#rxRooms .rx-room-single{max-width:920px;margin:0 auto}</style><script id="rxRoomsDec">(()=>{const rows=[["Adriano", 0, 14, 24, 1799000.0, 9, 5, 10, 19, 1388000.0], ["Ana Caroline", 0, 28, 9, 726800.0, 22, 6, 18, 7, 554800.0], ["André", 0, 12, 2, 184000.0, 8, 4, 8, 2, 184000.0], ["Gabriel", 0, 1, 0, 0.0, 1, 0, 0, 0, 0.0], ["Josyene", 0, 13, 2, 160100.0, 9, 4, 7, 0, 0.0], ["Jéssica", 0, 18, 3, 272000.0, 12, 6, 14, 3, 272000.0], ["Larissa", 0, 25, 6, 538000.0, 16, 9, 14, 2, 184000.0], ["Leandra", 0, 2, 0, 0.0, 2, 0, 0, 0, 0.0], ["Marlon", 0, 22, 9, 800700.0, 14, 8, 15, 8, 708700.0], ["Matheus Domingos", 0, 24, 2, 157100.0, 19, 5, 10, 2, 157100.0], ["Matheus Esley", 0, 1, 0, 0.0, 1, 0, 0, 0, 0.0], ["Márcio", 0, 6, 1, 80000.0, 5, 1, 0, 0, 0.0], ["Otávio", 0, 16, 0, 0.0, 9, 6, 5, 0, 0.0], ["Paulo Victor", 0, 15, 2, 176900.0, 6, 9, 4, 0, 0.0], ["Pedro Henrique", 0, 38, 10, 838800.0, 28, 9, 25, 5, 433800.0], ["Renan Marcondes", 0, 22, 2, 169200.0, 15, 7, 9, 1, 77200.0], ["Renan Marques", 0, 55, 9, 771837.16, 33, 22, 24, 2, 169200.0], ["Ricardo", 0, 10, 2, 184000.0, 5, 5, 3, 2, 184000.0], ["Sheila", 0, 26, 5, 416900.0, 10, 16, 6, 4, 337000.0], ["Suene", 0, 22, 0, 0.0, 15, 7, 9, 0, 0.0], ["Tamara", 0, 48, 6, 521000.0, 35, 13, 18, 4, 351000.0], ["Vinicius", 0, 46, 8, 702000.0, 32, 14, 21, 2, 174000.0], ["Ana Caroline", 1, 1, 0, 0.0, 0, 1, 0, 0, 0.0], ["André", 1, 9, 2, 184000.0, 2, 7, 5, 2, 184000.0], ["Leandra", 1, 11, 1, 92000.0, 6, 5, 7, 1, 92000.0], ["Matheus Domingos", 1, 2, 2, 184000.0, 1, 1, 2, 2, 184000.0], ["Otávio", 1, 2, 0, 0.0, 1, 1, 2, 0, 0.0], ["Paulo Victor", 1, 9, 0, 0.0, 5, 4, 7, 0, 0.0], ["Renan Marcondes", 1, 21, 0, 0.0, 13, 8, 17, 0, 0.0], ["Ricardo", 1, 19, 0, 0.0, 10, 9, 12, 0, 0.0], ["Sheila", 1, 17, 2, 183900.0, 8, 9, 10, 1, 92000.0], ["Tamara", 1, 2, 0, 0.0, 1, 1, 2, 0, 0.0], ["Vinicius", 1, 2, 1, 92000.0, 1, 1, 2, 1, 92000.0], ["André", 2, 3, 1, 92000.0, 1, 2, 3, 1, 92000.0], ["Leandra", 2, 1, 0, 0.0, 0, 0, 1, 0, 0.0], ["Marlon", 2, 1, 0, 0.0, 0, 1, 1, 0, 0.0], ["Matheus Domingos", 2, 4, 0, 0.0, 2, 0, 4, 0, 0.0], ["Paulo Victor", 2, 2, 0, 0.0, 1, 0, 2, 0, 0.0], ["Vinicius", 2, 1, 0, 0.0, 1, 0, 1, 0, 0.0], ["Felipe Ribeiro", 0, 1, 0, 0.0, 1, 0, 1, 0, 0.0], ["Vinicius", 3, 5, 0, 0.0, 4, 1, 5, 0, 0.0], ["Paulo Victor", 3, 1, 0, 0.0, 1, 0, 1, 0, 0.0], ["Leandra", 3, 2, 1, 82000.0, 1, 1, 2, 1, 82000.0]],goals=[[800,200,17000000],[280,70,5810000],[0,0,0],[0,0,0]],names=['DREAMS HOUSE','ROMANTIC','SALA CAPITAL','OUTROS'];
+const BASE_NOTE='Dezembro/2026 reconciliado em 27/12 • DREAMS HOUSE até 27/12 (parcial): 465 casais / 102 vendas • ROMANTIC até 26/12: 104 casais / 8 vendas no geral (95 nos arquivos da sala + 9 manuais de 22/12 que só entram no geral; 23–25 e 27/12 sem arquivo) • SALA CAPITAL até 22/12: 12 casais / 1 venda (sem arquivo novo; vendas dos 6 primeiros ainda a confirmar) • OUTROS até 27/12 (parcial): 8 casais / 1 venda • Total: 589 casais / 112 vendas / VGV R$ 9.408.237 • Vendas contam todas, inclusive canceladas • Semana 14–27/12.';
 function init(){
   const host=document.querySelector('#cin .mission');
   if(!host||document.getElementById('rxRooms'))return;
@@ -1227,7 +1227,7 @@ function init(){
         +(weeklyMode?'':'<progress max="27" value="'+Math.min(27,n)+'"></progress><small>'+(n>=27?'Meta de 27 atingida':'Faltam '+(27-n)+' para 27')+'</small>')+'</li>';
     }).join('');
     return '<ol class="rx-podium">'+items+'</ol>'
-      +'<small class="rx-tie-note">Posição só por casais'+(weeklyMode?' na semana 14–24/12':' no mês')+'; empate divide a posição.</small>';
+      +'<small class="rx-tie-note">Posição só por casais'+(weeklyMode?' na semana 14–27/12':' no mês')+'; empate divide a posição.</small>';
   }
   function teamRows(i){
     const st=stats(i);
@@ -1247,7 +1247,7 @@ function init(){
     });
     return {list, total:st.list.length};
   }
-  const RANK_LABELS={casais:'CASAIS',semana:'CASAIS NA SEMANA 14–24/12',vendas:'VENDAS',vgv:'VGV',conv:'CONVERSÃO',q:'QUALIFICADOS (Q)',nq:'NÃO QUALIFICADOS (NQ)',nome:'NOME (A–Z)'};
+  const RANK_LABELS={casais:'CASAIS',semana:'CASAIS NA SEMANA 14–27/12',vendas:'VENDAS',vgv:'VGV',conv:'CONVERSÃO',q:'QUALIFICADOS (Q)',nq:'NÃO QUALIFICADOS (NQ)',nome:'NOME (A–Z)'};
   function teamTableHTML(i){
     const {list,total}=teamRows(i);
     const arrow=k=>sortKey===k?(sortDir===1?' ▲':' ▼'):'';
@@ -1290,16 +1290,16 @@ function init(){
     const qShare=st.casais?100*st.q/st.casais:0;
     const kpi=(label,value,meta,cls)=>'<div class="rx163-kpi '+(cls||'')+'"><small>'+label+'</small><b>'+value+'</b>'+(meta||'')+'</div>';
     const metaBar=(goal,val,raw)=>raw?'<small>Meta '+goal+' · '+fmtPct(100*val/raw)+'</small><progress max="'+raw+'" value="'+val+'"></progress>':'<small>Meta a confirmar</small>';
-    const funnel='<div class="rx163-chart"><h4>Funil da sala</h4><p class="rx163-chart-sub">Do atendimento à venda • dezembro até 22/12</p>'
+    const funnel='<div class="rx163-chart"><h4>Funil da sala</h4><p class="rx163-chart-sub">Do atendimento à venda • dezembro</p>'
       +barRow('Casais',st.casais,st.casais,String(st.casais))
       +barRow('Qualificados',st.q,st.casais,st.q+' ('+fmtPct(qShare)+')')
       +barRow('Vendas',st.vendas,st.casais,i===2?st.vendas+' confirmada ('+fmtPct(conv)+') + 6 primeiros a confirmar':st.vendas+' ('+fmtPct(conv)+')')
       +'</div>';
-    const week='<div class="rx163-chart"><h4>Semana 14–24/12</h4><p class="rx163-chart-sub">O que entrou nesta semana, dentro do mês</p>'
+    const week='<div class="rx163-chart"><h4>Semana 14–27/12</h4><p class="rx163-chart-sub">O que entrou nesta semana, dentro do mês</p>'
       +barRow('Casais',st.semC,st.casais,st.semC+' de '+st.casais)
       +barRow('Vendas',st.semV,st.vendas,st.semV+' de '+st.vendas)
       +barRow('VGV',st.semVgv,st.vgv,money(st.semVgv)+' de '+money(st.vgv))
-      +(i===2?'<p class="rx163-note">SALA CAPITAL: 12 casais (6 oficiais de 17–18/12 + 6 do arquivo em 20/12). 1 venda confirmada; vendas dos 6 primeiros a confirmar.</p>':(st.semV===0?'<p class="rx163-note">Nenhuma venda registrada na semana 14–24/12.</p>':''))
+      +(i===2?'<p class="rx163-note">SALA CAPITAL: 12 casais (6 oficiais de 17–18/12 + 6 do arquivo em 20/12). 1 venda confirmada; vendas dos 6 primeiros a confirmar.</p>':(st.semV===0?'<p class="rx163-note">Nenhuma venda registrada na semana 14–27/12.</p>':''))
       +'</div>';
     return '<article><h3>'+names[i]+'</h3>'
       +'<div class="rx163-kpis">'
@@ -1311,7 +1311,7 @@ function init(){
       +'</div>'
       +'<div class="rx163-charts">'+funnel+week+'</div>'
       +'<div class="rx163-podiums">'
-      +'<div class="rx-room-metric rx-podium-card"><small>CAPITÃO DA SEMANA · 14–24/12 · MAIS CASAIS NA SEMANA</small>'+podium(weekly,true)+'</div>'
+      +'<div class="rx-room-metric rx-podium-card"><small>CAPITÃO DA SEMANA · 14–27/12 · MAIS CASAIS NA SEMANA</small>'+podium(weekly,true)+'</div>'
       +'<div class="rx-room-metric rx-podium-card"><small>LIVRE DO MÊS · CORRIDA AOS 27 · MAIS CASAIS NO MÊS</small>'+podium(a,false)
       +'<small>Vence quem atingir 27 casais primeiro.</small></div>'
       +'</div>'
@@ -1339,7 +1339,7 @@ function init(){
       +row('Vendas',all.map(st=>st.vendas),[String(all[0].vendas),String(all[1].vendas),all[2].vendas+' + a confirmar'])
       +row('VGV',all.map(st=>st.vgv),[money(all[0].vgv),money(all[1].vgv),money(all[2].vgv)+' + a confirmar'])
       +row('Conversão',conv,[fmtPct(conv[0]),fmtPct(conv[1]),fmtPct(conv[2])+'*'])
-      +'<p class="rx163-totals">SOMANDO AS TRÊS SALAS • '+totCasais+' casais • '+totVendas+' vendas confirmadas + vendas dos 6 primeiros da Capital a confirmar • VGV confirmado '+money(totVgv)+'</p></div>';
+      +'<p class="rx163-totals">SOMANDO AS TRÊS SALAS (arquivos da sala) • '+totCasais+' casais • '+totVendas+' vendas confirmadas + vendas dos 6 primeiros da Capital a confirmar • VGV confirmado '+money(totVgv)+' • + OUTROS 8 casais/1 venda e 9 manuais da ROMANTIC só no geral = 589 casais/112 vendas no total</p></div>';
   }
   function roomCardHTML(i){
     const st=stats(i);
@@ -1354,7 +1354,7 @@ function init(){
       +'<div><small>VGV</small><b title="'+money(st.vgv)+'">'+moneyShort(st.vgv)+'</b><span class="rx-exact">'+money(st.vgv)+'</span></div>'
       +'<div><small>Conv.</small><b>'+fmtPct(conv)+'</b></div>'
       +'</div>'
-      +'<div class="rx-card-captain"><small>🏆 CAPITÃO DA SEMANA · 14–24/12</small>'
+      +'<div class="rx-card-captain"><small>🏆 CAPITÃO DA SEMANA · 14–27/12</small>'
       +'<b>'+captain+'</b><span>'+weekly[0][7]+' casais na semana</span></div>'
       +'<button type="button" class="rx-enter-room" data-enter="'+i+'">Entrar na sala '+names[i]+' →</button>'
       +'</article>';
@@ -1593,7 +1593,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <script id="rx172-ranking">
 (function(){
-var ROWS=[["Adriano", 0, 13, 24, 1799000.0, 8, 5, 9, 19, 1388000.0], ["Ana Caroline", 0, 26, 9, 726800.0, 20, 6, 16, 7, 554800.0], ["André", 0, 9, 1, 92000.0, 6, 3, 5, 1, 92000.0], ["Gabriel", 0, 1, 0, 0.0, 1, 0, 0, 0, 0.0], ["Josyene", 0, 11, 2, 160100.0, 8, 3, 5, 0, 0.0], ["Jéssica", 0, 14, 2, 180000.0, 9, 5, 10, 2, 180000.0], ["Larissa", 0, 22, 5, 446000.0, 14, 8, 11, 1, 92000.0], ["Leandra", 0, 2, 0, 0.0, 2, 0, 0, 0, 0.0], ["Marlon", 0, 21, 9, 800700.0, 13, 8, 14, 8, 708700.0], ["Matheus Domingos", 0, 24, 2, 157100.0, 19, 5, 10, 2, 157100.0], ["Matheus Esley", 0, 1, 0, 0.0, 1, 0, 0, 0, 0.0], ["Márcio", 0, 6, 1, 80000.0, 5, 1, 0, 0, 0.0], ["Otávio", 0, 16, 0, 0.0, 9, 6, 5, 0, 0.0], ["Paulo Victor", 0, 15, 2, 176900.0, 6, 9, 4, 0, 0.0], ["Pedro Henrique", 0, 32, 9, 756000.0, 23, 8, 19, 4, 351000.0], ["Renan Marcondes", 0, 18, 2, 169200.0, 12, 6, 5, 1, 77200.0], ["Renan Marques", 0, 52, 9, 771837.16, 32, 20, 21, 2, 169200.0], ["Ricardo", 0, 10, 2, 184000.0, 5, 5, 3, 2, 184000.0], ["Sheila", 0, 24, 1, 79900.0, 10, 14, 4, 0, 0.0], ["Suene", 0, 16, 0, 0.0, 11, 5, 3, 0, 0.0], ["Tamara", 0, 43, 6, 521000.0, 30, 13, 13, 4, 351000.0], ["Vinicius", 0, 41, 7, 620000.0, 27, 14, 16, 1, 92000.0], ["Ana Caroline", 1, 1, 0, 0.0, 0, 1, 0, 0, 0.0], ["André", 1, 8, 2, 184000.0, 2, 6, 4, 2, 184000.0], ["Leandra", 1, 12, 1, 92000.0, 7, 4, 8, 1, 92000.0], ["Matheus Domingos", 1, 2, 2, 184000.0, 1, 1, 2, 2, 184000.0], ["Otávio", 1, 3, 0, 0.0, 2, 0, 3, 0, 0.0], ["Paulo Victor", 1, 10, 0, 0.0, 5, 5, 8, 0, 0.0], ["Renan Marcondes", 1, 23, 0, 0.0, 14, 8, 19, 0, 0.0], ["Ricardo", 1, 16, 0, 0.0, 7, 9, 9, 0, 0.0], ["Sheila", 1, 17, 2, 183900.0, 7, 10, 10, 1, 92000.0], ["Tamara", 1, 2, 0, 0.0, 1, 1, 2, 0, 0.0], ["Vinicius", 1, 2, 1, 92000.0, 1, 1, 2, 1, 92000.0], ["André", 2, 3, 1, 92000.0, 1, 2, 3, 1, 92000.0], ["Leandra", 2, 1, 0, 0.0, 0, 0, 1, 0, 0.0], ["Marlon", 2, 1, 0, 0.0, 0, 1, 1, 0, 0.0], ["Matheus Domingos", 2, 4, 0, 0.0, 2, 0, 4, 0, 0.0], ["Paulo Victor", 2, 2, 0, 0.0, 1, 0, 2, 0, 0.0], ["Vinicius", 2, 1, 0, 0.0, 1, 0, 1, 0, 0.0], ["Felipe Ribeiro", 0, 1, 0, 0.0, 1, 0, 1, 0, 0.0], ["Vinicius", 3, 3, 0, 0.0, 2, 1, 3, 0, 0.0]];
+var ROWS=[["Adriano", 0, 14, 24, 1799000.0, 9, 5, 10, 19, 1388000.0], ["Ana Caroline", 0, 28, 9, 726800.0, 22, 6, 18, 7, 554800.0], ["André", 0, 12, 2, 184000.0, 8, 4, 8, 2, 184000.0], ["Gabriel", 0, 1, 0, 0.0, 1, 0, 0, 0, 0.0], ["Josyene", 0, 13, 2, 160100.0, 9, 4, 7, 0, 0.0], ["Jéssica", 0, 18, 3, 272000.0, 12, 6, 14, 3, 272000.0], ["Larissa", 0, 25, 6, 538000.0, 16, 9, 14, 2, 184000.0], ["Leandra", 0, 2, 0, 0.0, 2, 0, 0, 0, 0.0], ["Marlon", 0, 22, 9, 800700.0, 14, 8, 15, 8, 708700.0], ["Matheus Domingos", 0, 24, 2, 157100.0, 19, 5, 10, 2, 157100.0], ["Matheus Esley", 0, 1, 0, 0.0, 1, 0, 0, 0, 0.0], ["Márcio", 0, 6, 1, 80000.0, 5, 1, 0, 0, 0.0], ["Otávio", 0, 16, 0, 0.0, 9, 6, 5, 0, 0.0], ["Paulo Victor", 0, 15, 2, 176900.0, 6, 9, 4, 0, 0.0], ["Pedro Henrique", 0, 38, 10, 838800.0, 28, 9, 25, 5, 433800.0], ["Renan Marcondes", 0, 22, 2, 169200.0, 15, 7, 9, 1, 77200.0], ["Renan Marques", 0, 55, 9, 771837.16, 33, 22, 24, 2, 169200.0], ["Ricardo", 0, 10, 2, 184000.0, 5, 5, 3, 2, 184000.0], ["Sheila", 0, 26, 5, 416900.0, 10, 16, 6, 4, 337000.0], ["Suene", 0, 22, 0, 0.0, 15, 7, 9, 0, 0.0], ["Tamara", 0, 48, 6, 521000.0, 35, 13, 18, 4, 351000.0], ["Vinicius", 0, 46, 8, 702000.0, 32, 14, 21, 2, 174000.0], ["Ana Caroline", 1, 1, 0, 0.0, 0, 1, 0, 0, 0.0], ["André", 1, 9, 2, 184000.0, 2, 7, 5, 2, 184000.0], ["Leandra", 1, 13, 1, 92000.0, 7, 5, 9, 1, 92000.0], ["Matheus Domingos", 1, 2, 2, 184000.0, 1, 1, 2, 2, 184000.0], ["Otávio", 1, 4, 0, 0.0, 2, 1, 4, 0, 0.0], ["Paulo Victor", 1, 10, 0, 0.0, 5, 5, 8, 0, 0.0], ["Renan Marcondes", 1, 24, 0, 0.0, 15, 8, 20, 0, 0.0], ["Ricardo", 1, 19, 0, 0.0, 10, 9, 12, 0, 0.0], ["Sheila", 1, 18, 2, 183900.0, 8, 10, 11, 1, 92000.0], ["Tamara", 1, 2, 0, 0.0, 1, 1, 2, 0, 0.0], ["Vinicius", 1, 2, 1, 92000.0, 1, 1, 2, 1, 92000.0], ["André", 2, 3, 1, 92000.0, 1, 2, 3, 1, 92000.0], ["Leandra", 2, 1, 0, 0.0, 0, 0, 1, 0, 0.0], ["Marlon", 2, 1, 0, 0.0, 0, 1, 1, 0, 0.0], ["Matheus Domingos", 2, 4, 0, 0.0, 2, 0, 4, 0, 0.0], ["Paulo Victor", 2, 2, 0, 0.0, 1, 0, 2, 0, 0.0], ["Vinicius", 2, 1, 0, 0.0, 1, 0, 1, 0, 0.0], ["Felipe Ribeiro", 0, 1, 0, 0.0, 1, 0, 1, 0, 0.0], ["Vinicius", 3, 5, 0, 0.0, 4, 1, 5, 0, 0.0], ["Paulo Victor", 3, 1, 0, 0.0, 1, 0, 1, 0, 0.0], ["Leandra", 3, 2, 1, 82000.0, 1, 1, 2, 1, 82000.0]];
 var NAMES=['DREAMS HOUSE','ROMANTIC','SALA CAPITAL','OUTROS'];
 var SHORT=['DREAMS','ROMANTIC','CAPITAL','OUTROS'];
 function agg(room){
@@ -1609,7 +1609,7 @@ function agg(room){
 function money(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')}
 function pct(v){return v.toFixed(1).replace('.',',')+'%'}
 var sortKey='casais', currentRoom=null;
-var LABELS={casais:'CASAIS',semana:'CASAIS NA SEMANA 14–24/12',vendas:'VENDAS',vgv:'VGV',conv:'CONVERSÃO',q:'QUALIFICADOS (Q)',nq:'NÃO QUALIFICADOS (NQ)'};
+var LABELS={casais:'CASAIS',semana:'CASAIS NA SEMANA 14–27/12',vendas:'VENDAS',vgv:'VGV',conv:'CONVERSÃO',q:'QUALIFICADOS (Q)',nq:'NÃO QUALIFICADOS (NQ)'};
 function keyVal(g){return {casais:g.casais,semana:g.semana,vendas:g.vendas,vgv:g.vgv,q:g.q,nq:g.nq,conv:g.casais?g.vendas/g.casais:0}[sortKey];}
 function render(room){
  currentRoom=room;
@@ -1631,14 +1631,14 @@ function render(room){
  var btns=[['casais','Casais'],['vendas','Vendas'],['vgv','VGV'],['conv','Conversão'],['semana','Semana']].map(function(o){return '<button type="button" data-rx172-sort="'+o[0]+'" aria-pressed="'+(sortKey===o[0])+'">'+o[1]+'</button>';}).join('');
  var banner='<div class="rx192-criterion"><b>🏆 RANKING POR '+LABELS[sortKey]+'</b><span>A posição é só por este critério — empate divide a posição (=). Vendas contam todas, inclusive canceladas.</span><div class="rx192-sortbtns" role="group" aria-label="Critério do ranking">'+btns+'</div></div>';
  var th=function(k,label){return '<th data-rx172-th="'+k+'" title="Ordenar por '+label+'" style="cursor:pointer">'+label+(sortKey===k?' ▼':'')+'</th>';};
- return banner+'<div class="wrap"><table><thead><tr><th>#</th><th>Profissional</th>'+th('casais','Casais')+th('semana','Semana 14–24/12')+th('vendas','Vendas')+th('vgv','VGV')+th('conv','Conv.')+th('q','Q')+th('nq','NQ')+'</tr></thead><tbody>'+tb+'</tbody></table></div><p class="note">Total neste recorte: <b>'+tot+' casais</b> • Critério atual: <b>'+LABELS[sortKey]+'</b> • '+(room===null?'Geral = soma de todas as salas (DREAMS + ROMANTIC + CAPITAL), sem duplicar os 6 primeiros da Capital.':'Por sala = só o resultado feito nesta sala.')+' Vendas contam todas, inclusive canceladas.</p>';
+ return banner+'<div class="wrap"><table><thead><tr><th>#</th><th>Profissional</th>'+th('casais','Casais')+th('semana','Semana 14–27/12')+th('vendas','Vendas')+th('vgv','VGV')+th('conv','Conv.')+th('q','Q')+th('nq','NQ')+'</tr></thead><tbody>'+tb+'</tbody></table></div><p class="note">Total neste recorte: <b>'+tot+' casais</b> • Critério atual: <b>'+LABELS[sortKey]+'</b> • '+(room===null?'Geral = soma de tudo (DREAMS + ROMANTIC + CAPITAL + OUTROS), sem duplicar os 6 primeiros da Capital.':'Por sala = só o resultado feito nesta sala.')+' Vendas contam todas, inclusive canceladas.</p>';
 }
 function init(){
  var sec=document.getElementById('rank'); if(!sec||document.getElementById('rx172Rank'))return;
  var card=sec.querySelector('.card.pad'); if(!card)return;
  var old=card.querySelector('.title'); if(old)old.style.display='none';
  var div=document.createElement('div'); div.id='rx172Rank';
- div.innerHTML='<h3 style="margin:4px 0">Ranking — dezembro até 24/12 (geral e por sala)</h3><p class="note">Geral conta <b>todos os casais independente da sala</b>; por sala conta <b>só o resultado feito ali</b>. Base: arquivos por sala emitidos em 22/12/2026 (DREAMS dezembro 01–22/12 • ROMANTIC 10–22/12 • CAPITAL 12 casais: 6 oficiais de 17–18/12 + 6 do arquivo em 20/12).</p><div class="tabs" role="group" aria-label="Recorte do ranking"></div><div id="rx172Body"></div>';
+ div.innerHTML='<h3 style="margin:4px 0">Ranking — dezembro até 27/12 parcial (geral e por sala)</h3><p class="note">Geral conta <b>todos os casais independente da sala</b>; por sala conta <b>só o resultado feito ali</b>. Base: DREAMS HOUSE até 27/12 (parcial), ROMANTIC até 26/12, SALA CAPITAL até 22/12 (sem arquivo novo) e OUTROS até 27/12 (parcial).</p><div class="tabs" role="group" aria-label="Recorte do ranking"></div><div id="rx172Body"></div>';
  card.appendChild(div);
  var tabs=div.querySelector('.tabs'), body=div.querySelector('#rx172Body');
  var opts=[[null,'🏆 GERAL — todas as salas'],[0,'DREAMS HOUSE'],[1,'ROMANTIC'],[2,'SALA CAPITAL']];
@@ -1973,34 +1973,34 @@ new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});f
 .rx183-grid b{display:block;color:#fff;font-size:24px;font-variant-numeric:tabular-nums}
 @media(max-width:900px){#rx183Summary .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#rx183Summary .kpi:last-child{grid-column:1/-1}#rx183Summary .meta{grid-template-columns:1fr 1fr}}
 </style>
-<script id="rx183-live">(()=>{const G=[{"name": "Renan Marques", "casais": 52, "vendas": 9, "vgv": 771837.16, "q": 32, "nq": 20, "semana": 21, "salas": {"DREAMS": 52}}, {"name": "Vinicius", "casais": 47, "vendas": 8, "vgv": 712000.0, "q": 31, "nq": 16, "semana": 22, "salas": {"DREAMS": 41, "ROMANTIC": 2, "CAPITAL": 1, "OUTROS": 3}}, {"name": "Tamara", "casais": 45, "vendas": 6, "vgv": 521000.0, "q": 31, "nq": 14, "semana": 15, "salas": {"DREAMS": 43, "ROMANTIC": 2}}, {"name": "Renan Marcondes", "casais": 41, "vendas": 2, "vgv": 169200.0, "q": 26, "nq": 14, "semana": 24, "salas": {"DREAMS": 18, "ROMANTIC": 23}}, {"name": "Sheila", "casais": 41, "vendas": 3, "vgv": 263800.0, "q": 17, "nq": 24, "semana": 14, "salas": {"DREAMS": 24, "ROMANTIC": 17}}, {"name": "Pedro Henrique", "casais": 32, "vendas": 9, "vgv": 756000.0, "q": 23, "nq": 8, "semana": 19, "salas": {"DREAMS": 32}}, {"name": "Matheus Domingos", "casais": 30, "vendas": 4, "vgv": 341100.0, "q": 22, "nq": 6, "semana": 16, "salas": {"DREAMS": 24, "ROMANTIC": 2, "CAPITAL": 4}}, {"name": "Ana Caroline", "casais": 27, "vendas": 9, "vgv": 726800.0, "q": 20, "nq": 7, "semana": 16, "salas": {"DREAMS": 26, "ROMANTIC": 1}}, {"name": "Paulo Victor", "casais": 27, "vendas": 2, "vgv": 176900.0, "q": 12, "nq": 14, "semana": 14, "salas": {"DREAMS": 15, "ROMANTIC": 10, "CAPITAL": 2}}, {"name": "Ricardo", "casais": 26, "vendas": 2, "vgv": 184000.0, "q": 12, "nq": 14, "semana": 12, "salas": {"DREAMS": 10, "ROMANTIC": 16}}, {"name": "Marlon", "casais": 22, "vendas": 9, "vgv": 800700.0, "q": 13, "nq": 9, "semana": 15, "salas": {"DREAMS": 21, "CAPITAL": 1}}, {"name": "Larissa", "casais": 22, "vendas": 5, "vgv": 446000.0, "q": 14, "nq": 8, "semana": 11, "salas": {"DREAMS": 22}}, {"name": "André", "casais": 20, "vendas": 4, "vgv": 368000.0, "q": 9, "nq": 11, "semana": 12, "salas": {"DREAMS": 9, "ROMANTIC": 8, "CAPITAL": 3}}, {"name": "Otávio", "casais": 19, "vendas": 0, "vgv": 0.0, "q": 11, "nq": 6, "semana": 8, "salas": {"DREAMS": 16, "ROMANTIC": 3}}, {"name": "Suene", "casais": 16, "vendas": 0, "vgv": 0.0, "q": 11, "nq": 5, "semana": 3, "salas": {"DREAMS": 16}}, {"name": "Leandra", "casais": 15, "vendas": 1, "vgv": 92000.0, "q": 9, "nq": 4, "semana": 9, "salas": {"DREAMS": 2, "ROMANTIC": 12, "CAPITAL": 1}}, {"name": "Jéssica", "casais": 14, "vendas": 2, "vgv": 180000.0, "q": 9, "nq": 5, "semana": 10, "salas": {"DREAMS": 14}}, {"name": "Adriano", "casais": 13, "vendas": 24, "vgv": 1799000.0, "q": 8, "nq": 5, "semana": 9, "salas": {"DREAMS": 13}}, {"name": "Josyene", "casais": 11, "vendas": 2, "vgv": 160100.0, "q": 8, "nq": 3, "semana": 5, "salas": {"DREAMS": 11}}, {"name": "Márcio", "casais": 6, "vendas": 1, "vgv": 80000.0, "q": 5, "nq": 1, "semana": 0, "salas": {"DREAMS": 6}}, {"name": "Gabriel", "casais": 1, "vendas": 0, "vgv": 0.0, "q": 1, "nq": 0, "semana": 0, "salas": {"DREAMS": 1}}, {"name": "Matheus Esley", "casais": 1, "vendas": 0, "vgv": 0.0, "q": 1, "nq": 0, "semana": 0, "salas": {"DREAMS": 1}}, {"name": "Felipe Ribeiro", "casais": 1, "vendas": 0, "vgv": 0.0, "q": 1, "nq": 0, "semana": 1, "salas": {"DREAMS": 1}}];
+<script id="rx183-live">(()=>{const G=[{"name": "Renan Marques", "casais": 55, "vendas": 9, "vgv": 771837.16, "q": 33, "nq": 22, "semana": 24, "salas": {"DREAMS": 55}}, {"name": "Vinicius", "casais": 54, "vendas": 9, "vgv": 794000.0, "q": 38, "nq": 16, "semana": 29, "salas": {"DREAMS": 46, "ROMANTIC": 2, "CAPITAL": 1, "OUTROS": 5}}, {"name": "Tamara", "casais": 50, "vendas": 6, "vgv": 521000.0, "q": 36, "nq": 14, "semana": 20, "salas": {"DREAMS": 48, "ROMANTIC": 2}}, {"name": "Renan Marcondes", "casais": 46, "vendas": 2, "vgv": 169200.0, "q": 30, "nq": 15, "semana": 29, "salas": {"DREAMS": 22, "ROMANTIC": 24}}, {"name": "Sheila", "casais": 44, "vendas": 7, "vgv": 600800.0, "q": 18, "nq": 26, "semana": 17, "salas": {"DREAMS": 26, "ROMANTIC": 18}}, {"name": "Pedro Henrique", "casais": 38, "vendas": 10, "vgv": 838800.0, "q": 28, "nq": 9, "semana": 25, "salas": {"DREAMS": 38}}, {"name": "Matheus Domingos", "casais": 30, "vendas": 4, "vgv": 341100.0, "q": 22, "nq": 6, "semana": 16, "salas": {"DREAMS": 24, "ROMANTIC": 2, "CAPITAL": 4}}, {"name": "Ana Caroline", "casais": 29, "vendas": 9, "vgv": 726800.0, "q": 22, "nq": 7, "semana": 18, "salas": {"DREAMS": 28, "ROMANTIC": 1}}, {"name": "Ricardo", "casais": 29, "vendas": 2, "vgv": 184000.0, "q": 15, "nq": 14, "semana": 15, "salas": {"DREAMS": 10, "ROMANTIC": 19}}, {"name": "Paulo Victor", "casais": 28, "vendas": 2, "vgv": 176900.0, "q": 13, "nq": 14, "semana": 15, "salas": {"DREAMS": 15, "ROMANTIC": 10, "CAPITAL": 2, "OUTROS": 1}}, {"name": "Larissa", "casais": 25, "vendas": 6, "vgv": 538000.0, "q": 16, "nq": 9, "semana": 14, "salas": {"DREAMS": 25}}, {"name": "André", "casais": 24, "vendas": 5, "vgv": 460000.0, "q": 11, "nq": 13, "semana": 16, "salas": {"DREAMS": 12, "ROMANTIC": 9, "CAPITAL": 3}}, {"name": "Marlon", "casais": 23, "vendas": 9, "vgv": 800700.0, "q": 14, "nq": 9, "semana": 16, "salas": {"DREAMS": 22, "CAPITAL": 1}}, {"name": "Suene", "casais": 22, "vendas": 0, "vgv": 0.0, "q": 15, "nq": 7, "semana": 9, "salas": {"DREAMS": 22}}, {"name": "Otávio", "casais": 20, "vendas": 0, "vgv": 0.0, "q": 11, "nq": 7, "semana": 9, "salas": {"DREAMS": 16, "ROMANTIC": 4}}, {"name": "Jéssica", "casais": 18, "vendas": 3, "vgv": 272000.0, "q": 12, "nq": 6, "semana": 14, "salas": {"DREAMS": 18}}, {"name": "Leandra", "casais": 18, "vendas": 2, "vgv": 174000.0, "q": 10, "nq": 6, "semana": 12, "salas": {"DREAMS": 2, "ROMANTIC": 13, "CAPITAL": 1, "OUTROS": 2}}, {"name": "Adriano", "casais": 14, "vendas": 24, "vgv": 1799000.0, "q": 9, "nq": 5, "semana": 10, "salas": {"DREAMS": 14}}, {"name": "Josyene", "casais": 13, "vendas": 2, "vgv": 160100.0, "q": 9, "nq": 4, "semana": 7, "salas": {"DREAMS": 13}}, {"name": "Márcio", "casais": 6, "vendas": 1, "vgv": 80000.0, "q": 5, "nq": 1, "semana": 0, "salas": {"DREAMS": 6}}, {"name": "Felipe Ribeiro", "casais": 1, "vendas": 0, "vgv": 0.0, "q": 1, "nq": 0, "semana": 1, "salas": {"DREAMS": 1}}, {"name": "Gabriel", "casais": 1, "vendas": 0, "vgv": 0.0, "q": 1, "nq": 0, "semana": 0, "salas": {"DREAMS": 1}}, {"name": "Matheus Esley", "casais": 1, "vendas": 0, "vgv": 0.0, "q": 1, "nq": 0, "semana": 0, "salas": {"DREAMS": 1}}];
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 function summary(){const m=document.querySelector('#cin .mission');if(!m||document.getElementById('rx183Summary'))return;
 const d=document.createElement('div');d.id='rx183Summary';
-d.innerHTML='<p class="upd">DADOS DAS PLANILHAS • Dezembro/2026 até <b>24/12/2026</b> • arquivos emitidos em 25/12/2026</p>'
+d.innerHTML='<p class="upd">DADOS DAS PLANILHAS • Dezembro/2026 até <b>27/12/2026 (parcial)</b> • DREAMS/OUTROS até 27/12 parcial · ROMANTIC até 26/12 · CAPITAL até 22/12</p>'
 +'<div class="kpis">'
-+'<div class="kpi"><small>CASAIS</small><b>472</b><span>META: 1.080 · 43,7%</span><progress max="1080" value="472"></progress></div>'
-+'<div class="kpi"><small>VENDAS</small><b>74</b><span>META: 270 · 27,4%</span><progress max="270" value="74"></progress></div>'
-+'<div class="kpi"><small>VGV</small><b>R$ 6.392.837</b><span>META: R$ 22.810.000 · 28,0%</span><progress max="22810000" value="6392837"></progress></div>'
-+'<div class="kpi"><small>CONVERSÃO</small><b>15,7%</b><span>META: 25% · 74 vendas em 472 casais</span><progress max="25" value="15.7"></progress></div>'
-+'<div class="kpi"><small>TICKET MÉDIO</small><b>R$ 86.390</b><span>VGV ÷ VENDAS</span></div></div>'
++'<div class="kpi"><small>CASAIS</small><b>589</b><span>META: 1.080 · 54,5%</span><progress max="1080" value="589"></progress></div>'
++'<div class="kpi"><small>VENDAS</small><b>112</b><span>META: 270 · 41,5%</span><progress max="270" value="112"></progress></div>'
++'<div class="kpi"><small>VGV</small><b>R$ 9.408.237</b><span>META: R$ 22.810.000 · 41,2%</span><progress max="22810000" value="9408237"></progress></div>'
++'<div class="kpi"><small>CONVERSÃO</small><b>19,0%</b><span>META: 25% · 112 vendas em 589 casais</span><progress max="25" value="19.0"></progress></div>'
++'<div class="kpi"><small>TICKET MÉDIO</small><b>R$ 84.002</b><span>VGV ÷ VENDAS</span></div></div>'
 +'<div class="meta"><h3>META OFICIAL DO MÊS<br>DEZEMBRO/2026</h3><div><b>1.080</b><span>CASAIS</span></div><div><b>270</b><span>VENDAS</span></div><div><b>R$ 22.810.000</b><span>VGV</span></div></div>'
-+'<div class="captain"><small>🏆 CAPITÃO DA SEMANA · 14–24/12 · GERAL</small><b>Renan Marcondes — 21 casais</b><span>Por sala: DREAMS HOUSE Renan Marques (19) · ROMANTIC Renan Marcondes (16) · SALA CAPITAL Matheus Domingos (4)</span></div>';
++'<div class="captain"><small>🏆 CAPITÃO DA SEMANA · 14–27/12 · GERAL</small><b>Vinicius e Renan Marcondes — 29 casais (empate)</b><span>Por sala: DREAMS HOUSE Pedro Henrique (25) · ROMANTIC Renan Marcondes (20) · SALA CAPITAL Matheus Domingos (4)</span></div>';
 const rooms=document.getElementById('rxRooms'); if(rooms)m.insertBefore(d,rooms); else m.append(d);}
 function individual(){const sec=document.getElementById('ind');if(!sec||document.getElementById('rx183Ind'))return;
 [...sec.children].forEach(c=>c.style.display='none');
 const d=document.createElement('div');d.id='rx183Ind';d.className='rx183-panel';
-d.innerHTML='<h3>Individual — dezembro até 24/12</h3><p>Mesma base das planilhas das três salas. Geral soma todas as salas, sem duplicar a Capital.</p><select aria-label="Profissional">'+G.map((p,i)=>'<option value="'+i+'">'+p.name+'</option>').join('')+'</select><div class="rx183-grid"></div>';
+d.innerHTML='<h3>Individual — dezembro até 27/12 (parcial)</h3><p>DREAMS/OUTROS até 27/12 parcial, ROMANTIC até 26/12, CAPITAL até 22/12. Geral soma tudo, sem duplicar a Capital.</p><select aria-label="Profissional">'+G.map((p,i)=>'<option value="'+i+'">'+p.name+'</option>').join('')+'</select><div class="rx183-grid"></div>';
 sec.prepend(d);const sel=d.querySelector('select'),grid=d.querySelector('.rx183-grid');
 const show=()=>{const p=G[+sel.value];const conv=p.vendas>p.casais?p.vendas+' cotas · '+p.casais+' casais':(p.casais?(100*p.vendas/p.casais).toFixed(1).replace('.',',')+'%':'—');const convLabel=p.vendas>p.casais?'COTAS / CASAIS':'CONVERSÃO';
 const salas=Object.entries(p.salas).map(([k,v])=>k+' '+v).join(' · ');
-grid.innerHTML=[['CASAIS',p.casais],['SEMANA 14–24/12',p.semana],['VENDAS',p.vendas],['VGV',money(p.vgv)],[convLabel,conv],['Q / NQ',p.q+' / '+p.nq],['SALAS',salas]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')};
+grid.innerHTML=[['CASAIS',p.casais],['SEMANA 14–27/12',p.semana],['VENDAS',p.vendas],['VGV',money(p.vgv)],[convLabel,conv],['Q / NQ',p.q+' / '+p.nq],['SALAS',salas]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')};
 sel.addEventListener('change',show);show();}
 function analytics(){const sec=document.getElementById('analytics');if(!sec||document.getElementById('rx183Ana'))return;
 [...sec.children].forEach(c=>c.style.display='none');
 const sorted=[...G].sort((a,b)=>b.casais-a.casais||b.vendas-a.vendas||b.vgv-a.vgv||a.name.localeCompare(b.name,'pt-BR'));const top=sorted.slice(0,10),max=top[0].casais;let pos=0,prev=null;
 const d=document.createElement('div');d.id='rx183Ana';d.className='rx183-panel';
-d.innerHTML='<h3>Gráficos — dezembro até 22/12</h3><p>🏆 Top 10 por <b>casais</b> (posição só por casais; empate divide a posição), somando todas as salas — 472 casais no total. Vendas contam inclusive canceladas.</p>'
+d.innerHTML='<h3>Gráficos — dezembro até 27/12 (parcial)</h3><p>🏆 Top 10 por <b>casais</b> (posição só por casais; empate divide a posição), somando tudo — 589 casais no total. Vendas contam inclusive canceladas.</p>'
 +top.map((p,j)=>{if(j===0||p.casais!==prev){pos=j+1;prev=p.casais;}const tied=(j>0&&top[j-1].casais===p.casais)||(j<top.length-1&&top[j+1].casais===p.casais);return '<div class="rx163-bar"><span class="rx163-bar-label">'+pos+'º'+(tied?' =':'')+' '+p.name+'</span><span class="rx163-bar-track"><span class="rx163-bar-fill" style="width:'+Math.round(100*p.casais/max)+'%"></span></span><b class="rx163-bar-val">'+p.casais+' casais · '+p.vendas+' vendas</b></div>';}).join('');
 sec.prepend(d);}
 function run(){summary();individual();analytics()}
@@ -2550,9 +2550,9 @@ html body .app #rank .card.pad,html body .app #ind .rx183-panel{margin:0!importa
    var main=document.querySelector('.app main'); if(!main)return;
    if(!document.querySelector('.rx196-head')){
      var h=document.createElement('header');h.className='rx196-head';
-     h.innerHTML='<div class="rx196-top"><h1>RAIO <b>X</b></h1><span class="rx196-period">Dezembro até 24/12</span>'
-       +'<span class="rx196-totals">529 casais · 102 vendas · VGV R$ 8.548.437 · 19,3%</span>'
-       +'<span class="rx196-rooms">DREAMS HOUSE 418/93 · ROMANTIC 96/8 · SALA CAPITAL 12/1 · OUTROS 3/0</span></div>'
+     h.innerHTML='<div class="rx196-top"><h1>RAIO <b>X</b></h1><span class="rx196-period">Dezembro até 27/12 parcial</span>'
+       +'<span class="rx196-totals">589 casais · 112 vendas · VGV R$ 9.408.237 · 19,0%</span>'
+       +'<span class="rx196-rooms">DREAMS HOUSE 465/102 · ROMANTIC 104/8 · SALA CAPITAL 12/1 · OUTROS 8/1</span></div>'
        +'<div class="rx200-recorde" role="note">🏆 <b>EDSON ADRIANO</b> — RECORDE: <b>18 COTAS EM 1 DIA</b><span>24/12 · DREAMS HOUSE · 3 casais · VGV R$ 1.296.000</span></div>'
        +'<nav class="rx196-nav" aria-label="RAIO X"><button type="button" data-go="rank">🏆 Ranking</button><button type="button" data-go="ind">👤 Individual</button></nav>';
      main.insertBefore(h,main.firstChild);
@@ -2743,7 +2743,7 @@ html body #raioxAppShell .app #rx172Rank tbody tr[style*="display: none"]{displa
  function fmt1(v){return v.toFixed(1).replace('.',',');}
  var COL={casais:2,semana:3,vendas:4,vgv:5,conv:6};
  var UNIT={casais:['casal','casais'],semana:['casal na semana','casais na semana'],vendas:['venda','vendas'],vgv:null,conv:null};
- var CRIT={casais:'casais',semana:'casais na semana 14–24/12',vendas:'vendas',vgv:'VGV',conv:'conversão'};
+ var CRIT={casais:'casais',semana:'casais na semana 14–27/12',vendas:'vendas',vgv:'VGV',conv:'conversão'};
  function valText(key,v){
    if(key==='vgv')return 'R$ '+fmt(Math.round(v));
    if(key==='conv')return fmt1(v)+'%';
@@ -2772,7 +2772,7 @@ html body #raioxAppShell .app #rx172Rank tbody tr[style*="display: none"]{displa
      +(diff===1?' — 1 pra empatar.':' — '+fmt(diff)+' pra empatar.');
  }
  function shareText(name,pos,total,recorte,key,casais,vendas,conv,gap){
-   return '🏆 RAIO X — dezembro até 22/12\n'
+   return '🏆 RAIO X — dezembro até 27/12 (parcial)\n'
      +title(name)+': '+pos+' de '+total+' no ranking '+recorte+' (por '+CRIT[key]+')\n'
      +casais+' casais · '+vendas+' vendas · '+(String(conv).indexOf('cotas')>-1?conv:'conversão '+conv)+'\n'
      +gap.replace(/^(?:🎯|🥇|🤝)\s*/u,'');
@@ -2938,7 +2938,7 @@ html body #raioxAppShell .app #rx172Rank tbody tr[style*="display: none"]{displa
    document.querySelectorAll('#rx172Rank th').forEach(function(th){
      if(th.dataset.rx199)return;
      var t=norm(th.textContent),arrow=th.textContent.indexOf('▼')>-1?' ▼':'';
-     if(t.indexOf('semana')===0){th.dataset.rx199='1';th.innerHTML='Semana'+arrow+' <span class="rx199-sem">14–24/12</span>';}
+     if(t.indexOf('semana')===0){th.dataset.rx199='1';th.innerHTML='Semana'+arrow+' <span class="rx199-sem">14–27/12</span>';}
      else if(t.indexOf('profissional')===0){th.dataset.rx199='1';th.innerHTML='<span class="rx199-full">Profissional</span><span class="rx199-short">Nome</span>';}
      else if(t.indexOf('vendas')===0){th.dataset.rx199='1';th.innerHTML='<span class="rx199-full">Vendas'+arrow+'</span><span class="rx199-short">Vend.'+arrow+'</span>';}
    });
@@ -3090,5 +3090,105 @@ html body #raioxAppShell .app #rx172Rank tbody tr[style*="display: none"]{displa
      .then(function(r){return r.update();}).catch(function(){});
  }
 })();</script>
+
+<style id="rx203-style">
+/* v203: novidades desde a ultima visita — novo no podio e quem bateu a META 22 */
+#rx172Rank .rx203-badge{display:inline-block;margin-top:3px;margin-right:4px;padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:900;letter-spacing:.04em;line-height:1.35;white-space:normal}
+#rx172Rank .rx203-podium{background:rgba(74,222,128,.16);border:1px solid rgba(74,222,128,.65);color:#4ade80}
+#rx172Rank .rx203-meta{background:rgba(232,200,126,.16);border:1px solid rgba(232,200,126,.7);color:#e8c87e}
+.rx203-banner{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.55);color:#bbf7d0;font-size:14px;font-weight:800;line-height:1.55}
+.rx203-banner .rx203-line{display:block}
+</style>
+<script id="rx203-script">
+(function(){
+ function norm(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();}
+ function title(s){return (s||'').toLowerCase().replace(/(^|\s)\S/g,function(c){return c.toUpperCase();});}
+ function rowName(tr){var c=tr.children[1].cloneNode(true);c.querySelectorAll('.meta,.rooms,.rx203-badge').forEach(function(e){e.remove();});return c.textContent.replace(/\s+/g,' ').trim();}
+ function posNum(tr){var m=tr.children[0].textContent.match(/\d+/);return m?parseInt(m[0],10):null;}
+ function casaisNum(tr){var v=parseFloat(String(tr.children[2].textContent||'').replace(/[^\d]/g,''));return isNaN(v)?0:v;}
+ function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+ var KEY='rx203-news',cache=null;
+ /* Novidades so neste aparelho: quem entrou no podio (top 3 geral por casais)
+    e quem bateu a META 22 desde a ultima visita. Primeira visita: so guarda,
+    sem selo inventado. O selo fica o dia todo e some no dia seguinte se a
+    pessoa continuar la. */
+ function compute(top,meta){
+   if(cache)return cache;
+   var stored=null;
+   try{stored=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+   var novosPodio=[],novosMeta=[];
+   if(stored&&Array.isArray(stored.top)&&Array.isArray(stored.meta)){
+     if(stored.date===today()&&stored.top.join('|')===top.join('|')&&stored.meta.join('|')===meta.join('|')){
+       novosPodio=Array.isArray(stored.novosPodio)?stored.novosPodio:[];
+       novosMeta=Array.isArray(stored.novosMeta)?stored.novosMeta:[];
+     }else{
+       novosPodio=top.filter(function(n){return stored.top.indexOf(n)<0;});
+       novosMeta=meta.filter(function(n){return stored.meta.indexOf(n)<0;});
+     }
+   }
+   try{localStorage.setItem(KEY,JSON.stringify({date:today(),top:top,meta:meta,novosPodio:novosPodio,novosMeta:novosMeta}));}catch(e){}
+   cache={podio:novosPodio,meta:novosMeta};return cache;
+ }
+ function badge(tr,cls,txt){
+   var cell=tr.children[1],b=cell.querySelector('.'+cls);
+   if(!b){b=document.createElement('span');b.className='meta rx203-badge '+cls;b.textContent=txt;cell.appendChild(b);}
+ }
+ function tick(){
+   var rank=document.getElementById('rx172Rank');if(!rank)return;
+   var tab=rank.querySelector('.tabs button[aria-pressed="true"]');
+   var sort=rank.querySelector('[data-rx172-sort][aria-pressed="true"]');
+   var geralCasais=tab&&norm(tab.textContent).indexOf('geral')>-1&&(!sort||sort.getAttribute('data-rx172-sort')==='casais');
+   var banner=rank.querySelector('.rx203-banner');
+   if(!geralCasais){if(banner)banner.remove();return;}
+   var rows=[].slice.call(rank.querySelectorAll('tbody tr'));
+   if(rows.length<3)return;
+   var podium=rows.filter(function(tr){var p=posNum(tr);return p!=null&&p<=3;});
+   if(!podium.length)return;
+   var top=podium.map(function(tr){return norm(rowName(tr));});
+   var metaRows=rows.filter(function(tr){return casaisNum(tr)>=22;});
+   var meta=metaRows.map(function(tr){return norm(rowName(tr));});
+   var novos=compute(top,meta);
+   rows.forEach(function(tr){
+     var name=norm(rowName(tr));
+     if(novos.podio.indexOf(name)>-1)badge(tr,'rx203-podium','🆕 NOVO NO PÓDIO');
+     if(novos.meta.indexOf(name)>-1)badge(tr,'rx203-meta','🎯 BATEU A META 22');
+   });
+   var lines=[];
+   if(novos.podio.length){
+     var names=podium.filter(function(tr){return novos.podio.indexOf(norm(rowName(tr)))>-1;})
+       .map(function(tr){return title(rowName(tr))+' ('+posNum(tr)+'º)';});
+     lines.push('🆕 Novo no pódio: '+names.join(', ')+' entrou no top 3 desde a sua última visita. Parabéns! 🏆');
+   }
+   if(novos.meta.length){
+     var mnames=metaRows.filter(function(tr){return novos.meta.indexOf(norm(rowName(tr)))>-1;})
+       .map(function(tr){return title(rowName(tr))+' ('+casaisNum(tr)+' casais)';});
+     lines.push('🎯 Meta 22 batida: '+mnames.join(', ')+' desde a sua última visita. Parabéns! 🎉');
+   }
+   if(lines.length){
+     if(!banner){banner=document.createElement('p');banner.className='rx203-banner';banner.setAttribute('aria-live','polite');}
+     var sig=lines.join('\n');
+     if(banner.dataset.sig!==sig){banner.dataset.sig=sig;banner.innerHTML='';lines.forEach(function(l){var s=document.createElement('span');s.className='rx203-line';s.textContent=l;banner.appendChild(s);});}
+     var body=rank.querySelector('#rx172Body');
+     if(body&&(banner.parentNode!==rank||banner.nextSibling!==body))rank.insertBefore(banner,body);
+   }else if(banner){banner.remove();}
+ }
+ var tries=0;
+ (function wait(){tick();if(++tries<40)setTimeout(wait,400);})();
+ document.addEventListener('input',function(){setTimeout(tick,80);});
+ document.addEventListener('change',function(){setTimeout(tick,80);});
+ document.addEventListener('click',function(){setTimeout(tick,150);});
+ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+   var reloaded=false;
+   try{reloaded=sessionStorage.getItem('rx203-sw-reload')==='1';}catch(e){}
+   navigator.serviceWorker.addEventListener('controllerchange',function(){
+     if(reloaded)return;
+     try{sessionStorage.setItem('rx203-sw-reload','1');}catch(e){}
+     location.reload();
+   });
+   navigator.serviceWorker.register('./sw.js?v=raiox-v203-20261226-novidades-podio-meta22',{updateViaCache:'none'})
+     .then(function(r){return r.update();}).catch(function(){});
+ }
+})();
+</script>
 </body>
 </html>
