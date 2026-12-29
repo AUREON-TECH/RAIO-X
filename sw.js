@@ -1,5 +1,5 @@
-// RAIO X v205 • enquadrar letras do ranking (sem sublinhado pontilhado; nome/selo/salas/numeros alinhados) sobre dezembro ate 28/12 (629 casais/123 vendas).
-const CACHE = 'raiox-v205-20261229-enquadrar-letras';
+// RAIO X v206 • selo META 22 BATIDA na frente do nome, mesma linha em todos, sobre dezembro ate 28/12 sobre dezembro ate 28/12 (629 casais/123 vendas).
+const CACHE = 'raiox-v206-20261229-meta-frente';
 const CORE = ['./index.html','./sala.html','./styles.css','./entry-v2.css','./arena-x.css','./ops-dashboard.css','./diagnostic.css','./fx.css','./layout-premium.css','./mobile-fix.css','./mobile-compact.css','./mobile-entry-fix.css','./mobile-executive.css','./mobile-dashboard-v80.css','./mobile-polish-v82.css','./mobile-audit-v83.css','./gestao-mobile-v85.css','./area-data.js','./fx-data.js','./app.js','./fx-engine.js','./sales-count-fix.js','./month-live.js','./gestao-rafael.js','./auth-config.js','./install.js','./xia-performance.js','./auth.css','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 const SENSITIVE_PARAMS = /(^|_)(token|access_token|refresh_token|password|senha|secret|session|auth|authorization|code|credential|credentials|api_key|apikey)(_|$)/i;
 const PRIVATE_PATHS = /\/(api|auth|login|logout|session|sessions|account|profile|admin)(\/|$)/i;
