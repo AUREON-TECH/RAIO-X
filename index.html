@@ -3283,5 +3283,41 @@ html body #raioxAppShell .app #rank #rx172Rank :is(th,td):nth-child(9){width:4%!
   navigator.serviceWorker.register('./sw.js?v=raiox-v206-20261229-meta-frente',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});
  }
 })();</script>
+<style id="raiox-v207-vgv-celular">
+/* v207 (Raphael 29/12): no celular VGV e conversao visiveis na hora de ver.
+   Linha em 2 andares: posicao | nome+selo | casais | vendas
+                         posicao | VGV .............. | conv.
+   Selo META 22 BATIDA! continua na frente do nome, mesma linha, em todos. */
+@media(max-width:760px){
+ html body #raioxAppShell .app #rank .card.pad{padding:8px 2px!important}
+ html body #raioxAppShell .app #rank #rx172Rank{padding:10px 2px!important}
+ html body #raioxAppShell .app #rank #rx172Rank .wrap{overflow:visible!important;border:0!important;background:transparent!important;max-height:none!important}
+ html body #raioxAppShell .app #rank #rx172Rank table{display:block!important;width:100%!important;min-width:0!important;table-layout:auto!important}
+ html body #raioxAppShell .app #rank #rx172Rank thead{display:none!important}
+ html body #raioxAppShell .app #rank #rx172Rank tbody{display:block!important}
+ html body #raioxAppShell .app #rank #rx172Rank tbody tr{display:grid!important;grid-template-columns:30px minmax(0,1fr) 44px 44px!important;grid-template-areas:"pos nome casais vendas" "pos vgv conv conv"!important;column-gap:2px!important;row-gap:2px!important;align-items:center!important;padding:9px 4px!important;border-bottom:1px solid #2a2a2a!important;width:100%!important;box-sizing:border-box!important}
+ html body #raioxAppShell .app #rank #rx172Rank tbody td{display:block!important;width:auto!important;min-width:0!important;padding:1px 3px!important;border:0!important;box-sizing:border-box!important}
+ html body #raioxAppShell .app #rank #rx172Rank tbody td:nth-child(1){width:auto!important;grid-area:pos!important;text-align:center!important;align-self:start!important;padding-top:8px!important;font-size:13px!important;white-space:nowrap!important}
+ html body #raioxAppShell .app #rank #rx172Rank tbody td:nth-child(2){grid-area:nome!important;width:auto!important;text-align:left!important;white-space:nowrap!important;font-size:11px!important;letter-spacing:-.2px!important;font-weight:800!important;overflow:visible!important;padding-left:4px!important}
+ html body #raioxAppShell .app #rank #rx172Rank .meta{display:inline-flex!important;align-items:center!important;margin:0 0 0 5px!important;padding:2px 4px!important;font-size:6.8px!important;letter-spacing:0!important;vertical-align:middle!important;white-space:nowrap!important}
+ html body #raioxAppShell .app #rank #rx172Rank .rooms{display:block!important;white-space:normal!important;font-size:10.5px!important;margin-top:3px!important}
+ html body #raioxAppShell .app #rank #rx172Rank tbody td:nth-child(3){width:auto!important;grid-area:casais!important;text-align:center!important;font-size:16px!important;font-weight:900!important}
+ html body #raioxAppShell .app #rank #rx172Rank tbody td:nth-child(5){width:auto!important;grid-area:vendas!important;text-align:center!important;font-size:16px!important;font-weight:900!important}
+ html body #raioxAppShell .app #rank #rx172Rank tbody td:nth-child(3)::before{content:"CASAIS";display:block;font-size:8.5px;font-weight:800;letter-spacing:.06em;color:#b8b2a4}
+ html body #raioxAppShell .app #rank #rx172Rank tbody td:nth-child(5)::before{content:"VENDAS";display:block;font-size:8.5px;font-weight:800;letter-spacing:.06em;color:#b8b2a4}
+ html body #raioxAppShell .app #rank #rx172Rank tbody td:nth-child(6){width:auto!important;grid-area:vgv!important;display:block!important;text-align:left!important;font-size:13.5px!important;font-weight:900!important;color:#f2d57e!important;white-space:nowrap!important;padding-left:4px!important}
+ html body #raioxAppShell .app #rank #rx172Rank tbody td:nth-child(6)::before{content:"VGV ";font-size:9px;font-weight:800;letter-spacing:.08em;color:#b8b2a4}
+ html body #raioxAppShell .app #rank #rx172Rank tbody td:nth-child(7){width:auto!important;grid-area:conv!important;display:block!important;text-align:right!important;font-size:13px!important;font-weight:800!important;white-space:nowrap!important}
+ html body #raioxAppShell .app #rank #rx172Rank tbody td:nth-child(7)::before{content:"CONV. ";font-size:9px;font-weight:800;letter-spacing:.08em;color:#b8b2a4}
+ html body #raioxAppShell .app #rank #rx172Rank tbody td:nth-child(4),html body #raioxAppShell .app #rank #rx172Rank tbody td:nth-child(8),html body #raioxAppShell .app #rank #rx172Rank tbody td:nth-child(9){display:none!important}
+}
+</style>
+<script id="raiox-v207-js">(function(){
+ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+  var reloaded=false;try{reloaded=sessionStorage.getItem('rx207-sw-reload')==='1';}catch(e){}
+  navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded)return;try{sessionStorage.setItem('rx207-sw-reload','1');}catch(e){}location.reload();});
+  navigator.serviceWorker.register('./sw.js?v=raiox-v207-20261229-vgv-celular',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});
+ }
+})();</script>
 </body>
 </html>
