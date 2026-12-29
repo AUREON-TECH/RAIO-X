@@ -1,5 +1,5 @@
-// RAIO X v203 • dezembro ate 27/12 parcial (589 casais/112 vendas; DREAMS 465/102 ate 27 parcial, ROMANTIC 104/8 ate 26, CAPITAL 12/1 ate 22, OUTROS 8/1 ate 27 parcial; semana 14-27/12) + novidades desde a ultima visita; sem SALA SAN SOSSI.
-const CACHE = 'raiox-v203-20261227-dezembro-589';
+// RAIO X v204 • dezembro ate 27/12 parcial (589 casais/112 vendas; DREAMS 465/102 ate 27 parcial, ROMANTIC 104/8 ate 26, CAPITAL 12/1 ate 22, OUTROS 8/1 ate 27 parcial; semana 14-27/12) + novidades desde a ultima visita; sem SALA SAN SOSSI.
+const CACHE = 'raiox-v204-20261227-dezembro-589';
 const CORE = ['./index.html','./sala.html','./styles.css','./entry-v2.css','./arena-x.css','./ops-dashboard.css','./diagnostic.css','./fx.css','./layout-premium.css','./mobile-fix.css','./mobile-compact.css','./mobile-entry-fix.css','./mobile-executive.css','./mobile-dashboard-v80.css','./mobile-polish-v82.css','./mobile-audit-v83.css','./gestao-mobile-v85.css','./area-data.js','./fx-data.js','./app.js','./fx-engine.js','./sales-count-fix.js','./month-live.js','./gestao-rafael.js','./auth-config.js','./install.js','./xia-performance.js','./auth.css','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 const SENSITIVE_PARAMS = /(^|_)(token|access_token|refresh_token|password|senha|secret|session|auth|authorization|code|credential|credentials|api_key|apikey)(_|$)/i;
 const PRIVATE_PATHS = /\/(api|auth|login|logout|session|sessions|account|profile|admin)(\/|$)/i;
