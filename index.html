@@ -3544,7 +3544,7 @@ html body #rank .card.pad>#rx210FuncPanel:not([hidden]){display:block!important}
      var medal=(pos===1?'🥇':pos===2?'🥈':pos===3?'🥉':'')+pos+'º'+(tied?' <span title="Empate no critério: mesma posição">=</span>':'');
      var rooms=room===null?'<div class="rooms">'+Object.keys(g.rooms).map(function(k){return SHORT[k]+' '+g.rooms[k];}).join(' · ')+'</div>':'';
      var convHtml=g.vendas>g.casais?'<b>'+g.vendas+' cotas</b> <small>'+g.casais+' casais</small>':pct(conv);
-     return '<tr class="'+(pos===1?'top1':'')+'"><td>'+medal+'</td><td>'+g.name.toUpperCase()+rooms+'</td><td><b>'+g.casais+'</b></td><td>'+g.semana+'</td><td>'+g.vendas+'</td><td>'+money(g.vgv)+'</td><td class="'+(conv>=15?'good':conv<8&&g.casais>=10?'bad':'')+'">'+convHtml+'</td></tr>';
+     return '<tr class="'+(pos===1?'top1':'')+'"><td>'+medal+'</td><td>'+(g.name.length>=30?g.name.toUpperCase()+'…':g.name.toUpperCase())+rooms+'</td><td><b>'+g.casais+'</b></td><td>'+g.semana+'</td><td>'+g.vendas+'</td><td>'+money(g.vgv)+'</td><td class="'+(conv>=15?'good':conv<8&&g.casais>=10?'bad':'')+'">'+convHtml+'</td></tr>';
    }).join('');
    var totC=list.reduce(function(s,g){return s+g.casais;},0),totV=list.reduce(function(s,g){return s+g.vendas;},0),totG=list.reduce(function(s,g){return s+g.vgv;},0);
    panel.querySelector('h3').textContent=LABELS[func].titulo+(room===null?' · Geral':' · '+ROOMS[room]);
@@ -3616,13 +3616,37 @@ html body #rank .card.pad>#rx210FuncPanel:not([hidden]){display:block!important}
  (function wait(){if(build()||++tries>=40)return;setTimeout(wait,250);})();
  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
    var reloaded=false;
-   try{reloaded=sessionStorage.getItem('rx210-sw-reload')==='1';}catch(e){}
+   try{reloaded=sessionStorage.getItem('rx211-sw-reload')==='1';}catch(e){}
    navigator.serviceWorker.addEventListener('controllerchange',function(){
-     if(reloaded)return;try{sessionStorage.setItem('rx210-sw-reload','1');}catch(e){}location.reload();
+     if(reloaded)return;try{sessionStorage.setItem('rx211-sw-reload','1');}catch(e){}location.reload();
    });
-   navigator.serviceWorker.register('./sw.js?v=raiox-v210-20261231-dezembro-30-consultores-fechadores',{updateViaCache:'none'})
+   navigator.serviceWorker.register('./sw.js?v=raiox-v211-20261231-cabecalho-tabela',{updateViaCache:'none'})
      .then(function(r){return r.update();}).catch(function(){});
  }
 })();</script>
+
+<style id="raiox-v211-cabecalho">
+/* v211: uma camada fixa so — o cabecalho da tabela cola no topo da tela.
+   Topo RAIO X e faixa do criterio rolam embora; nada fica sobre a linha. */
+html,body{overflow-x:clip!important}
+html body #raioxAppShell{overflow:visible!important}
+html body #rx210FuncPanel table,html body #rx172Rank table{border-collapse:separate!important;border-spacing:0!important}
+html body .rx196-head{position:static!important}
+html body .rx192-criterion{position:static!important}
+html body #rxRooms .rx163-table-wrap,html body #rx172Rank .wrap,html body #rx210FuncPanel .wrap,html body .tw,html body .rb-scroll{overflow:visible!important;max-height:none!important}
+html body #rxRooms .rx163-table thead,html body #rx172Rank table thead,html body #rank table thead{position:static!important}
+html body #rxRooms .rx163-table thead th,html body #rx172Rank table thead th,html body #rank table thead th,html body #rx210FuncPanel thead th{position:sticky!important;top:0!important;z-index:55!important;background:#1c1503!important;box-shadow:0 2px 0 #d2a35b!important}
+html body #rx210FuncPanel td,html body #rx172Rank table td{vertical-align:middle!important}
+html body #rx210FuncPanel td:nth-child(2),html body #rx172Rank table td:nth-child(2){white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.35!important}
+@media(max-width:760px){
+ html body #raioxAppShell .app #rank #rx210FuncPanel tbody td:nth-child(4){display:none!important}
+ html body #rx210FuncPanel tbody tr{grid-template-columns:46px minmax(0,1fr) 44px 44px!important}
+ html body #rx210FuncPanel tbody td:nth-child(1){font-size:12px!important;line-height:1.3!important;overflow-wrap:anywhere!important}
+ html body #rx210FuncPanel tbody td:nth-child(2){padding-left:6px!important}
+}
+@media(max-width:760px){
+ html body #rx210FuncPanel thead{display:none!important}
+}
+</style>
 </body>
 </html>
