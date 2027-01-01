@@ -1,5 +1,5 @@
-// RAIO X v212 • dezembro ate 30/12 (670 casais/127 vendas/R$ 10.717.737) + opcao Consultores (liner) e Fechadores (closer) geral e por sala; busca que sugere nome, novidades, selo META 22 na frente e VGV no celular preservados.
-const CACHE = 'raiox-v212-20261231-cabecalho-tabela';
+// RAIO X v213 • dezembro ate 31/12 (687 casais/130 vendas/R$ 10.959.237) + opcao Consultores (liner) e Fechadores (closer) geral e por sala; busca que sugere nome, novidades, selo META 22 na frente e VGV no celular preservados.
+const CACHE = 'raiox-v213-20270101-busca-funcoes-copiar-whatsapp';
 const CORE = ['./index.html','./sala.html','./styles.css','./entry-v2.css','./arena-x.css','./ops-dashboard.css','./diagnostic.css','./fx.css','./layout-premium.css','./mobile-fix.css','./mobile-compact.css','./mobile-entry-fix.css','./mobile-executive.css','./mobile-dashboard-v80.css','./mobile-polish-v82.css','./mobile-audit-v83.css','./gestao-mobile-v85.css','./area-data.js','./fx-data.js','./app.js','./fx-engine.js','./sales-count-fix.js','./month-live.js','./gestao-rafael.js','./auth-config.js','./install.js','./xia-performance.js','./auth.css','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 const SENSITIVE_PARAMS = /(^|_)(token|access_token|refresh_token|password|senha|secret|session|auth|authorization|code|credential|credentials|api_key|apikey)(_|$)/i;
 const PRIVATE_PATHS = /\/(api|auth|login|logout|session|sessions|account|profile|admin)(\/|$)/i;

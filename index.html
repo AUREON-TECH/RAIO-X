@@ -1181,7 +1181,7 @@ html body .app .nav-home{white-space:normal!important;font-size:12px!important;m
 @media(max-width:700px){html body .app #rank .tw table{min-width:580px!important}html body .app #rank .title>div{gap:5px!important}}
 </style><style id="rx156">#raioxAppShell .app #rank .tw table tbody tr td{padding:5px 8px!important;height:auto!important;min-height:0!important;font-size:13px!important;line-height:1.2!important}#raioxAppShell .app #rank .person{min-height:0!important;gap:5px!important;padding:0!important}#raioxAppShell .app #rank .person .av,#raioxAppShell .app #rank .person .mini{display:none!important}#raioxAppShell .app #rank .person span[title]{padding:2px 5px!important;margin:0!important;font-size:10px!important}#raioxAppShell .app #rank :is(th,td):nth-child(4){display:table-cell!important}#raioxAppShell .app #rank :is(th,td):nth-child(n+9){display:none!important}#raioxAppShell .app .top{padding:8px!important;min-height:0!important}#raioxAppShell .app .top .month-switch{max-width:150px!important}#raioxAppShell .app .top #areaSel{width:190px!important}#rxWeeklyHome .rx-week-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}#rxWeeklyHome .rx-week-grid div{padding:8px;background:#14243a;border-radius:8px}#rxWeeklyHome b{display:block;font-size:19px}#rxWeeklyHome small{font-size:12px} @media(max-width:700px){#rxWeeklyHome .rx-week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom{grid-template-columns:repeat(4,minmax(0,1fr))!important}}</style><style id="rx157-entry">html body #cin:not(.hide){position:fixed!important;inset:0!important;height:100dvh!important;min-height:0!important;overflow:auto!important;scrollbar-width:none!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:12px!important;box-sizing:border-box!important}#cin::-webkit-scrollbar{display:none}html body #cin .mission{width:min(1120px,100%)!important;max-width:1120px!important;min-height:0!important;height:auto!important;margin:auto!important;padding:14px!important;display:flex!important;flex-direction:column!important;gap:8px!important;box-sizing:border-box!important}#cin .orbital-core,#cin .future-mantra,#cin .mgrid,#cin .hero-leader,#cin .mission-label,#cin #raiox-strategy-v124,#cin #raioxDailySyncNotice,#cin #raioxContractStatus,#cin .entry-rank-shortcut{display:none!important}#cin .mission h1{font-size:30px!important;line-height:1!important;margin:0!important}#cin .mission h2{font-size:12px!important;margin:0!important;line-height:1.2!important}#cin .mission .over{font-size:10px!important;margin:0!important}#cin #missionText{font-size:12px!important;line-height:1.3!important;margin:0!important}#cin .goal-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;margin:0!important;width:100%!important}#cin .goal-card{min-height:0!important;height:auto!important;padding:10px!important;margin:0!important}#cin .goal-copy strong{font-size:clamp(16px,2vw,27px)!important;line-height:1.15!important}#cin .goal-copy b,#cin .goal-copy small{font-size:11px!important;line-height:1.2!important}#cin .entry-actions,#cin .entry-command-dock{margin:0!important;padding:4px!important;width:100%!important;min-height:0!important}#cin .entry-command-dock button{min-height:42px!important;height:auto!important;padding:8px!important}#cin .entry-action-copy b,#cin .entry-install b{font-size:14px!important}#cin .entry-action-copy small,#cin .entry-action-copy em{display:none!important}#cin #raioxCaptainHistory{margin:0!important;padding:8px!important;width:100%!important;box-sizing:border-box!important}#cin #raioxCaptainHistory [data-captain-view="current"]{padding:8px!important;min-height:0!important}#rxEntryWeek{background:#12243b;border:1px solid #315777;border-radius:12px;padding:10px;text-align:left;font-size:13px}#rxEntryWeek .rx-week-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}#rxEntryWeek b{display:block;font-size:19px}#rxEntryWeek small{font-size:11px}@media(max-width:600px){#cin .goal-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#cin .goal-card:last-child{grid-column:span 2}#rxEntryWeek .rx-week-grid{grid-template-columns:repeat(2,1fr)}#cin .mission{padding:6px!important;gap:5px!important}#cin .goal-card{padding:6px!important}#cin .mission h1{font-size:24px!important}}</style><style id="rx158-routing">html body #cin.hide,html body #cin[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}#cin .future-grid,#cin .future-stars,#cin .future-horizon{pointer-events:none!important}#cin .entry-actions{position:relative!important;z-index:100!important;pointer-events:auto!important}.app aside,.app .nav,.app .nav button,.app .bottom button{pointer-events:auto!important}.app .sec.rx-route-off{display:none!important}.app .sec.rx-route-on{display:block!important}</style><script id="rx158-router">(function(){const allowed=['dash','rank','ind','diag'];function route(id){if(!allowed.includes(id))return;const intro=document.getElementById('cin');if(intro){intro.classList.add('hide');intro.hidden=true;}try{if(typeof go==='function')go(id)}catch(e){console.warn('RAIO X route',e)}document.querySelectorAll('.app .sec').forEach(s=>{s.classList.toggle('on',s.id===id);s.classList.toggle('rx-route-on',s.id===id);s.classList.toggle('rx-route-off',s.id!==id)});document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go===id));history.replaceState(null,'',location.pathname+location.search+'#'+id);}document.addEventListener('click',function(e){const b=e.target.closest('#enter,#entryRankShortcut,[data-go],#backToEntry');if(!b)return;const id=b.id==='enter'||b.id==='entryRankShortcut'?'rank':b.dataset.go;if(b.id==='backToEntry'){e.preventDefault();e.stopImmediatePropagation();location.href=location.pathname+location.search+'#home';location.reload();return;}if(!allowed.includes(id))return;e.preventDefault();e.stopImmediatePropagation();route(id);},true);window.addEventListener('DOMContentLoaded',()=>{const id=location.hash.slice(1);if(allowed.includes(id))route(id)});})();</script><style>#rxRooms{position:relative;z-index:101;width:100%;box-sizing:border-box;background:#102139;color:#eef5ff;border:1px solid #365879;border-radius:12px;padding:10px;text-align:left}#rxRooms button{background:#233e5d;color:white;border:1px solid #52749a;border-radius:8px;padding:9px;cursor:pointer}#rxRooms button[aria-selected=true]{background:#1768b7}#rxRooms .rxroomgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#rxRooms .rxroomgrid div{background:#192e48;padding:8px;border-radius:8px}#rxRooms table{width:100%;font-size:12px;color:inherit}#rxRooms summary{cursor:pointer;padding:8px}#rxRooms b{display:block}#rxRooms small{font-size:11px}</style>
 <style id="rx-rooms-nav-original">#rxRooms .rx-room-tabs{display:flex;gap:8px;margin:8px 0}#rxRooms .rx-room-tabs button{flex:1;min-height:42px;font:inherit;font-size:13px;font-weight:800}#rxRooms .rx-room-tabs button[aria-selected="true"]{background:#1768b7}#rxRooms .rx-enter-room,#rxRooms .rx-back-home{display:block;width:min(340px,100%);margin:16px auto 8px;min-height:46px;font:inherit;font-size:14px;font-weight:800}#rxRooms .rx-room-single{max-width:920px;margin:0 auto}</style><script id="rxRoomsDec">(()=>{const rows=[["Adriano", 0, 19, 25, 1881000.0, 14, 5, 15, 20, 1470000.0], ["Ana Caroline", 0, 37, 10, 818800.0, 26, 11, 27, 8, 646800.0], ["André", 0, 20, 2, 184000.0, 13, 6, 16, 2, 184000.0], ["Gabriel", 0, 1, 0, 0.0, 1, 0, 0, 0, 0.0], ["Josyene", 0, 15, 2, 160100.0, 11, 4, 9, 0, 0.0], ["Jéssica", 0, 23, 5, 456000.0, 15, 8, 19, 5, 456000.0], ["Larissa", 0, 27, 7, 630000.0, 17, 10, 16, 3, 276000.0], ["Leandra", 0, 2, 0, 0.0, 2, 0, 0, 0, 0.0], ["Marlon", 0, 24, 9, 800700.0, 15, 9, 17, 8, 708700.0], ["Matheus Domingos", 0, 26, 2, 157100.0, 20, 6, 12, 2, 157100.0], ["Matheus Esley", 0, 1, 0, 0.0, 1, 0, 0, 0, 0.0], ["Márcio", 0, 6, 1, 80000.0, 5, 1, 0, 0, 0.0], ["Otávio", 0, 16, 0, 0.0, 9, 6, 5, 0, 0.0], ["Paulo Victor", 0, 20, 3, 262400.0, 7, 12, 9, 1, 85500.0], ["Pedro Henrique", 0, 41, 12, 994800.0, 30, 10, 28, 7, 589800.0], ["Renan Marcondes", 0, 22, 2, 169200.0, 15, 7, 9, 1, 77200.0], ["Renan Marques", 0, 65, 12, 1037837.16, 39, 26, 34, 5, 435200.0], ["Ricardo", 0, 15, 3, 265900.0, 7, 8, 8, 3, 265900.0], ["Sheila", 0, 28, 5, 416900.0, 11, 17, 8, 4, 337000.0], ["Suene", 0, 22, 0, 0.0, 15, 7, 9, 0, 0.0], ["Tamara", 0, 54, 6, 521000.0, 37, 17, 24, 4, 351000.0], ["Vinicius", 0, 47, 12, 1029600.0, 33, 14, 22, 6, 501600.0], ["Ana Caroline", 1, 1, 0, 0.0, 0, 1, 0, 0, 0.0], ["André", 1, 9, 2, 184000.0, 2, 7, 5, 2, 184000.0], ["Leandra", 1, 14, 1, 92000.0, 8, 5, 10, 1, 92000.0], ["Matheus Domingos", 1, 2, 2, 184000.0, 1, 1, 2, 2, 184000.0], ["Otávio", 1, 7, 1, 92000.0, 3, 3, 7, 1, 92000.0], ["Paulo Victor", 1, 13, 0, 0.0, 6, 7, 11, 0, 0.0], ["Renan Marcondes", 1, 30, 0, 0.0, 20, 9, 26, 0, 0.0], ["Ricardo", 1, 19, 0, 0.0, 10, 9, 12, 0, 0.0], ["Sheila", 1, 23, 2, 183900.0, 11, 12, 16, 1, 92000.0], ["Tamara", 1, 4, 1, 92000.0, 2, 2, 4, 1, 92000.0], ["Vinicius", 1, 4, 1, 92000.0, 2, 2, 4, 1, 92000.0], ["André", 2, 3, 1, 92000.0, 1, 2, 3, 1, 92000.0], ["Leandra", 2, 3, 1, 82000.0, 1, 1, 3, 1, 82000.0], ["Marlon", 2, 1, 0, 0.0, 0, 1, 1, 0, 0.0], ["Matheus Domingos", 2, 7, 0, 0.0, 5, 0, 7, 0, 0.0], ["Paulo Victor", 2, 3, 0, 0.0, 2, 0, 3, 0, 0.0], ["Vinicius", 2, 6, 0, 0.0, 5, 1, 6, 0, 0.0], ["Felipe Ribeiro", 0, 1, 0, 0.0, 1, 0, 1, 0, 0.0], ["Renan Marques", 1, 2, 0, 0.0, 0, 2, 2, 0, 0.0], ["Raphael Bueno", 1, 2, 0, 0.0, 1, 1, 2, 0, 0.0], ["Otávio", 2, 1, 0, 0.0, 1, 0, 1, 0, 0.0], ["Renan Marcondes", 2, 1, 0, 0.0, 0, 1, 1, 0, 0.0]],goals=[[800,200,17000000],[280,70,5810000],[0,0,0],[0,0,0]],names=['DREAMS HOUSE','ROMANTIC','SALA CAPITAL','OUTROS'];
-const BASE_NOTE='Dezembro/2026 reconciliado em 31/12 • DREAMS HOUSE até 31/12: 532 casais / 118 vendas • ROMANTIK até 30/12: 130 casais / 10 vendas (sem arquivo de 24 e 25/12; 25/12 todos na DREAMS) • SALA CAPITAL até 30/12: 25 casais / 2 vendas (OUTROS reclassificado para CAPITAL) • Total: 687 casais / 130 vendas / VGV R$ 10.959.237 • Vendas contam todas, inclusive canceladas • Semana 14–31/12.';
+const BASE_NOTE='Dezembro/2026 reconciliado em 31/12 • DREAMS HOUSE até 31/12: 532 casais / 118 vendas • ROMANTIK até 30/12: 130 casais / 10 vendas (sem arquivo de 24, 25 e 31/12; 25/12 todos na DREAMS) • SALA CAPITAL até 30/12: 25 casais / 2 vendas (sem arquivo de 31/12; OUTROS reclassificado para CAPITAL) • Total conhecido (não final): 687 casais / 130 vendas / VGV R$ 10.959.237 • Vendas contam todas, inclusive canceladas • Semana 14–31/12.';
 function init(){
   const host=document.querySelector('#cin .mission');
   if(!host||document.getElementById('rxRooms'))return;
@@ -2562,8 +2562,8 @@ html body .app #rank .card.pad,html body .app #ind .rx183-panel{margin:0!importa
      var c=document.createElement('p');c.className='rx196-count';
      var body=rank.querySelector('#rx172Body');
      if(body)rank.insertBefore(c,body);
-     var upd=function(){var n=rank.querySelectorAll('tbody tr').length;var t=n?n+' de '+n+' profissionais':'';if(t&&c.textContent!==t)c.textContent=t;};
-     new MutationObserver(upd).observe(rank,{childList:true,subtree:true});upd();
+     var upd=function(){var rows=rank.querySelectorAll('tbody tr');var n=rows.length;var vis=0;rows.forEach(function(tr){if(tr.style.display!=='none')vis++;});var t=n?(vis===n?n+' de '+n+' profissionais':vis+' de '+n+' profissionais na tela (busca ativa)') :'';if(t&&c.textContent!==t)c.textContent=t;};
+     new MutationObserver(upd).observe(rank,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});upd();
    }
    var head=document.querySelector('.rx196-head');
    if(head)document.documentElement.style.setProperty('--rx194-head-top',(head.offsetHeight+14)+'px');
@@ -3648,5 +3648,155 @@ html body #rx210FuncPanel td:nth-child(2),html body #rx172Rank table td:nth-chil
  html body #rx210FuncPanel thead{display:none!important}
 }
 </style>
+
+<style id="rx213-style">
+/* v213: busca das funcoes sugere nome parecido, contador fiel a busca e
+   resultado unico de consultor/fechador com copiar/WhatsApp */
+#rx210FuncPanel .rx213-suggest{display:none;margin:8px 0;padding:10px 12px;border:1px solid rgba(232,200,126,.55);border-radius:12px;background:rgba(232,200,126,.08);color:#f5ecd7;font-size:13.5px;line-height:1.45}
+#rx210FuncPanel .rx213-suggest.on{display:block}
+#rx210FuncPanel .rx213-suggest b{color:#e8c87e}
+#rx210FuncPanel .rx213-suggest button{display:inline-flex;align-items:center;min-height:40px;margin:6px 6px 0 0;padding:8px 14px;border:1px solid #e8c87e;border-radius:999px;background:#1a1608;color:#f2d57e;font-weight:800;font-size:13.5px;cursor:pointer}
+#rx210FuncPanel .rx213-suggest button:active{transform:scale(.98)}
+#rx210FuncPanel .rx213-card{display:none;margin:10px 0 2px;padding:13px 15px;border:1.5px solid #c9a227;border-radius:14px;background:#171410;color:#f3ead2}
+#rx210FuncPanel .rx213-card.on{display:block}
+#rx210FuncPanel .rx213-card .rx213-head{font-size:16px;font-weight:900;line-height:1.45;color:#ffe9a8}
+#rx210FuncPanel .rx213-card .rx213-sub{margin-top:5px;font-size:14px;font-weight:700;line-height:1.55;color:#e8e2d2}
+#rx210FuncPanel .rx213-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:11px}
+#rx210FuncPanel .rx213-actions button,#rx210FuncPanel .rx213-actions a{flex:1 1 150px;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border-radius:12px;font:inherit;font-size:15.5px;font-weight:900;cursor:pointer;text-decoration:none;box-sizing:border-box;text-align:center}
+#rx210FuncPanel .rx213-copy{border:1.5px solid #c9a227;background:#0d0d0d;color:#e8c87e}
+#rx210FuncPanel .rx213-copy:active{background:#c9a227;color:#171410}
+#rx210FuncPanel .rx213-wa{border:1.5px solid #1faa55;background:#0e2a18;color:#7bf0a8}
+#rx210FuncPanel .rx213-wa:active{background:#1faa55;color:#fff}
+@media(max-width:700px){#rx210FuncPanel .rx213-actions button,#rx210FuncPanel .rx213-actions a{flex-basis:130px;font-size:15px}}
+</style>
+<script id="rx213-script">
+(function(){
+ function norm(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();}
+ function title(t){return String(t||'').toLowerCase().replace(/(^|\s)(\S)/g,function(m,a,b){return a+b.toUpperCase();});}
+ function dist(a,b){
+   var m=a.length,n=b.length;if(Math.abs(m-n)>3)return 99;
+   var prev=[],cur=[],i,j;
+   for(j=0;j<=n;j++)prev[j]=j;
+   for(i=1;i<=m;i++){cur[0]=i;
+     for(j=1;j<=n;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));}
+     var t=prev;prev=cur;cur=t;}
+   return prev[n];
+ }
+ function similar(q,name){
+   var nq=norm(q),nn=norm(name);if(!nq||!nn)return 99;
+   var best=dist(nq,nn);
+   nn.split(' ').forEach(function(w){best=Math.min(best,dist(nq,w));});
+   nq.split(' ').forEach(function(w){if(w.length>=3)nn.split(' ').forEach(function(x){best=Math.min(best,dist(w,x));});});
+   return best;
+ }
+ function rowName(tr){
+   var td=tr.children[1];if(!td)return '';
+   var clone=td.cloneNode(true);
+   clone.querySelectorAll('.rooms').forEach(function(e){e.remove();});
+   return clone.textContent.replace(/\s+/g,' ').trim().replace(/…$/,'');
+ }
+ var SORT_COL={casais:2,semana:3,vendas:4,vgv:5,conv:6};
+ var SORT_TXT={casais:'casais atendidos',semana:'casais na semana 14–31/12',vendas:'vendas (cotas)',vgv:'VGV',conv:'conversão'};
+ function build(){
+   var panel=document.getElementById('rx210FuncPanel');
+   if(!panel||panel.querySelector('.rx213-suggest'))return !!panel;
+   var input=panel.querySelector('.rx210-search input'),res=panel.querySelector('.rx210-result');
+   if(!input||!res)return false;
+   var box=document.createElement('div');box.className='rx213-suggest';box.setAttribute('aria-live','polite');
+   res.parentNode.insertBefore(box,res.nextSibling);
+   var card=document.createElement('div');card.className='rx213-card';card.setAttribute('aria-live','polite');
+   box.parentNode.insertBefore(card,box.nextSibling);
+   function hideCard(){card.className='rx213-card';card.innerHTML='';}
+   function showCard(rows,shown){
+     var tr=shown[0],idx=rows.indexOf(tr);
+     var funcBtn=document.querySelector('#rx210FuncBar button[aria-pressed="true"]');
+     var func=funcBtn?funcBtn.getAttribute('data-rx210-func'):'';
+     var funcTxt=func==='fechador'?'fechadores (closer)':'consultores (liner)';
+     var roomBtn=panel.querySelector('[data-rx210-room][aria-pressed="true"]');
+     var roomTxt=roomBtn&&roomBtn.getAttribute('data-rx210-room')!=='geral'?title(roomBtn.textContent.trim()):'geral';
+     var sortBtn=panel.querySelector('[data-rx210-sort][aria-pressed="true"]');
+     var sortKey=sortBtn?sortBtn.getAttribute('data-rx210-sort'):'casais';
+     var name=title(rowName(tr));
+     var pos=tr.children[0].textContent.replace(/[🥇🥈🥉]/gu,'').replace(/\s+/g,' ').trim();
+     var casais=tr.children[2].textContent.trim(),vendas=tr.children[4].textContent.trim();
+     var vgv=tr.children[5].textContent.trim(),conv=tr.children[6].textContent.replace(/\s+/g,' ').trim();
+     var convTxt=/cotas/.test(conv)?conv:'conversão '+conv;
+     var above='';
+     if(idx===0)above='🥇 Você lidera este recorte.';
+     else{
+       var col=SORT_COL[sortKey]||2;
+       above='🎯 Logo acima: '+title(rowName(rows[idx-1]))+' ('+rows[idx-1].children[col].textContent.replace(/\s+/g,' ').trim()+' em '+SORT_TXT[sortKey]+').';
+     }
+     var text='🏆 RAIO X — dezembro até 31/12\n'
+       +name+': '+pos+' de '+rows.length+' no ranking de '+funcTxt+' ('+roomTxt+', por '+SORT_TXT[sortKey]+')\n'
+       +casais+' casais atendidos · '+vendas+' vendas · VGV '+vgv+' · '+convTxt+'\n'
+       +above.replace(/^(?:🎯|🥇)\s*/u,'');
+     card.innerHTML='';
+     var head=document.createElement('div');head.className='rx213-head';
+     head.textContent='🏆 '+pos+' de '+rows.length+' em '+funcTxt+' · '+roomTxt;
+     var sub=document.createElement('div');sub.className='rx213-sub';
+     sub.textContent=casais+' casais atendidos · '+vendas+' vendas · VGV '+vgv+' · '+convTxt;
+     var sub2=document.createElement('div');sub2.className='rx213-sub';sub2.textContent=above;
+     var actions=document.createElement('div');actions.className='rx213-actions';
+     var copy=document.createElement('button');copy.type='button';copy.className='rx213-copy';
+     copy.textContent='📋 Copiar meu resultado';
+     var wa=document.createElement('a');wa.className='rx213-wa';wa.target='_blank';wa.rel='noopener';
+     wa.textContent='💬 Mandar no WhatsApp';
+     wa.href='https://wa.me/?text='+encodeURIComponent(text);
+     copy.addEventListener('click',function(){
+       var done=function(){copy.textContent='✅ Resultado copiado!';setTimeout(function(){copy.textContent='📋 Copiar meu resultado';},2400);};
+       function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){copy.textContent='Não consegui copiar — use o WhatsApp';}ta.remove();}
+       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}
+       else fallback();
+     });
+     actions.appendChild(copy);actions.appendChild(wa);
+     card.appendChild(head);card.appendChild(sub);card.appendChild(sub2);card.appendChild(actions);
+     card.className='rx213-card on';
+   }
+   function update(){
+     var q=input.value.trim();
+     var rows=[].slice.call(panel.querySelectorAll('tbody tr'));
+     var shown=rows.filter(function(tr){return tr.style.display!=='none';});
+     if(q&&shown.length===1)showCard(rows,shown);else hideCard();
+     if(!q||shown.length){box.className='rx213-suggest';box.innerHTML='';return;}
+     var scored=rows.map(function(tr){return {name:rowName(tr),d:similar(q,rowName(tr))};})
+       .filter(function(x){return x.name&&x.d<=2;})
+       .sort(function(a,b){return a.d-b.d||a.name.localeCompare(b.name,'pt-BR');});
+     var seen={},names=[];
+     scored.forEach(function(x){var k=norm(x.name);if(!seen[k]){seen[k]=1;names.push(x.name);}});
+     names=names.slice(0,3);
+     if(!names.length){box.className='rx213-suggest';box.innerHTML='';return;}
+     box.innerHTML='Ainda não achei esse nome nesta função/sala. <b>Você quis dizer:</b><br>';
+     names.forEach(function(name){
+       var b=document.createElement('button');b.type='button';b.textContent=name;
+       b.addEventListener('click',function(){
+         input.value=name;
+         input.dispatchEvent(new Event('input',{bubbles:true}));
+         input.focus();
+       });
+       box.appendChild(b);
+     });
+     box.className='rx213-suggest on';
+   }
+   input.addEventListener('input',function(){setTimeout(update,30);});
+   new MutationObserver(function(){setTimeout(update,30);})
+     .observe(panel.querySelector('tbody'),{childList:true,subtree:true,attributes:true,attributeFilter:['style']});
+   return true;
+ }
+ var tries=0;
+ (function wait(){if(build()||++tries>=40)return;setTimeout(wait,250);})();
+ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+   var reloaded=false;
+   try{reloaded=sessionStorage.getItem('rx213-sw-reload')==='1';}catch(e){}
+   navigator.serviceWorker.addEventListener('controllerchange',function(){
+     if(reloaded)return;
+     try{sessionStorage.setItem('rx213-sw-reload','1');}catch(e){}
+     location.reload();
+   });
+   navigator.serviceWorker.register('./sw.js?v=raiox-v213-20270101-busca-funcoes-copiar-whatsapp',{updateViaCache:'none'})
+     .then(function(r){return r.update();}).catch(function(){});
+ }
+})();
+</script>
 </body>
 </html>
