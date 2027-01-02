@@ -3668,6 +3668,14 @@ html body #rx210FuncPanel td:nth-child(2),html body #rx172Rank table td:nth-chil
 #rx210FuncPanel .rx213-wa{border:1.5px solid #1faa55;background:#0e2a18;color:#7bf0a8}
 #rx210FuncPanel .rx213-wa:active{background:#1faa55;color:#fff}
 @media(max-width:700px){#rx210FuncPanel .rx213-actions button,#rx210FuncPanel .rx213-actions a{flex-basis:130px;font-size:15px}}
+/* v215: tocar num nome da lista abre o card, sem digitar */
+#rx210FuncPanel .rx215-hint{margin:10px 2px 4px;font-size:13.5px;font-weight:700;line-height:1.5;color:#b8ab8d}
+#rx210FuncPanel .rx215-hint b{color:#e8c87e}
+#rx210FuncPanel tbody tr{cursor:pointer}
+#rx210FuncPanel tbody tr:active td{background:rgba(232,200,126,.10)}
+#rx210FuncPanel tbody tr.rx215-selected td{background:rgba(201,162,39,.20)!important}
+#rx210FuncPanel tbody tr.rx215-selected td:nth-child(2){color:#ffe9a8}
+#rx210FuncPanel .rx213-card .rx215-close{float:right;min-width:44px;min-height:44px;margin:-6px -6px 0 8px;border:1px solid #c9a227;border-radius:12px;background:#0d0d0d;color:#e8c87e;font:inherit;font-size:16px;font-weight:900;cursor:pointer}
 </style>
 <script id="rx213-script">
 (function(){
@@ -3706,7 +3714,8 @@ html body #rx210FuncPanel td:nth-child(2),html body #rx172Rank table td:nth-chil
    res.parentNode.insertBefore(box,res.nextSibling);
    var card=document.createElement('div');card.className='rx213-card';card.setAttribute('aria-live','polite');
    box.parentNode.insertBefore(card,box.nextSibling);
-   function hideCard(){card.className='rx213-card';card.innerHTML='';}
+   var selectedName='';
+  function hideCard(){card.className='rx213-card';card.innerHTML='';}
    function showCard(rows,shown){
      var tr=shown[0],idx=rows.indexOf(tr);
      var funcBtn=document.querySelector('#rx210FuncBar button[aria-pressed="true"]');
@@ -3749,15 +3758,23 @@ html body #rx210FuncPanel td:nth-child(2),html body #rx172Rank table td:nth-chil
        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}
        else fallback();
      });
-     actions.appendChild(copy);actions.appendChild(wa);
+     var close=document.createElement('button');close.type='button';close.className='rx215-close';
+    close.textContent='✕';close.setAttribute('aria-label','Fechar resultado');
+    close.addEventListener('click',function(){selectedName='';if(input.value){input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));}update();});
+    card.appendChild(close);
+    actions.appendChild(copy);actions.appendChild(wa);
      card.appendChild(head);card.appendChild(sub);card.appendChild(sub2);card.appendChild(actions);
      card.className='rx213-card on';
    }
    function update(){
      var q=input.value.trim();
      var rows=[].slice.call(panel.querySelectorAll('tbody tr'));
-     var shown=rows.filter(function(tr){return tr.style.display!=='none';});
-     if(q&&shown.length===1)showCard(rows,shown);else hideCard();
+    var shown=rows.filter(function(tr){return tr.style.display!=='none';});
+    rows.forEach(function(tr){tr.classList.toggle('rx215-selected',!!selectedName&&!q&&norm(rowName(tr))===norm(selectedName));});
+    var sel=q?null:shown.filter(function(tr){return selectedName&&norm(rowName(tr))===norm(selectedName);})[0];
+    if(q&&shown.length===1)showCard(rows,shown);
+    else if(sel)showCard(rows,[sel]);
+    else hideCard();
      if(!q||shown.length){box.className='rx213-suggest';box.innerHTML='';return;}
      var scored=rows.map(function(tr){return {name:rowName(tr),d:similar(q,rowName(tr))};})
        .filter(function(x){return x.name&&x.d<=2;})
@@ -3778,7 +3795,19 @@ html body #rx210FuncPanel td:nth-child(2),html body #rx172Rank table td:nth-chil
      });
      box.className='rx213-suggest on';
    }
-   input.addEventListener('input',function(){setTimeout(update,30);});
+  input.addEventListener('input',function(){if(input.value.trim())selectedName='';setTimeout(update,30);});
+  var hint=document.createElement('p');hint.className='rx215-hint';
+  hint.innerHTML='👆 <b>Toque num nome da lista</b> pra ver o resultado dele e copiar/mandar no WhatsApp — sem precisar digitar na busca.';
+  var wrap=panel.querySelector('.wrap');wrap.parentNode.insertBefore(hint,wrap);
+  panel.querySelector('tbody').addEventListener('click',function(e){
+    var tr=e.target.closest('tbody tr');if(!tr)return;
+    var name=rowName(tr);if(!name)return;
+    if(norm(selectedName)===norm(name)&&!input.value.trim()){selectedName='';update();return;}
+    selectedName=name;
+    if(input.value){input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));}
+    update();
+    setTimeout(function(){card.scrollIntoView({behavior:'smooth',block:'nearest'});},60);
+  });
    new MutationObserver(function(){setTimeout(update,30);})
      .observe(panel.querySelector('tbody'),{childList:true,subtree:true,attributes:true,attributeFilter:['style']});
    return true;
@@ -3836,9 +3865,9 @@ html body #rx210FuncPanel td:nth-child(2),html body #rx172Rank table td:nth-chil
 </style>
 <script id="raiox-v214-js">(function(){
  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
-  var reloaded=false;try{reloaded=sessionStorage.getItem('rx214-sw-reload')==='1';}catch(e){}
+  var reloaded=false;try{reloaded=sessionStorage.getItem('rx215-sw-reload')==='1';}catch(e){}
   navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded)return;try{sessionStorage.setItem('rx214-sw-reload','1');}catch(e){}location.reload();});
-  navigator.serviceWorker.register('./sw.js?v=raiox-v214-20270102-auditoria-legivel',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});
+  navigator.serviceWorker.register('./sw.js?v=raiox-v215-20270102-toque-nome-funcoes',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});
  }
 })();</script>
 </body>
